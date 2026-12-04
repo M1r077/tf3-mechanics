@@ -1,6 +1,16 @@
 {
  "stable": 40444,
  "builds": {
+  "40456": {
+   "branch": "preview",
+   "date": "2026-12-03",
+   "store": ""
+  },
+  "40454": {
+   "branch": "preview",
+   "date": "2026-12-03",
+   "store": ""
+  },
   "40444": {
    "branch": "stable",
    "date": "2026-11-19",
@@ -1371,6 +1381,917 @@
    "tag": "",
    "builds": [
     40444
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when using mods that change vehicle transport types",
+   "tag": "",
+   "builds": [
+    40456
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed issue with modded warehouses",
+   "tag": "",
+   "builds": [
+    40456
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Added early content: era-consistent warehouses",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "warehouses",
+     "costs",
+     "money"
+    ],
+    "why": "era variants and their x3/x9 price (warehouse.tl:48) may change"
+   }
+  },
+  {
+   "text": "Added early content: era-consistent road and tram depots",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "vehicles",
+     "costs",
+     "money"
+    ],
+    "why": "depot table (pool, radius, stored) and era variant prices"
+   }
+  },
+  {
+   "text": "Improved line manager: revised cargo configuration for line stops",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "loading",
+     "departure"
+    ],
+    "why": "stop cargo settings described there; check the dashboard's line commands too",
+    "dashboard": true
+   }
+  },
+  {
+   "text": "Improved line manager: improved initial cargo selection for new lines",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "loading"
+    ],
+    "why": "default cargo of a new line"
+   }
+  },
+  {
+   "text": "Improved line manager: display number of problems next to the problem filter",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved line manager: added price preview in tooltip before cloning vehicles",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved station window: added drag and drop reassignment of lines to terminals",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "watch",
+    "dashboard": true,
+    "why": "dashboard sets line terminals: test line_set_terminals on this build"
+   }
+  },
+  {
+   "text": "Improved vehicle store: improved scaling of icons when editing train and tram consists",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved vehicle store: added name tooltips for consists icons",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved vehicle store: sorting is now alphabetical if all other criteria are equal",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved notifications: prevent frequent retriggering of the same notification",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "notifications"
+    ],
+    "why": "notification timing rules from notifications.script.tl"
+   }
+  },
+  {
+   "text": "Improved notifications: cargo configuration and station mismatch notifications provide clearer information",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "notifications"
+    ],
+    "why": "quoted notification texts (gamestrings.py)"
+   }
+  },
+  {
+   "text": "Improved notifications: added notification when specialized warehouse is blocked by another cargo type",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "notifications",
+     "warehouses"
+    ],
+    "why": "new notification"
+   }
+  },
+  {
+   "text": "Improved mod management: added better explanations and help for missing mods, warnings and critical issues when activating mods",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added more details in grid and list view",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added queue details to the download bar",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added drag and drop for mod activation order",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added support for unicode characters in user generated texts",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved localization: fixed percentage format",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved localization: fixed various minor text issues",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved localization: reworked Simplified Chinese localization",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved statistics windows: added maximizing and pinning for statistic tables",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved company window: added locate headquarters button",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved visualization of cargo flow “flying cargo icons” to be more accurate",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved description of specialized warehouses",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "warehouses"
+    ],
+    "why": "official/in-game text quoted on the page"
+   }
+  },
+  {
+   "text": "Improved drag and drop functionality throughout the game by adding preview of dragged item",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mouse pointer icons to adapt to action context",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved warning when achievements are not earnable",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "achievements"
+    ],
+    "why": "achievements.md:68-88: re-read savegame_react_util.tl / new_game_or_map_settings_page.tl, maybe settings now shown"
+   }
+  },
+  {
+   "text": "Improved graphic settings by allowing display modes to be changed while in game",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved memory usage by reducing memory consumption for mod localization",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved performance of town rating simulation calculation",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "watch",
+    "pages": [
+     "towns"
+    ],
+    "why": "check the rating rules did not change (scan.py --diff)"
+   }
+  },
+  {
+   "text": "Improved frame rate stability by optimizing LODs for various art assets",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved frame rate stability while building stations and ports",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved settings category images",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved vehicle models with smooth light fading while changing zoom level",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved airport ground textures",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved highlighting of interface buttons when needed",
+   "tag": "Tutorial",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved descriptions for tasks that were potentially confusing",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved menu: added in game options to restart current mission or continue with next mission",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved debugging tools: display runways in lane view with Right Alt + L",
+   "tag": "Modding",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved scripting interface: exposed vehicleMaintenanceStationExtraCharge to BaseConfig",
+   "tag": "Modding",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "vehicles",
+     "costs"
+    ],
+    "why": "new maintenance station charge: read its default with scan.py --diff"
+   }
+  },
+  {
+   "text": "Improved validation: detect models with invalid transportMode configurations",
+   "tag": "Modding",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved import settings: added option to skip gloss bake in textures",
+   "tag": "Model Editor",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash in module bulldozer",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash related to stylesheet caching",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash when spawning industries",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare ui crash when buying and replacing vehicles at the same time",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed softlock after uploading a map when using controller",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed land vehicle performance calculation ignoring the weight of loaded cargo items",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "vehicles"
+    ],
+    "why": "loaded weight now counts: check what vehicles.md says about weight and performance"
+   }
+  },
+  {
+   "text": "Fixed issues with oscillating train reservations for high priority lines",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed trains stuck after replacing a non-electric train with an electric train when at station",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed achievement “Centralized” to allow Headquarters to count towards landmark total in base game",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "achievements",
+     "company"
+    ],
+    "why": "achievements.md:32,40: HQ now counts as a landmark"
+   }
+  },
+  {
+   "text": "Fixed missing comfort for large harbour",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "ships"
+    ],
+    "why": "station comfort of harbours"
+   }
+  },
+  {
+   "text": "Fixed mods not being synchronized when splash screen is disabled",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed terminal positions swapping when upgrading industries",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "industries"
+    ],
+    "why": "industry upgrade section"
+   }
+  },
+  {
+   "text": "Fixed brewery terminal position locations",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none",
+    "why": "model fix"
+   }
+  },
+  {
+   "text": "Fixed traffic light configuration now only sets current phase when using all to red option",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed experimental bridge min height not working",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed retriggered effects for company perks after loading a save game",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "company",
+     "landmarks"
+    ],
+    "why": "perk effects may have stacked after a load before this build; check the bonus values"
+   }
+  },
+  {
+   "text": "Fixed building highlight of moved buildings when upgrading streets",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare bug where download bar was upside down",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed terminal list numbering for more than 10 terminals",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed info preview in construction menu not shown for tracks/roads",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed width of statistics tables for widescreen resolutions",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed missing labels below bars in layer descriptions",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed missing length localization for underground station parameters",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed some tooltips when using controller",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed floating assets around some town buildings when built on uneven ground",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare flickering of catchment area when using in module builder",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed flickering ballast when applying track build proposal",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed texture error in main menu",
+   "tag": "",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed several small bugs in various missions",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed discrepancy between voice over and subtitles in mission 4",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed mission 6 sometimes skipping subsidies after intro",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed overlapping guide/hint with voice over text",
+   "tag": "Campaign",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed deluxe maps not allowing achievements to be earned",
+   "tag": "Deluxe",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "achievements"
+    ],
+    "why": "blocking rules section"
+   }
+  },
+  {
+   "text": "Fixed incorrect Aerospatiale-BAC Concorde noise rating displayed in vehicle statistics UI",
+   "tag": "Deluxe",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed simple build proposals not snapping to existing nodes",
+   "tag": "Modding",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed cblend when viewing specific LODs",
+   "tag": "Model Editor",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed emission score automatic value -1 getting lost on save",
+   "tag": "Model Editor",
+   "builds": [
+    40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed missing label params in metadata editor",
+   "tag": "Model Editor",
+   "builds": [
+    40454
    ],
    "triage": {
     "status": "none"
