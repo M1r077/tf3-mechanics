@@ -66,7 +66,8 @@
   "b_preview": "Preliminar",
   "f_all": "Todo",
   "patch_lines": "líneas",
-  "patch_src": "Fuente: notas de versión oficiales"
+  "patch_src": "Fuente: notas de versión oficiales",
+  "report": "Informar de un error"
  },
  "diagrams": {
   "T_WORKERS": {

@@ -66,7 +66,8 @@
   "b_preview": "預覽版",
   "f_all": "全部",
   "patch_lines": "條",
-  "patch_src": "來源：官方更新說明"
+  "patch_src": "來源：官方更新說明",
+  "report": "回報錯誤"
  },
  "diagrams": {
   "T_WORKERS": {

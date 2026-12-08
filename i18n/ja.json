@@ -66,7 +66,8 @@
   "b_preview": "プレビュー",
   "f_all": "すべて",
   "patch_lines": "項目",
-  "patch_src": "出典: 公式リリースノート"
+  "patch_src": "出典: 公式リリースノート",
+  "report": "誤りを報告"
  },
  "diagrams": {
   "T_WORKERS": {

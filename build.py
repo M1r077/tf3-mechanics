@@ -51,7 +51,7 @@ UI = {
     "en": {
         "site": "TF3 Mechanics", "tagline": "How Transport Fever 3 really works, read from the game's own scripts.",
         "hero_kicker": "Fan wiki · game scripts · official wiki",
-        "home": "Index", "official": "Official wiki",
+        "home": "Index", "official": "Official wiki", "report": "Report an error",
         "status": {"verified": "Verified in the scripts", "draft": "To write", "engine": "Decided by the engine"},
         "check": "Official wiki vs game scripts", "result": {"agrees": "Agrees", "refines": "Adds detail", "differs": "Differs"},
         "official_says": "Official wiki says", "scripts_show": "Game scripts show",
@@ -78,7 +78,7 @@ UI = {
     "fr": {
         "site": "Mécaniques TF3", "tagline": "Comment Transport Fever 3 fonctionne vraiment, lu dans les scripts du jeu.",
         "hero_kicker": "Wiki de fan · scripts du jeu · wiki officiel",
-        "home": "Index", "official": "Wiki officiel",
+        "home": "Index", "official": "Wiki officiel", "report": "Signaler une erreur",
         "status": {"verified": "Vérifié dans les scripts", "draft": "À écrire", "engine": "Décidé par le moteur"},
         "check": "Wiki officiel et scripts du jeu", "result": {"agrees": "Concorde", "refines": "Précise", "differs": "Diffère"},
         "official_says": "Le wiki officiel dit", "scripts_show": "Les scripts du jeu montrent",
@@ -105,7 +105,7 @@ UI = {
     "de": {
         "site": "TF3-Mechaniken", "tagline": "Wie Transport Fever 3 wirklich funktioniert, gelesen in den Skripten des Spiels.",
         "hero_kicker": "Fan-Wiki · Spielskripte · offizielles Wiki",
-        "home": "Index", "official": "Offizielles Wiki",
+        "home": "Index", "official": "Offizielles Wiki", "report": "Fehler melden",
         "status": {"verified": "In den Skripten geprüft", "draft": "Zu schreiben", "engine": "Von der Engine entschieden"},
         "check": "Offizielles Wiki und Spielskripte", "result": {"agrees": "Stimmt überein", "refines": "Ergänzt", "differs": "Weicht ab"},
         "official_says": "Das offizielle Wiki sagt", "scripts_show": "Die Spielskripte zeigen",
@@ -660,7 +660,7 @@ def page_shell(lang, title, body, alt_links, nav_on="", page_title=None, has_src
 {body}
 <footer><div class="wrap"><a class="brand" href="index.html">{LOGO}<span>TF3 <b>MECHANICS</b></span></a>
 <div class="txt"><span>{ui["footer"]}</span><span>{ui["lic"]}</span>{tr_note}</div>
-<div class="links"><a href="https://wiki.transportfever3.com">{icon("book", 15)}{ui["official"]}</a></div></div></footer>
+<div class="links"><a href="https://wiki.transportfever3.com">{icon("book", 15)}{ui["official"]}</a><a href="https://github.com/M1r077/tf3-mechanics/issues">{icon("info", 15)}{ui.get("report", UI["en"]["report"])}</a></div></div></footer>
 <script>{JS.strip()}</script>
 </body></html>
 """

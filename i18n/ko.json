@@ -66,7 +66,8 @@
   "b_preview": "프리뷰",
   "f_all": "전체",
   "patch_lines": "항목",
-  "patch_src": "출처: 공식 릴리스 노트"
+  "patch_src": "출처: 공식 릴리스 노트",
+  "report": "오류 신고"
  },
  "diagrams": {
   "T_WORKERS": {
