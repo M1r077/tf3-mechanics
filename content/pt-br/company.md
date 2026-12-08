@@ -39,7 +39,7 @@ O nível da sua empresa não vem do dinheiro nem das entregas: vem da **populaç
 | 14 | Presidente | ×10,2 |
 | 15 | Magnata | ×12,5 |
 
-As proporções foram calculadas a partir dos scripts para uma população inicial de 50.000 ou mais (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Num mapa pequeno elas são um pouco maiores nos níveis do meio (o nível 8 pede ×2,85 com 5.000 habitantes); os níveis 1 e 15 ficam em ×1 e ×12,5.
+A tabela vale para qualquer mapa que começa com 50.000 habitantes ou mais (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Mapas menores pedem um pouco mais nos níveis do meio: com 5.000 habitantes no início, o nível 8 pede ×2,85 em vez de ×2,6. Os níveis 1 e 15 ficam em ×1 e ×12,5.
 
 - O nível segue, portanto, o **crescimento dos municípios**: eles crescem com seus passageiros e cargas, veja [Crescimento dos municípios](towns.html).
 - Os primeiros níveis chegam rápido; os últimos exigem municípios muitas vezes maiores.

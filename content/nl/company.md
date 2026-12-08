@@ -39,7 +39,7 @@ Je bedrijfsrang komt niet van geld of leveringen: hij komt van de **bevolking va
 | 14 | President | ×10,2 |
 | 15 | Tycoon | ×12,5 |
 
-De verhoudingen zijn uit de scripts berekend voor een startbevolking van 50.000 of meer (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Op een kleine kaart liggen ze iets hoger voor de middelste rangen (rang 8 vraagt ×2,85 bij 5.000 inwoners); rang 1 en 15 blijven op ×1 en ×12,5.
+De tabel geldt voor elke kaart die begint met 50.000 inwoners of meer (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Kleinere kaarten vragen iets meer voor de middelste rangen: met 5.000 inwoners bij de start vraagt rang 8 ×2,85 in plaats van ×2,6. Rang 1 en 15 blijven op ×1 en ×12,5.
 
 - De rang volgt dus de **stadsgroei**: steden groeien door je passagiers en vracht, zie [Stadsgroei](towns.html).
 - De eerste rangen komen snel, voor de laatste moeten de steden van de kaart vele malen groter zijn.

@@ -39,7 +39,7 @@ Ranga firmy nie zależy od pieniędzy ani dostaw: zależy od **populacji całej 
 | 14 | Prezes | ×10,2 |
 | 15 | Magnat | ×12,5 |
 
-Proporcje obliczono ze skryptów dla populacji startowej 50 000 lub więcej (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Na małej mapie są nieco wyższe dla środkowych rang (ranga 8 wymaga ×2,85 przy 5 000 mieszkańców); rangi 1 i 15 zostają na ×1 i ×12,5.
+Tabela dotyczy każdej mapy, która zaczyna z 50 000 mieszkańców lub więcej (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Mniejsze mapy wymagają nieco więcej dla środkowych rang: przy 5 000 mieszkańców na starcie ranga 8 wymaga ×2,85 zamiast ×2,6. Rangi 1 i 15 zostają na ×1 i ×12,5.
 
 - Ranga podąża więc za **wzrostem miast**: miasta rosną dzięki twoim pasażerom i ładunkom, zob. [Wzrost miast](towns.html).
 - Pierwsze rangi przychodzą szybko, ostatnie wymagają, by miasta na mapie były wielokrotnie większe.

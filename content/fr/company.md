@@ -39,7 +39,7 @@ Le rang de ton entreprise ne vient ni de l'argent ni des livraisons : il vient d
 | 14 | Président | ×10,2 |
 | 15 | Magnat | ×12,5 |
 
-Les rapports sont calculés à partir des scripts pour une population de départ de 50 000 ou plus (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Sur une petite carte, ils sont un peu plus élevés pour les rangs du milieu (le rang 8 demande ×2,85 avec 5 000 habitants) ; les rangs 1 et 15 restent à ×1 et ×12,5.
+Le tableau vaut pour toute carte qui commence avec 50 000 habitants ou plus (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Les cartes plus petites demandent un peu plus pour les rangs du milieu : avec 5 000 habitants au départ, le rang 8 demande ×2,85 au lieu de ×2,6. Les rangs 1 et 15 restent à ×1 et ×12,5.
 
 - Le rang suit donc la **croissance des villes** : les villes grandissent grâce à tes passagers et à ton fret, voir [Croissance des villes](towns.html).
 - Les premiers rangs arrivent vite, les derniers demandent des villes plusieurs fois plus grandes.

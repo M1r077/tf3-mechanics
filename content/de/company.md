@@ -39,7 +39,7 @@ Dein Unternehmensrang kommt nicht von Geld oder Lieferungen, sondern von der **B
 | 14 | Präsident | ×10,2 |
 | 15 | Tycoon | ×12,5 |
 
-Die Verhältnisse sind aus den Skripten für eine Startbevölkerung von 50.000 oder mehr berechnet (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Auf einer kleinen Karte liegen sie für die mittleren Ränge etwas höher (Rang 8 braucht ×2,85 bei 5.000 Einwohnern); Rang 1 und 15 bleiben bei ×1 und ×12,5.
+Die Tabelle gilt für jede Karte, die mit 50.000 Einwohnern oder mehr beginnt (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Kleinere Karten brauchen für die mittleren Ränge etwas mehr: mit 5.000 Einwohnern zu Beginn braucht Rang 8 ×2,85 statt ×2,6. Rang 1 und 15 bleiben bei ×1 und ×12,5.
 
 - Der Rang folgt also dem **Stadtwachstum**: Städte wachsen durch deine Passagiere und Fracht, siehe [Stadtwachstum](towns.html).
 - Die ersten Ränge kommen schnell, die letzten brauchen vielfach größere Städte.

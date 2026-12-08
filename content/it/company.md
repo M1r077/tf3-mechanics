@@ -39,7 +39,7 @@ Il grado della tua azienda non viene dal denaro né dalle consegne: viene dalla 
 | 14 | Presidente | ×10,2 |
 | 15 | Magnate | ×12,5 |
 
-I rapporti sono calcolati dagli script per una popolazione iniziale di 50.000 o più (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Su una mappa piccola sono un po' più alti per i gradi intermedi (il grado 8 richiede ×2,85 con 5.000 abitanti); i gradi 1 e 15 restano a ×1 e ×12,5.
+La tabella vale per qualsiasi mappa che inizia con 50.000 abitanti o più (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Le mappe più piccole richiedono un po' di più per i gradi intermedi: con 5.000 abitanti all'inizio, il grado 8 richiede ×2,85 invece di ×2,6. I gradi 1 e 15 restano a ×1 e ×12,5.
 
 - Il grado segue quindi la **crescita delle cittadine**: le cittadine crescono grazie ai tuoi passeggeri e alle tue merci, vedi [Crescita delle cittadine](towns.html).
 - I primi gradi arrivano in fretta, gli ultimi richiedono cittadine molte volte più grandi.

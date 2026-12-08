@@ -39,7 +39,7 @@ Your company rank does not come from money or deliveries: it comes from the **po
 | 14 | President | ×10.2 |
 | 15 | Tycoon | ×12.5 |
 
-The ratios are computed from the scripts for a start population of 50,000 or more (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). On a small map they are slightly higher for the middle ranks (rank 8 needs ×2.85 at 5,000 residents); ranks 1 and 15 stay at ×1 and ×12.5.
+The table holds for any map that starts with 50,000 residents or more (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Smaller maps need slightly more for the middle ranks: with 5,000 residents at the start, rank 8 needs ×2.85 instead of ×2.6. Ranks 1 and 15 stay at ×1 and ×12.5.
 
 - So the rank follows **town growth**: towns grow from your passengers and cargo, see [Town growth](towns.html).
 - The first ranks come quickly, the last ones need the map's towns to be many times bigger.

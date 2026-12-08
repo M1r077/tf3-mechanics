@@ -39,7 +39,7 @@ El rango de tu empresa no viene del dinero ni de las entregas: viene de la **pob
 | 14 | Presidencia | ×10,2 |
 | 15 | Magnate | ×12,5 |
 
-Las proporciones se calculan a partir de los scripts para una población inicial de 50.000 o más (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). En un mapa pequeño son algo más altas para los rangos intermedios (el rango 8 necesita ×2,85 con 5.000 habitantes); los rangos 1 y 15 se quedan en ×1 y ×12,5.
+La tabla vale para cualquier mapa que empiece con 50.000 habitantes o más (`company_progression_util.tl:6-14`, `company_static_util.tl:6-24`). Los mapas más pequeños piden algo más en los rangos intermedios: con 5.000 habitantes al inicio, el rango 8 necesita ×2,85 en lugar de ×2,6. Los rangos 1 y 15 se quedan en ×1 y ×12,5.
 
 - Así que el rango sigue el **crecimiento de las localidades**: las localidades crecen con tus pasajeros y tu carga, ver [Crecimiento de las localidades](towns.html).
 - Los primeros rangos llegan rápido; los últimos necesitan localidades muchas veces más grandes.
