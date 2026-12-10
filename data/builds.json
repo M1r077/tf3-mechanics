@@ -4,7 +4,17 @@
   "40459": {
    "branch": "preview",
    "date": "2026-12-10",
-   "store": ""
+   "store": "",
+   "findings": [
+    {
+     "page": "company",
+     "what": "permit_key_farm.res.lua is gone in 40459 (company.md:102 cites it for the shared grain/vegetables permit): find where the farm permit is defined now."
+    },
+    {
+     "page": "time",
+     "what": "industries.script.tl:119-128 (industry closure, time.md:36) changed in 40459: closure check now every 100 ticks (ClosureCheckIntervalTicks) and a pauseIndustryClosure state; read it again."
+    }
+   ]
   },
   "40456": {
    "branch": "preview",
@@ -2422,10 +2432,11 @@
    "triage": {
     "status": "todo",
     "pages": [
+     "income",
      "money",
      "costs"
     ],
-    "why": "inflation rate per difficulty"
+    "why": "inflation rate per difficulty: difficulty_util.tl:50 High 0.6 -> 0.675, Very High 0.5 -> 0.6 in 40459; income.md:64 quotes the old values"
    }
   },
   {
