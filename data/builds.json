@@ -1,6 +1,11 @@
 {
  "stable": 40444,
  "builds": {
+  "40459": {
+   "branch": "preview",
+   "date": "2026-12-10",
+   "store": ""
+  },
   "40456": {
    "branch": "preview",
    "date": "2026-12-03",
@@ -2292,6 +2297,482 @@
    "tag": "Model Editor",
    "builds": [
     40454
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Added early content: era-consistent industries",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "industries"
+    ],
+    "why": "industry list by era: re-read the industry files with scan.py --diff"
+   }
+  },
+  {
+   "text": "Added modability of industry spawning logic",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved game balancing: adjusted industry spawning quantity and locations",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "industries"
+    ],
+    "why": "spawn rules: scan.py --diff on the industry spawning script"
+   }
+  },
+  {
+   "text": "Improved game balancing: adjusted scaling of pollution in relation to industry and town density on the map",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "emission",
+     "towns"
+    ],
+    "why": "pollution scaling factors may change: scan.py --diff"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased amount and effect of industry greenification permits",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "emission",
+     "industries"
+    ],
+    "why": "permit count and effect values"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased pollution reduction bonuses of landmarks",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "landmarks",
+     "emission"
+    ],
+    "why": "landmark bonus values"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased happiness preservation bonus from station comfort",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "towns"
+    ],
+    "why": "station comfort bonus value"
+   }
+  },
+  {
+   "text": "Improved game balancing: reduced reputation penalties from terrain modification",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "reputation"
+    ],
+    "why": "terrain penalty values"
+   }
+  },
+  {
+   "text": "Improved game balancing: decreased inflation on harder difficulty levels",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "money",
+     "costs"
+    ],
+    "why": "inflation rate per difficulty"
+   }
+  },
+  {
+   "text": "Improved notifications: added different sounds for different types of notifications",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved notifications: added separate volume slider for notification sounds",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved notifications: better consistency between HUD icons and notifications",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "notifications"
+    ],
+    "why": "check the icons or categories the page describes"
+   }
+  },
+  {
+   "text": "Improved mod management: enabled login directly from mod activation page",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added support for more mod parameter properties and fixed layout issues",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: added append to list functionality for presets",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: improved report mod form layout and description",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod management: compacted listing of mod dependencies on details page",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved framerate stability when rendering many plants, particles or track types",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved framerate stability when building tracks and roads, editing lines and adjusting ship infrastructure",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved framerate stability in load game menu",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved Simplified Chinese localization",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved map and savegame sharing dialogue",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod upload menu",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Improved mod upload validation",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash when creating autosaves",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash when adjusting traffic lights",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash during map generation",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash when building roads very near to existing roads",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed rare crash when passengers tried to get off at cargo stations",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when buffering terrain tiles for experimental map sizes on Intel Arc GPUs",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed randomization of industry animations",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed cars switching modes after departing",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed excessive connection attempts when no audio device is available",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed trains being stuck when assigned terminal changed while they are at the original terminal",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "watch",
+    "why": "dashboard sets line terminals: test line_set_terminals on this build",
+    "dashboard": true
+   }
+  },
+  {
+   "text": "Fixed modal windows losing focus when clicking outside of them",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed wrong comfort value being shown in some vehicle object windows",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "todo",
+    "pages": [
+     "vehicles"
+    ],
+    "why": "comfort shown in the vehicle window: re-check the comfort bar section"
+   }
+  },
+  {
+   "text": "Fixed unclear mod download abort confirmation directly after game start",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when using script mods that combine multiple carriers for the same vehicle",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed trains getting stuck due to being pushed on the same edge by construction actions",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed blocked buttons in top right corner by invisible popups",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when checking collision for models without collider",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when mods generate invalid UTF-8 sequences in label config",
+   "tag": "Modding",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "none"
+   }
+  },
+  {
+   "text": "Fixed crash when using warehouse module mods without era specification",
+   "tag": "Modding",
+   "builds": [
+    40459
    ],
    "triage": {
     "status": "none"
