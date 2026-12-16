@@ -157,7 +157,7 @@ def check_hidden_refs():
 
     for root, _d, fs in os.walk(DOCS):
         for f in fs:
-            if f.endswith(".html"):
+            if f.endswith(".html") and f != "patchnotes.html":  # official note texts, quoted as written; no Sources button
                 with open(os.path.join(root, f), encoding="utf-8") as fh:
                     P(os.path.relpath(os.path.join(root, f), DOCS)).feed(fh.read())
     return found

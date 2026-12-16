@@ -1,6 +1,21 @@
 {
  "stable": 40444,
  "builds": {
+  "40462": {
+   "branch": "preview",
+   "date": "2026-12-15",
+   "store": ""
+  },
+  "40461": {
+   "branch": "preview",
+   "date": "2026-12-14",
+   "store": ""
+  },
+  "40460": {
+   "branch": "preview",
+   "date": "2026-12-11",
+   "store": ""
+  },
   "40459": {
    "branch": "preview",
    "date": "2026-12-10",
@@ -854,7 +869,8 @@
    "text": "Fixed rare crash during simulation pathfinding",
    "tag": "",
    "builds": [
-    40423
+    40423,
+    40462
    ],
    "triage": {
     "status": "done",
@@ -2787,6 +2803,207 @@
    ],
    "triage": {
     "status": "none"
+   }
+  },
+  {
+   "text": "Improved notification sounds audio balancing",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved mod preset dialogues by adding doubleclick events and sorting by date",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed crash when loading mod with corrupted json file",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed various localization errors",
+   "tag": "",
+   "builds": [
+    40461,
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed clipping text in mod preset dialogs when using large text scale",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed mods being removed when update is aborted",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed missing warning when a stop is configured to load or unload cargo at a passenger terminal",
+   "tag": "",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed compression issue for highly compressible files",
+   "tag": "Modding",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed CRC issue when zipping mods",
+   "tag": "Modding",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed compatibility issues by restoring permit_key_farm.res.lua for mods that reference it",
+   "tag": "Modding",
+   "builds": [
+    40462
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved early-game content with various fixes",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved user info by adding a game update info window",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing changes by adding legacy savegame handling",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed terrain layer rendering issues",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed passenger cargo icon rendering issue",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed display issues with the download progress bar",
+   "tag": "",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Removed error logging for vehicles with multiple carriers",
+   "tag": "Modding",
+   "builds": [
+    40461
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed crash when modifying construction repository resources",
+   "tag": "Modding",
+   "builds": [
+    40460
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed crash when loading a savegame after a particle system has been removed from model",
+   "tag": "Modding",
+   "builds": [
+    40460
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: adjusted scaling of emissions in relation to industry and town density on the map",
+   "tag": "",
+   "builds": [
+    40459
+   ],
+   "triage": {
+    "status": "new"
    }
   }
  ]
