@@ -1,6 +1,11 @@
 {
- "stable": 40444,
+ "stable": 40464,
  "builds": {
+  "40464": {
+   "branch": "stable",
+   "date": "2026-12-17",
+   "store": ""
+  },
   "40462": {
    "branch": "preview",
    "date": "2026-12-15",
@@ -1441,7 +1446,8 @@
    "text": "Added early content: era-consistent warehouses",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1457,7 +1463,8 @@
    "text": "Added early content: era-consistent road and tram depots",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1489,7 +1496,8 @@
    "text": "Improved line manager: improved initial cargo selection for new lines",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1513,7 +1521,8 @@
    "text": "Improved line manager: added price preview in tooltip before cloning vehicles",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1523,7 +1532,8 @@
    "text": "Improved station window: added drag and drop reassignment of lines to terminals",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "watch",
@@ -1535,7 +1545,8 @@
    "text": "Improved vehicle store: improved scaling of icons when editing train and tram consists",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1555,7 +1566,8 @@
    "text": "Improved vehicle store: sorting is now alphabetical if all other criteria are equal",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1593,7 +1605,8 @@
    "text": "Improved notifications: added notification when specialized warehouse is blocked by another cargo type",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1608,7 +1621,8 @@
    "text": "Improved mod management: added better explanations and help for missing mods, warnings and critical issues when activating mods",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1618,7 +1632,8 @@
    "text": "Improved mod management: added more details in grid and list view",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1628,7 +1643,8 @@
    "text": "Improved mod management: added queue details to the download bar",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1638,7 +1654,8 @@
    "text": "Improved mod management: added drag and drop for mod activation order",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1648,7 +1665,8 @@
    "text": "Improved mod management: added support for unicode characters in user generated texts",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1668,7 +1686,8 @@
    "text": "Improved localization: fixed various minor text issues",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1678,7 +1697,8 @@
    "text": "Improved localization: reworked Simplified Chinese localization",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1698,7 +1718,8 @@
    "text": "Improved company window: added locate headquarters button",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1708,7 +1729,8 @@
    "text": "Improved visualization of cargo flow “flying cargo icons” to be more accurate",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1732,7 +1754,8 @@
    "text": "Improved drag and drop functionality throughout the game by adding preview of dragged item",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1766,7 +1789,8 @@
    "text": "Improved graphic settings by allowing display modes to be changed while in game",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1776,7 +1800,8 @@
    "text": "Improved memory usage by reducing memory consumption for mod localization",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1830,7 +1855,8 @@
    "text": "Improved vehicle models with smooth light fading while changing zoom level",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1840,7 +1866,8 @@
    "text": "Improved airport ground textures",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1850,7 +1877,8 @@
    "text": "Improved highlighting of interface buttons when needed",
    "tag": "Tutorial",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1860,7 +1888,8 @@
    "text": "Improved descriptions for tasks that were potentially confusing",
    "tag": "Campaign",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1880,7 +1909,8 @@
    "text": "Improved debugging tools: display runways in lane view with Right Alt + L",
    "tag": "Modding",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1890,7 +1920,8 @@
    "text": "Improved scripting interface: exposed vehicleMaintenanceStationExtraCharge to BaseConfig",
    "tag": "Modding",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1905,7 +1936,8 @@
    "text": "Improved validation: detect models with invalid transportMode configurations",
    "tag": "Modding",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1915,7 +1947,8 @@
    "text": "Improved import settings: added option to skip gloss bake in textures",
    "tag": "Model Editor",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1965,7 +1998,8 @@
    "text": "Fixed softlock after uploading a map when using controller",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1975,7 +2009,8 @@
    "text": "Fixed land vehicle performance calculation ignoring the weight of loaded cargo items",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -1989,7 +2024,8 @@
    "text": "Fixed issues with oscillating train reservations for high priority lines",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -1999,7 +2035,8 @@
    "text": "Fixed trains stuck after replacing a non-electric train with an electric train when at station",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2024,7 +2061,8 @@
    "text": "Fixed missing comfort for large harbour",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2038,7 +2076,8 @@
    "text": "Fixed mods not being synchronized when splash screen is disabled",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2048,7 +2087,8 @@
    "text": "Fixed terminal positions swapping when upgrading industries",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2062,7 +2102,8 @@
    "text": "Fixed brewery terminal position locations",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none",
@@ -2073,7 +2114,8 @@
    "text": "Fixed traffic light configuration now only sets current phase when using all to red option",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2083,7 +2125,8 @@
    "text": "Fixed experimental bridge min height not working",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2093,7 +2136,8 @@
    "text": "Fixed retriggered effects for company perks after loading a save game",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2108,7 +2152,8 @@
    "text": "Fixed building highlight of moved buildings when upgrading streets",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2118,7 +2163,8 @@
    "text": "Fixed rare bug where download bar was upside down",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2128,7 +2174,8 @@
    "text": "Fixed terminal list numbering for more than 10 terminals",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2138,7 +2185,8 @@
    "text": "Fixed info preview in construction menu not shown for tracks/roads",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2148,7 +2196,8 @@
    "text": "Fixed width of statistics tables for widescreen resolutions",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2158,7 +2207,8 @@
    "text": "Fixed missing labels below bars in layer descriptions",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2168,7 +2218,8 @@
    "text": "Fixed missing length localization for underground station parameters",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2178,7 +2229,8 @@
    "text": "Fixed some tooltips when using controller",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2188,7 +2240,8 @@
    "text": "Fixed floating assets around some town buildings when built on uneven ground",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2198,7 +2251,8 @@
    "text": "Fixed rare flickering of catchment area when using in module builder",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2208,7 +2262,8 @@
    "text": "Fixed flickering ballast when applying track build proposal",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2218,7 +2273,8 @@
    "text": "Fixed texture error in main menu",
    "tag": "",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2228,7 +2284,8 @@
    "text": "Fixed several small bugs in various missions",
    "tag": "Campaign",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2238,7 +2295,8 @@
    "text": "Fixed discrepancy between voice over and subtitles in mission 4",
    "tag": "Campaign",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2248,7 +2306,8 @@
    "text": "Fixed mission 6 sometimes skipping subsidies after intro",
    "tag": "Campaign",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2258,7 +2317,8 @@
    "text": "Fixed overlapping guide/hint with voice over text",
    "tag": "Campaign",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2268,7 +2328,8 @@
    "text": "Fixed deluxe maps not allowing achievements to be earned",
    "tag": "Deluxe",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2282,7 +2343,8 @@
    "text": "Fixed incorrect Aerospatiale-BAC Concorde noise rating displayed in vehicle statistics UI",
    "tag": "Deluxe",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2292,7 +2354,8 @@
    "text": "Fixed simple build proposals not snapping to existing nodes",
    "tag": "Modding",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2302,7 +2365,8 @@
    "text": "Fixed cblend when viewing specific LODs",
    "tag": "Model Editor",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2312,7 +2376,8 @@
    "text": "Fixed emission score automatic value -1 getting lost on save",
    "tag": "Model Editor",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2322,7 +2387,8 @@
    "text": "Fixed missing label params in metadata editor",
    "tag": "Model Editor",
    "builds": [
-    40454
+    40454,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2332,7 +2398,8 @@
    "text": "Added early content: era-consistent industries",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2346,7 +2413,8 @@
    "text": "Added modability of industry spawning logic",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2459,7 +2527,8 @@
    "text": "Improved notifications: added different sounds for different types of notifications",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2503,7 +2572,8 @@
    "text": "Improved mod management: added support for more mod parameter properties and fixed layout issues",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2513,7 +2583,8 @@
    "text": "Improved mod management: added append to list functionality for presets",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2543,7 +2614,8 @@
    "text": "Improved framerate stability when rendering many plants, particles or track types",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2553,7 +2625,8 @@
    "text": "Improved framerate stability when building tracks and roads, editing lines and adjusting ship infrastructure",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2563,7 +2636,8 @@
    "text": "Improved framerate stability in load game menu",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2583,7 +2657,8 @@
    "text": "Improved map and savegame sharing dialogue",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2593,7 +2668,8 @@
    "text": "Improved mod upload menu",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2603,7 +2679,8 @@
    "text": "Improved mod upload validation",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2663,7 +2740,8 @@
    "text": "Fixed crash when buffering terrain tiles for experimental map sizes on Intel Arc GPUs",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2673,7 +2751,8 @@
    "text": "Fixed randomization of industry animations",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2683,7 +2762,8 @@
    "text": "Fixed cars switching modes after departing",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2693,7 +2773,8 @@
    "text": "Fixed excessive connection attempts when no audio device is available",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2703,7 +2784,8 @@
    "text": "Fixed trains being stuck when assigned terminal changed while they are at the original terminal",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "watch",
@@ -2715,7 +2797,8 @@
    "text": "Fixed modal windows losing focus when clicking outside of them",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2725,7 +2808,8 @@
    "text": "Fixed wrong comfort value being shown in some vehicle object windows",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "todo",
@@ -2739,7 +2823,8 @@
    "text": "Fixed unclear mod download abort confirmation directly after game start",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2749,7 +2834,8 @@
    "text": "Fixed crash when using script mods that combine multiple carriers for the same vehicle",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2759,7 +2845,8 @@
    "text": "Fixed trains getting stuck due to being pushed on the same edge by construction actions",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2769,7 +2856,8 @@
    "text": "Fixed blocked buttons in top right corner by invisible popups",
    "tag": "",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2779,7 +2867,8 @@
    "text": "Fixed crash when checking collision for models without collider",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2789,7 +2878,8 @@
    "text": "Fixed crash when mods generate invalid UTF-8 sequences in label config",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2799,7 +2889,8 @@
    "text": "Fixed crash when using warehouse module mods without era specification",
    "tag": "Modding",
    "builds": [
-    40459
+    40459,
+    40464
    ],
    "triage": {
     "status": "none"
@@ -2980,7 +3071,8 @@
    "text": "Fixed crash when modifying construction repository resources",
    "tag": "Modding",
    "builds": [
-    40460
+    40460,
+    40464
    ],
    "triage": {
     "status": "new"
@@ -3001,6 +3093,336 @@
    "tag": "",
    "builds": [
     40459
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Added holiday variant of hot air balloon",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Added welcome screen showcasing main changes of the update",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: adjusted industry spawning quantity and locations to reduce overspawning of industries",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: adjusted scaling of emissions in relation to industry and town density on the map in new games",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased amount of industry greenification permits and increased effect for new applications of greenification",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased pollution reduction bonuses for new built landmarks",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: increased happiness preservation bonus from station comfort in new games",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: reduced reputation penalties for terrain modification",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved game balancing: decreased inflation on harder difficulty levels in new games",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved line manager: revised cargo configuration window for line stops",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved line manager: moved display of number of problems next to the problem filter",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved vehicle store: added vehicle name in tooltips of consists icons",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved notifications: fixed frequent retriggering of subsidy reward notifications",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved notifications: improved clarity of cargo configuration and station mismatch notifications",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved notifications: added volume slider for notification sounds",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved notifications: improved consistency between HUD icons and notifications",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved mod management: added login directly from mod activation page",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved mod management: improved report mod form layout and descriptions",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved mod management: improved mod listing layout and responsiveness",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved localization: fixed formatting of percentage values in several languages",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved statistics windows: added detaching and pinning functionality",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved description of specialized warehouses to include all functions",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved warning on load map screen when achievements cannot be earned",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved framerate stability by optimizing LODs for various art assets",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved framerate stability while building stations and ports",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Improved pause menu by adding in game options to restart current mission or continue with next mission",
+   "tag": "Campaign",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed anachronistic assets in missions 1,2 and 3",
+   "tag": "Campaign",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed several rare crashes",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed ui crash when buying and replacing vehicles at the same time",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed installed mods being removed before update of the mods completes",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed achievement “Centralized” to allow Headquarters to count towards landmark total",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed color rendering issue in terrain layer",
+   "tag": "",
+   "builds": [
+    40464
+   ],
+   "triage": {
+    "status": "new"
+   }
+  },
+  {
+   "text": "Fixed crash when loading a save game after a particle system has been removed from model",
+   "tag": "Modding",
+   "builds": [
+    40464
    ],
    "triage": {
     "status": "new"
