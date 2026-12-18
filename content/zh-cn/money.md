@@ -4,8 +4,8 @@ summary: 什么能赚钱、什么要花钱，以及找出亏钱线路及其原�
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 1 | 每单位货物的付款，在消费地，按直线计算
 fact: 0 | 在仓库或换乘处的付款
 fact: 100 % | 迟到也照付

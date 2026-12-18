@@ -4,10 +4,10 @@ summary: 各ランドマークに必要な貨物、解除されるランク、�
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | ランドマーク：ベースゲームに 9 個（ランク 2 から 15）、DLC パックでさらに 3 個（ランク 1）
-fact: +20 % / +25 % / -20 % / -25 % | その町の車両の最高速度、汚染、快適性
+fact: +20 % / +25 % / -60 % / -25 % | その町の車両の最高速度、汚染、快適性
 fact: ×0 から ×4 | ランドマークの必要資源 設定による必要貨物の倍率
 fact: 2–4 年 | UFO が現れる間隔
 ---
@@ -22,11 +22,11 @@ fact: 2–4 年 | UFO が現れる間隔
 |---|---|---|---|---|
 | **アンフィテアトルム** | 2 | 石 800 | 道路車両：騒音 **-25 %** | `arena.con.lua:10`、`arena.con.lua:20-26`、`arena.con.lua:39` |
 | **大灯台** | 5 | 石 1,200、燃料 200 | 船舶：最高速度 **+20 %** | `lighthouse.con.lua:10`、`lighthouse.con.lua:14`、`lighthouse.con.lua:29`、`lighthouse.con.lua:48` |
-| **白鷺城** | 7 | 石 1,200、板 400 | 列車：汚染 **-20 %** | `white_heron_castle.con.lua:10`、`white_heron_castle.con.lua:14`、`white_heron_castle.con.lua:28`、`white_heron_castle.con.lua:47` |
+| **白鷺城** | 7 | 石 1,200、板 400 | 列車：汚染 **-60 %** （40464 より前の建設なら -20 %、推定） | `white_heron_castle.con.lua:10`、`white_heron_castle.con.lua:14`、`white_heron_castle.con.lua:28`、`white_heron_castle.con.lua:47` |
 | **海事博物館** | 9 | 木材 600、板 600、生地 200 | 船舶：快適性 **+25 %** | `ship_museum.con.lua:10-18`、`ship_museum.con.lua:36`、`ship_museum.con.lua:55` |
 | **ノイシュヴァンシュタイン城** | 10 | 石 1,000、板 600、染料 200 | 道路車両：快適性 **+25 %** | `neuschwanstein.con.lua:10-18`、`neuschwanstein.con.lua:36`、`neuschwanstein.con.lua:55` |
-| **自由の女神像** | 11 | 石 800、鋼鉄 400、板金 400 | 船舶：汚染 **-20 %** | `statue_of_liberty.con.lua:10-18`、`statue_of_liberty.con.lua:38`、`statue_of_liberty.con.lua:57` |
-| **頤和園** | 13 | 石 600、板 300、染料 300、家具 300 | 航空機：汚染 **-20 %** | `summer_palace.con.lua:10-22`、`summer_palace.con.lua:44`、`summer_palace.con.lua:63` |
+| **自由の女神像** | 11 | 石 800、鋼鉄 400、板金 400 | 船舶：汚染 **-60 %** （40464 より前の建設なら -20 %、推定） | `statue_of_liberty.con.lua:10-18`、`statue_of_liberty.con.lua:38`、`statue_of_liberty.con.lua:57` |
+| **頤和園** | 13 | 石 600、板 300、染料 300、家具 300 | 航空機：汚染 **-60 %** （40464 より前の建設なら -20 %、推定） | `summer_palace.con.lua:10-22`、`summer_palace.con.lua:44`、`summer_palace.con.lua:63` |
 | **オペラハウス** | 14 | 石 800、ガラス 400、板金 400、生地 400 | 列車：快適性 **+25 %** | `opera_house.con.lua:10-22`、`opera_house.con.lua:44`、`opera_house.con.lua:63` |
 | **国会議事堂** | 15 | 石 800、板 400、ガラス 400、家具 400 | 道路車両、列車、船舶、航空機：最高速度 **+20 %** | `westminster.con.lua:10-22`、`westminster.con.lua:45`、`westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ fact: 2–4 年 | UFO が現れる間隔
 
 ## ランドマークの建設
 
-- 現場には **4 段階**がある。貨物が届くにつれて進む：全貨物の 3 分の 1 で段階 2、3 分の 2 で段階 3、100 % で完成。各貨物は自分の量までしか数えないので、余分な石で足りない板を補うことはできない（`landmarks.script.tl:34-46`）。
-- ボーナスはランドマークが**完成**したときにだけ働く（`landmark_util_serialized.tl:393-395`）。そのとき「建設完了」のメッセージが出る（`landmarks.script.tl:49-61`）。
-- **ランドマークの必要資源** 設定はすべての貨物に倍率をかける：なし ×0、低 ×0.5、ノーマル ×1、高 ×2、極高 ×4。プリセットはイージー ×0.5、ノーマル ×1、ハード ×2、ベリーハード ×4。×0 では設置した時点でランドマークが完成する（`difficulty_util.tl:40`、`difficulty_util.tl:107`、`difficulty_util.tl:135`、`difficulty_util.tl:162`、`difficulty_util.tl:189`、`landmarks.script.tl:38`、`landmarks.script.tl:46`）。
+- 現場には **4 段階**がある。貨物が届くにつれて進む：全貨物の 3 分の 1 で段階 2、3 分の 2 で段階 3、100 % で完成。各貨物は自分の量までしか数えないので、余分な石で足りない板を補うことはできない（`landmarks.script.tl:65-73`）。
+- ボーナスはランドマークが**完成**したときにだけ働く（`landmark_util_serialized.tl:393-395`）。そのとき「建設完了」のメッセージが出る（`landmarks.script.tl:76-88`）。
+- **ランドマークの必要資源** 設定はすべての貨物に倍率をかける：なし ×0、低 ×0.5、ノーマル ×1、高 ×2、極高 ×4。プリセットはイージー ×0.5、ノーマル ×1、ハード ×2、ベリーハード ×4。×0 では設置した時点でランドマークが完成する（`difficulty_util.tl:40`、`difficulty_util.tl:107`、`difficulty_util.tl:135`、`difficulty_util.tl:162`、`difficulty_util.tl:189`、`landmarks.script.tl:65`、`landmarks.script.tl:73`）。
 
 ## ボーナスを受けるのは誰か
 
-- ボーナスは**ランドマークに最も近い町**と、最も近い町がその町である、対象の輸送手段の車両に与えられる（`landmark_util.tl:6-47`、`landmarks.script.tl:208-236`）。
-- 車両が別の町のエリアに入ると、その町のボーナスを受け、前のボーナスは失う（`landmarks.script.tl:279-299`）。
+- ボーナスは**ランドマークに最も近い町**と、最も近い町がその町である、対象の輸送手段の車両に与えられる（`landmark_util.tl:6-47`、`landmarks.script.tl:244-272`）。
+- 車両が別の町のエリアに入ると、その町のボーナスを受け、前のボーナスは失う（`landmarks.script.tl:315-342`）。
 - 同じ町にある複数のランドマークのボーナスは**加算される**：最高速度 +20 % が 2 つで +40 % になる（`landmark_util.tl:46`、`vehicle_modifier.script.tl:3-16`）。
 
 ```engine
@@ -89,6 +89,6 @@ fact: 2–4 年 | UFO が現れる間隔
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: ベースのランドマークは 9 個、ランク 2 から 15 までに 1 つずつ、さらに DLC のランドマーク 3 個がランク 1。どれも届けた貨物で 4 段階で建ち、ランドマークの必要資源 ×0 から ×4 で倍率がかかる。完成すると、最も近い町の 1 つの輸送手段の車両に 1 つのボーナス（最高速度 +20 % か +25 %、汚染 -20 %、騒音 -25 %、快適性 +25 %）を与え、ボーナスは加算される。祝賀は評判を 50 % か 20 % 上げる。UFO は 2 から 4 年ごとに来る。
+scripts: ベースのランドマークは 9 個、ランク 2 から 15 までに 1 つずつ、さらに DLC のランドマーク 3 個がランク 1。どれも届けた貨物で 4 段階で建ち、ランドマークの必要資源 ×0 から ×4 で倍率がかかる。完成すると、最も近い町の 1 つの輸送手段の車両に 1 つのボーナス（最高速度 +20 % か +25 %、汚染 -60 %、騒音 -25 %、快適性 +25 %）を与え、ボーナスは加算される。祝賀は評判を 50 % か 20 % 上げる。UFO は 2 から 4 年ごとに来る。
 result: adds
 ```

@@ -4,8 +4,8 @@ summary: How residents get a job at an industry, which ones count for the boost,
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | workers needed for the boost
 fact: 2 years | how long an arrival counts
 fact: ×1.5–2.5 | boost factor, fixed per industry

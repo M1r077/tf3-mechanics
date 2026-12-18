@@ -4,10 +4,10 @@ summary: Quanto cada ponto de referência custa em carga, quando é desbloqueado
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | pontos de referência: 9 no jogo base (níveis 2 a 15), mais 3 com os pacotes DLC (nível 1)
-fact: +20 % / +25 % / −20 % / −25 % | velocidade máxima, poluição ou conforto para os veículos da sua cidade
+fact: +20 % / +25 % / −60 % / −25 % | velocidade máxima, poluição ou conforto para os veículos da sua cidade
 fact: ×0 a ×4 | de carga necessária, com a configuração Recursos Necessários para Marcos
 fact: 2-4 anos | entre dois OVNIs
 ---
@@ -22,11 +22,11 @@ Carga com **Recursos Necessários para Marcos** ×1 (Normal).
 |---|---|---|---|---|
 | **Anfiteatro** | 2 | 800 de pedra | veículos rodoviários: ruído **−25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Grande Farol** | 5 | 1.200 de pedra, 200 de combustível | navios: velocidade máxima **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **Castelo de Himeji** | 7 | 1.200 de pedra, 400 tábuas | trens: poluição **−20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **Castelo de Himeji** | 7 | 1.200 de pedra, 400 tábuas | trens: poluição **−60 %** (−20 % se construído antes da 40464, deduzido) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Museu Naval** | 9 | 600 troncos, 600 tábuas, 200 de tecido | navios: conforto **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Castelo Neuschwanstein** | 10 | 1.000 de pedra, 600 tábuas, 200 corantes | veículos rodoviários: conforto **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Estátua da Liberdade** | 11 | 800 de pedra, 400 de aço, 400 chapas metálicas | navios: poluição **−20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Palácio de Verão** | 13 | 600 de pedra, 300 tábuas, 300 corantes, 300 móveis | aeronaves: poluição **−20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Estátua da Liberdade** | 11 | 800 de pedra, 400 de aço, 400 chapas metálicas | navios: poluição **−60 %** (−20 % se construído antes da 40464, deduzido) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Palácio de Verão** | 13 | 600 de pedra, 300 tábuas, 300 corantes, 300 móveis | aeronaves: poluição **−60 %** (−20 % se construído antes da 40464, deduzido) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Teatro de Ópera** | 14 | 800 de pedra, 400 de vidro, 400 chapas metálicas, 400 de tecido | trens: conforto **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Palácio de Westminster** | 15 | 800 de pedra, 400 tábuas, 400 de vidro, 400 móveis | veículos rodoviários, trens, navios e aeronaves: velocidade máxima **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Carga com **Recursos Necessários para Marcos** ×1 (Normal).
 
 ## Construindo um ponto de referência
 
-- O canteiro tem **4 estágios**. Ele avança conforme a carga chega: estágio 2 com um terço de toda a carga, estágio 3 com dois terços, pronto com 100 %. Cada carga só conta até a sua própria quantidade, então pedra extra não compensa tábuas faltando (`landmarks.script.tl:34-46`).
-- O bônus só funciona quando o ponto de referência está **pronto** (`landmark_util_serialized.tl:393-395`). A mensagem "Construção finalizada" aparece nesse momento (`landmarks.script.tl:49-61`).
-- A configuração **Recursos Necessários para Marcos** multiplica toda a carga: Nenhum ×0, Baixo ×0,5, Normal ×1, Alto ×2 ou Muito Alto ×4. As predefinições são Fácil ×0,5, Normal ×1, Difícil ×2, Muito Difícil ×4. Com ×0 um ponto de referência fica pronto assim que é posicionado (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- O canteiro tem **4 estágios**. Ele avança conforme a carga chega: estágio 2 com um terço de toda a carga, estágio 3 com dois terços, pronto com 100 %. Cada carga só conta até a sua própria quantidade, então pedra extra não compensa tábuas faltando (`landmarks.script.tl:65-73`).
+- O bônus só funciona quando o ponto de referência está **pronto** (`landmark_util_serialized.tl:393-395`). A mensagem "Construção finalizada" aparece nesse momento (`landmarks.script.tl:76-88`).
+- A configuração **Recursos Necessários para Marcos** multiplica toda a carga: Nenhum ×0, Baixo ×0,5, Normal ×1, Alto ×2 ou Muito Alto ×4. As predefinições são Fácil ×0,5, Normal ×1, Difícil ×2, Muito Difícil ×4. Com ×0 um ponto de referência fica pronto assim que é posicionado (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Quem recebe o bônus
 
-- O bônus vai para a cidade **mais próxima do ponto de referência**, e para os veículos do tipo de transporte indicado cuja cidade mais próxima é essa cidade (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- Quando um veículo entra na área de outra cidade, ele recebe os bônus dessa cidade e perde os antigos (`landmarks.script.tl:279-299`).
+- O bônus vai para a cidade **mais próxima do ponto de referência**, e para os veículos do tipo de transporte indicado cuja cidade mais próxima é essa cidade (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- Quando um veículo entra na área de outra cidade, ele recebe os bônus dessa cidade e perde os antigos (`landmarks.script.tl:315-342`).
 - Os bônus de vários pontos de referência na mesma cidade **se somam**: duas velocidades máximas de +20 % dão +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ Uma celebração é a pequena festa mostrada sobre uma cidade quando algo aconte
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Nove pontos de referência base, um por nível de 2 a 15, mais três pontos de referência de DLC no nível 1, cada um construído com carga entregue em 4 estágios, escalada por Recursos Necessários para Marcos de ×0 a ×4. Depois de pronto, cada um dá um bônus (+20 % ou +25 % de velocidade máxima, −20 % de poluição, −25 % de ruído ou +25 % de conforto) aos veículos de um tipo de transporte na cidade mais próxima; os bônus se somam. Celebrações dão 50 % ou 20 % de Reputação; um OVNI vem a cada 2 a 4 anos.
+scripts: Nove pontos de referência base, um por nível de 2 a 15, mais três pontos de referência de DLC no nível 1, cada um construído com carga entregue em 4 estágios, escalada por Recursos Necessários para Marcos de ×0 a ×4. Depois de pronto, cada um dá um bônus (+20 % ou +25 % de velocidade máxima, −60 % de poluição, −25 % de ruído ou +25 % de conforto) aos veículos de um tipo de transporte na cidade mais próxima; os bônus se somam. Celebrações dão 50 % ou 20 % de Reputação; um OVNI vem a cada 2 a 4 anos.
 result: adds
 ```

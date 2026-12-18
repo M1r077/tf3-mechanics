@@ -4,8 +4,8 @@ summary: Od czego zależy, czy pojazd ładuje się na przystanku szybko, czy wol
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | specjalistyczna sekcja peronu
 fact: ×0,25 | niewłaściwa sekcja lub za długi pociąg
 fact: ×4 | najlepszy przypadek: specjalistyczny peron i magazyn
@@ -31,12 +31,12 @@ Dla gry peron nie jest rzędem modułów, lecz **listą sekcji, po jednej na ka�
 |---|---|---|
 | na sekcji swojej klasy (wagony do towarów sypkich na sekcji do towarów sypkich) | **×2** | `modular_station.script.lua:1042` |
 | na sekcji uniwersalnej | ×1 | `modular_station.script.lua:1042` |
-| na peronie nie ma sekcji ich klasy | **×0,25** (stała podpowiedzi ładowania; sam mnożnik stosuje silnik) | `cargo_react_util.tl:60` |
-| poza długością peronu (za długi pociąg) | **×0,25** (stała podpowiedzi ładowania; sam mnożnik stosuje silnik) | `cargo_react_util.tl:61` |
+| na peronie nie ma sekcji ich klasy | **×0,25** (stała podpowiedzi ładowania; sam mnożnik stosuje silnik) | `cargo_react_util.tl:61` |
+| poza długością peronu (za długi pociąg) | **×0,25** (stała podpowiedzi ładowania; sam mnożnik stosuje silnik) | `cargo_react_util.tl:62` |
 
-- Mnożnik jest **mieszany według udziału w pociągu**: jeśli 3/4 wagonów pasuje, a 1/4 nie, mnożnik wynosi ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:63-70`; ten sam podział gra pokazuje jako „Częściowo specjalistyczny terminal”).
+- Mnożnik jest **mieszany według udziału w pociągu**: jeśli 3/4 wagonów pasuje, a 1/4 nie, mnożnik wynosi ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:64-71`; ten sam podział gra pokazuje jako „Częściowo specjalistyczny terminal”).
 - **Gdzie** wagony stoją na peronie, nie ma znaczenia, liczą się tylko zsumowane długości (zmierzone w grze).
-- Drogi: specjalistyczne terminale ciężarówek dają ×2 (`modular_terminal.script.lua:2956`); małe przystanki uliczne dają zawsze ×1 (`small_stops.script.lua:19`).
+- Drogi: specjalistyczne terminale ciężarówek dają ×2 (`modular_terminal.script.lua:2957`); małe przystanki uliczne dają zawsze ×1 (`small_stops.script.lua:19`).
 - Perony pasażerskie dają ×1.
 
 ## 3. Mnożnik zapasu
@@ -45,12 +45,12 @@ Przy rozładunku każda jednostka towaru trafia do odbiorcy: modułu magazynu, z
 
 | Odbiorca | Mnożnik | Źródło |
 |---|---|---|
-| **specjalistyczny** moduł magazynu (płyny, towary sypkie, towary niewymiarowe, produkty) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| magazyn **uniwersalny** | ×1 | `warehouse.script.lua:272-285` |
+| **specjalistyczny** moduł magazynu (płyny, towary sypkie, towary niewymiarowe, produkty) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| magazyn **uniwersalny** | ×1 | `warehouse.script.lua:274-288` |
 | zakład przemysłowy | ×1 | zmierzone w grze |
 
 - Każdy moduł magazynu żąda ×2, ale moduły uniwersalne tylko dodają pojemność do **jednego wspólnego zapasu uniwersalnego**, który jest tworzony z ×1. Własny zapas z ×2 dostają tylko moduły specjalistyczne.
-- Podpowiedź w grze nazywa ten mnożnik „Specjalistyczny magazyn: +100 %” (`cargo_react_util.tl:51-54`).
+- Podpowiedź w grze nazywa ten mnożnik „Specjalistyczny magazyn: +100 %” (`cargo_react_util.tl:52-55`).
 - Podczas jednego rozładunku gra obsługuje odbiorców **po kolei**, więc gdy część towaru trafia do magazynu, a część do zakładu, szybkość zmienia się w trakcie rozładunku pociągu (zmierzone w grze).
 
 ```engine
@@ -59,8 +59,8 @@ To, który odbiorca dostaje każdą jednostkę, oraz końcowe mnożenie odbywaj�
 
 ## Co pokazuje gra
 
-- Wskaźnik załadunku jest rysowany jako **przyspieszony** powyżej ×1,5 i jako **spowolniony** poniżej ×0,75 (`cargo_react_util.tl:119-122`).
-- Najedź na niego kursorem: podpowiedź wymienia „Specjalistyczny terminal”, „Specjalizacje nie pasują do siebie”, „Zbyt krótki terminal” i „Specjalistyczny magazyn”, każdy z jego wartością procentową (`cargo_react_util.tl:76-99`).
+- Wskaźnik załadunku jest rysowany jako **przyspieszony** powyżej ×1,5 i jako **spowolniony** poniżej ×0,75 (`cargo_react_util.tl:120-123`).
+- Najedź na niego kursorem: podpowiedź wymienia „Specjalistyczny terminal”, „Specjalizacje nie pasują do siebie”, „Zbyt krótki terminal” i „Specjalistyczny magazyn”, każdy z jego wartością procentową (`cargo_react_util.tl:77-100`).
 
 ## Przykład
 
@@ -88,20 +88,18 @@ Każdy przystanek linii ma listę **Ładunek**, w oknie „Filtr towarów” prz
 
 | Opcja w „Filtr towarów” | Co robi | Źródło |
 |---|---|---|
-| „Wymuś rozładowanie wszystkich towarów po przybyciu” | podpowiedź: „Rozładuj towary, nawet jeśli zapasy są pełne”; towar, który się nie mieści, jest niszczony: gra podaje stację jako cel, a stacja nigdy nie zużywa towaru (zmierzone w grze). Wyłączona dla nowego przystanku. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| „Przy zmianie konfiguracji zniszcz ładunek po przybyciu” | rozładowuje lub niszczy towar na pokładzie, gdy na tym przystanku czeka towar dla innej konfiguracji załadunku pojazdu; co z tych dwóch, decyduje silnik | `cargofilter_window.tl:767` |
-| „Zastąp nowym ładunkiem, jeśli jest dostępny” | niszczy towar, który wrócił na przystanek, gdzie go załadowano, gdy czeka nowszy towar tego samego rodzaju | `cargofilter_window.tl:778` |
-
-- Gdy pierwsza opcja jest wyłączona, ikona towaru pokazuje „≤”, a podpowiedź „Rozładuj tylko, jeśli jest miejsce” (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| „Wymuś rozładowanie wszystkich towarów po przybyciu” | podpowiedź: „Rozładuj towary, nawet jeśli zapasy są pełne”; towar, który się nie mieści, jest niszczony: gra podaje stację jako cel, a stacja nigdy nie zużywa towaru (zmierzone w grze). Wyłączona dla nowego przystanku. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| „Przy zmianie konfiguracji zniszcz ładunek po przybyciu” | rozładowuje lub niszczy towar na pokładzie, gdy na tym przystanku czeka towar dla innej konfiguracji załadunku pojazdu; co z tych dwóch, decyduje silnik | `cargofilter_window.tl:830` |
+| „Zastąp nowym ładunkiem, jeśli jest dostępny” | niszczy towar, który wrócił na przystanek, gdzie go załadowano, gdy czeka nowszy towar tego samego rodzaju | `cargofilter_window.tl:841` |
 
 ## Kilka towarów na jednej linii
 
-- Lista **Ładunek** przystanku to tak/nie dla każdego rodzaju towaru, **bez kolejności**: gracz nie może ustawić, który towar jest ładowany jako pierwszy. Ikony są po prostu rysowane w kolejności towarów w grze (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- Lista **Ładunek** przystanku to tak/nie dla każdego rodzaju towaru, **bez kolejności**: gracz nie może ustawić, który towar jest ładowany jako pierwszy. Ikony są po prostu rysowane w kolejności towarów w grze (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - Wagon lub ciężarówka przyjmujące kilka towarów mają w każdym przedziale kilka **konfiguracji załadunku**; pojemność przedziału to największa z nich, a nie ich suma (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). Przewożą więc naraz tylko jedną z nich.
-- Nowe pojazdy mają włączony automatyczny wybór konfiguracji dla każdego przedziału (`vehicle_react_util.tl:339`), a gra nie ma żadnego okna do ręcznego wyboru towaru pojazdu.
-- Pasażerowie i towary mogą dzielić linię: skrypty nigdy nie odrzucają towaru na przystanku dlatego, że przyjmuje on też pasażerów (`line_util.tl:1383-1388`). Towar jest usuwany tylko z przystanku, którego terminal nie może ładować ani rozładowywać towarów (`line_util.tl:556-561`).
+- Nowe pojazdy mają włączony automatyczny wybór konfiguracji dla każdego przedziału (`vehicle_react_util.tl:340`), a gra nie ma żadnego okna do ręcznego wyboru towaru pojazdu.
+- Pasażerowie i towary mogą dzielić linię: skrypty nigdy nie odrzucają towaru na przystanku dlatego, że przyjmuje on też pasażerów (`line_util.tl:1639-1644`). Towar jest usuwany tylko z przystanku, którego terminal nie może ładować ani rozładowywać towarów (`line_util.tl:633-659`).
 - Przy kilku towarach **Do pełna (dowolny)** i **Do pełna (wszystkie)** działają inaczej: zobacz [Ustawienia odjazdu: ładowanie do pełna, Poziom napełnienia i czasy postoju](departure.html).
-- Gdy konfiguracja nie pasuje, linia pokazuje **Niektóre konfiguracje rodzajów ładunków tej linii są sprzeczne**, na przykład "Brak na linii pojazdu mogącego załadować towar pomimo skonfigurowania jego załadunku." (`line_warning.script.tl:10-36`).
+- Gdy konfiguracja nie pasuje, gra pokazuje powiadomienie **Line Issue**, na przykład "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (żaden pojazd linii nie może przewozić tego towaru) (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 O tym, w jakiej kolejności ładowanych jest kilka towarów, jak wspólny zapas jest dzielony między czekające pojazdy i jak pojazd wybiera konfigurację załadunku, decyduje silnik.
@@ -109,12 +107,12 @@ O tym, w jakiej kolejności ładowanych jest kilka towarów, jak wspólny zapas 
 
 ## Konfiguracja automatyczna
 
-Dopóki nikt nie zapisał zmiany w oknie „Filtr towarów” przystanku, co wyłącza ją na tej linii na stałe (`line_util.tl:497-500`, `cargofilter_window.tl:438`), gra sama wypełnia listy Ładunek za każdym razem, gdy linia jest tworzona, przystanek jest dodawany lub usuwany, kolejność przystanków się zmienia albo dodawany jest punkt trasy (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Przeniesienie przystanku na inną stację lub peron oraz usunięcie lub przesunięcie punktu trasy jej nie uruchamiają (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+Dopóki nikt nie zapisał zmiany w oknie „Filtr towarów” przystanku, co wyłącza ją na tej linii na stałe (`line_util.tl:956-959`, `cargofilter_window.tl:530`), gra sama wypełnia listy Ładunek za każdym razem, gdy linia jest tworzona, przystanek jest dodawany lub usuwany, kolejność przystanków się zmienia albo dodawany jest punkt trasy (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Przeniesienie przystanku na inną stację lub peron oraz usunięcie lub przesunięcie punktu trasy jej nie uruchamiają (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- Zaczyna od pustych list, z pasażerami na stacjach pasażerskich (`line_util.tl:544-590`).
-- Szuka producentów i odbiorców tylko wśród zakładów i budynków miejskich: magazyny się nie liczą (`cargo_util.tl:518-526`).
-- Wpisuje towar na listę Ładunek przystanku, gdy towar jest potrzebny dalej, a na przystanku nic go nie przyjmuje. Magazyn liczy się tak, jakby przyjmował wszystko, co przechowuje (`line_util.tl:678-695`): na przystanku obok magazynu, który przechowuje ten towar, towar zostaje poza listą, a pociąg go tam rozładowuje.
-- Gdy tylko filtr zostanie zmieniony ręcznie, linia jest oznaczona jako własna (`cargofilter_window.tl:438`) i konfiguracja automatyczna już jej nie rusza, nawet gdy później dochodzą przystanki (`line_util.tl:498`).
+- Zaczyna od pustych list. Pasażerowie zostają tylko wtedy, gdy co najmniej 2 przystanki przyjmują pasażerów, a linia naprawdę łączy ludzi: przystanek z obszarem zasięgu albo domy po jednej stronie i miejsca pracy po drugiej (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Producentami i odbiorcami są zakłady i budynki miejskie. Magazyn wchodzi do gry tylko tam, gdzie któregoś brakuje: jest **źródłem** towaru, którego potrzebuje odbiorca na linii, a którego nic na linii nie produkuje, oraz **celem** towaru produkowanego na linii, którego nic na linii nie zużywa (`line_util.tl:753-786`). Gdy moduł wyspecjalizowany ma za mało wolnych miejsc na oba, najpierw odpada towar premii, potem cel (`line_util.tl:842-865`).
+- Przystanek ładuje towar, gdy inny przystanek linii go przyjmuje, a towar zostaje na liście załadunku kolejnych przystanków aż do pierwszego, który go przyjmuje, więc nie jest rozładowywany po drodze (`line_util.tl:893-911`, `line_util.tl:926-954`). Magazyn po drodze nie przechwytuje już więc towaru przeznaczonego dla zakładu dalej na trasie. Jeśli nic nie pasuje, każdy przystanek ładuje to, co produkuje (`line_util.tl:913-924`).
+- Gdy tylko filtr zostanie zmieniony ręcznie, linia jest oznaczona jako własna (`cargofilter_window.tl:530`) i konfiguracja automatyczna już jej nie rusza, nawet gdy później dochodzą przystanki (`line_util.tl:957`).
 
 ```engine
 Skrypty tylko zapisują listy Ładunek; samo rozładowanie wykonuje silnik. Powyższą regułę (to, czego nie ma na liście, jest rozładowywane do każdego zapasu, który to przyjmuje) zaobserwowano w grze z [Platform Details](https://mod.io/g/transportfever3/m/platform-details), listopad 2026.

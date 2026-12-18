@@ -4,10 +4,10 @@ summary: 각 랜드마크에 필요한 화물, 해제되는 랭크, 그 마을 �
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | 랜드마크: 기본 게임에 9개(랭크 2~15), DLC 팩으로 3개 더(랭크 1)
-fact: +20 % / +25 % / -20 % / -25 % | 그 마을 운송 수단의 최고 속도, 오염 또는 편안함
+fact: +20 % / +25 % / -60 % / -25 % | 그 마을 운송 수단의 최고 속도, 오염 또는 편안함
 fact: ×0 ~ ×4 | 랜드마크 필요 자원 설정에 따른 필요 화물 배율
 fact: 2–4년 | UFO 두 대 사이의 간격
 ---
@@ -22,11 +22,11 @@ fact: 2–4년 | UFO 두 대 사이의 간격
 |---|---|---|---|---|
 | **원형극장** | 2 | 석재 800 | 도로 차량: 소음 **-25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **알렉산드리아 등대** | 5 | 석재 1,200, 연료 200 | 선박: 최고 속도 **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **히메지성** | 7 | 석재 1,200, 널빤지 400 | 열차: 오염 **-20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **히메지성** | 7 | 석재 1,200, 널빤지 400 | 열차: 오염 **-60 %** (40464 이전 건설 시 -20 %, 추정) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **선박 박물관** | 9 | 통나무 600, 널빤지 600, 천 200 | 선박: 편안함 **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **노이슈반슈타인 성** | 10 | 석재 1,000, 널빤지 600, 염료 200 | 도로 차량: 편안함 **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **자유의 여신상** | 11 | 석재 800, 강철 400, 판금 400 | 선박: 오염 **-20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **이화원** | 13 | 석재 600, 널빤지 300, 염료 300, 가구 300 | 항공기: 오염 **-20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **자유의 여신상** | 11 | 석재 800, 강철 400, 판금 400 | 선박: 오염 **-60 %** (40464 이전 건설 시 -20 %, 추정) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **이화원** | 13 | 석재 600, 널빤지 300, 염료 300, 가구 300 | 항공기: 오염 **-60 %** (40464 이전 건설 시 -20 %, 추정) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **오페라 하우스** | 14 | 석재 800, 유리 400, 판금 400, 천 400 | 열차: 편안함 **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **국회의사당** | 15 | 석재 800, 널빤지 400, 유리 400, 가구 400 | 도로 차량, 열차, 선박, 항공기: 최고 속도 **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ fact: 2–4년 | UFO 두 대 사이의 간격
 
 ## 랜드마크 건설
 
-- 현장에는 **4단계**가 있다. 화물이 도착하면서 올라간다: 전체 화물의 3분의 1에서 2단계, 3분의 2에서 3단계, 100 %에서 완성. 각 화물은 자기 양까지만 세므로, 남는 석재로 모자란 널빤지를 채울 수 없다(`landmarks.script.tl:34-46`).
-- 보너스는 랜드마크가 **완성**되었을 때만 작동한다(`landmark_util_serialized.tl:393-395`). 그때 "건축 완료됨" 메시지가 나온다(`landmarks.script.tl:49-61`).
-- **랜드마크 필요 자원** 설정은 모든 화물에 배율을 곱한다: 없음 ×0, 낮음 ×0.5, 보통 ×1, 높음 ×2, 아주 높음 ×4. 프리셋은 쉬움 ×0.5, 보통 ×1, 어려움 ×2, 매우 어려움 ×4. ×0에서는 배치하자마자 랜드마크가 완성된다(`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- 현장에는 **4단계**가 있다. 화물이 도착하면서 올라간다: 전체 화물의 3분의 1에서 2단계, 3분의 2에서 3단계, 100 %에서 완성. 각 화물은 자기 양까지만 세므로, 남는 석재로 모자란 널빤지를 채울 수 없다(`landmarks.script.tl:65-73`).
+- 보너스는 랜드마크가 **완성**되었을 때만 작동한다(`landmark_util_serialized.tl:393-395`). 그때 "건축 완료됨" 메시지가 나온다(`landmarks.script.tl:76-88`).
+- **랜드마크 필요 자원** 설정은 모든 화물에 배율을 곱한다: 없음 ×0, 낮음 ×0.5, 보통 ×1, 높음 ×2, 아주 높음 ×4. 프리셋은 쉬움 ×0.5, 보통 ×1, 어려움 ×2, 매우 어려움 ×4. ×0에서는 배치하자마자 랜드마크가 완성된다(`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## 누가 보너스를 받나
 
-- 보너스는 **랜드마크에서 가장 가까운 마을**과, 가장 가까운 마을이 그 마을인 해당 운송 수단의 차량에 간다(`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- 운송 수단이 다른 마을의 영역으로 들어가면 그 마을의 보너스를 받고 이전 보너스는 잃는다(`landmarks.script.tl:279-299`).
+- 보너스는 **랜드마크에서 가장 가까운 마을**과, 가장 가까운 마을이 그 마을인 해당 운송 수단의 차량에 간다(`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- 운송 수단이 다른 마을의 영역으로 들어가면 그 마을의 보너스를 받고 이전 보너스는 잃는다(`landmarks.script.tl:315-342`).
 - 같은 마을에 있는 여러 랜드마크의 보너스는 **합산된다**: 최고 속도 +20 % 두 개면 +40 %(`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ fact: 2–4년 | UFO 두 대 사이의 간격
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: 기본 랜드마크 9개, 랭크 2부터 15까지 하나씩, 그리고 랭크 1의 DLC 랜드마크 3개. 모두 배달된 화물로 4단계에 걸쳐 지어지며 랜드마크 필요 자원 ×0~×4로 배율이 붙는다. 완성되면 가장 가까운 마을에서 한 운송 수단의 차량에 보너스 하나(최고 속도 +20 % 또는 +25 %, 오염 -20 %, 소음 -25 %, 편안함 +25 %)를 주며, 보너스는 합산된다. 축하 행사는 평판을 50 % 또는 20 % 올리고, UFO는 2~4년마다 온다.
+scripts: 기본 랜드마크 9개, 랭크 2부터 15까지 하나씩, 그리고 랭크 1의 DLC 랜드마크 3개. 모두 배달된 화물로 4단계에 걸쳐 지어지며 랜드마크 필요 자원 ×0~×4로 배율이 붙는다. 완성되면 가장 가까운 마을에서 한 운송 수단의 차량에 보너스 하나(최고 속도 +20 % 또는 +25 %, 오염 -60 %, 소음 -25 %, 편안함 +25 %)를 주며, 보너스는 합산된다. 축하 행사는 평판을 50 % 또는 20 % 올리고, UFO는 2~4년마다 온다.
 result: adds
 ```

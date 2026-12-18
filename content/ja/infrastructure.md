@@ -4,8 +4,8 @@ summary: 線路と道路の種類ごとの速度、価格、維持費、橋、�
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | シンプルな線路、標準線路、高速線路
 fact: ×9 | シンプルな線路と比べた高速線路の価格と維持費
 fact: +30 % | 線路に架線を付けるときの価格
@@ -22,8 +22,8 @@ fact: -65 % | 防音壁を付けた道路や線路の騒音
 | 標準線路 | 1930 | 160 km/h | 18万 | 3万 | `standard.street_template.lua:4`、`standard.street_template.lua:11`、`standard.street_template.lua:30`、`standard.street_template.lua:35` |
 | 高速線路 | 1980 | 350 km/h | 54万 | 9万 | `high_speed.street_template.lua:4`、`high_speed.street_template.lua:11`、`high_speed.street_template.lua:30`、`high_speed.street_template.lua:35` |
 
-- **架線** は線路より **30 %** 高い（`mod.script.tl:24-25`）。シンプルな線路では 1921 年から、より新しい種類では登場時から使える（`simple_catenary.street_template.lua:4`）。ファイル上は年ごとの追加費用はなく、電化版の維持費は同じである（`simple_catenary.street_template.lua:34`）。
-- 3 種類とも勾配とカーブの条件は同じ：建設時は **8.5 %**（**勾配** スライダーの上限）、線路の形状としては最大 13 %、カーブ半径は建設時 55 m、最小 40 m（`standard.street_template.lua:36-37`、`standard.street_template.lua:48-49`、`construction_react_util.tl:241-242`、`construction_react_util.tl:1824`）。
+- **架線** は線路より **30 %** 高い（`mod.script.tl:36-37`）。シンプルな線路では 1921 年から、より新しい種類では登場時から使える（`simple_catenary.street_template.lua:4`）。ファイル上は年ごとの追加費用はなく、電化版の維持費は同じである（`simple_catenary.street_template.lua:34`）。
+- 3 種類とも勾配とカーブの条件は同じ：建設時は **8.5 %**（**勾配** スライダーの上限）、線路の形状としては最大 13 %、カーブ半径は建設時 55 m、最小 40 m（`standard.street_template.lua:36-37`、`standard.street_template.lua:48-49`、`construction_react_util.tl:240-241`、`construction_react_util.tl:1830`）。
 - 線路そのものの汚染は種類とともに増える：2、4、6（`simple.street_template.lua:18`、`standard.street_template.lua:20`、`high_speed.street_template.lua:20`）。
 
 ```engine
@@ -51,11 +51,11 @@ fact: -65 % | 防音壁を付けた道路や線路の騒音
 | 2車線高速道路 | 1940 年から | 120 km/h | 36万 | 6万 | `highway_new_medium.street_template.lua:10`、`highway_new_medium.street_template.lua:32`、`highway_new_medium.street_template.lua:61` |
 | 3車線高速道路 | 1940 年から | 120 km/h | 54万 | 9万 | `highway_new_large.street_template.lua:10`、`highway_new_large.street_template.lua:32`、`highway_new_large.street_template.lua:69` |
 | トラム線路（旧） | 1910 年まで | 40 km/h | 3.6万 | 6,000 | `tram_old.street_template.lua:4-5`、`tram_old.street_template.lua:8`、`tram_old.street_template.lua:27`、`tram_old.street_template.lua:40` |
-| トラム線路（新） | 1925 年から | 100 km/h | 12万 | 2万 | `tram_new.street_template.lua:4`、`tram_new.street_template.lua:9`、`tram_new.street_template.lua:29`、`tram_new.street_template.lua:42` |
+| トラム線路（新） | 1940 年から | 100 km/h | 12万 | 2万 | `tram_new.street_template.lua:4`、`tram_new.street_template.lua:9`、`tram_new.street_template.lua:29`、`tram_new.street_template.lua:42` |
 
 - **1940 年の切り替え** で町の道路は 10 km/h 速くなるが、建設も毎年の維持も **3 倍** 高くなる。小さな道路は 1 km あたり 6万 から 18万 になる。
 - 田舎道の中・大の種類は、同じ速度で小の 2 倍と 3 倍かかる（`country_new_large.street_template.lua:10`、`country_new_large.street_template.lua:31`）。
-- 道路への追加：**バスレーン** は道路の価格の +10 %、**トラムの線路** は +20 %、**電化されたトラムの線路** は +40 %（`mod.script.tl:24-28`）。
+- 道路への追加：**バスレーン** は道路の価格の +10 %、**トラムの線路** は +20 %、**電化されたトラムの線路** は +40 %（`mod.script.tl:36-40`）。
 - プレイヤーは通常、自分で建てた道路であっても道路を所有しない。道路ツールで道路の所有者を変えられる（公式 wiki）。道路の維持費を誰が払うかはエンジンが決める。
 
 ## 並木と防音壁
@@ -66,7 +66,7 @@ fact: -65 % | 防音壁を付けた道路や線路の騒音
 | 防音ツール | -65 % | 変化なし | 変化なし | 道路と線路。トンネル内は不可 | `barrier_b.edge.lua:43`、`barrier_b.edge.lua:47`、`barrier_track_b.edge.lua:43` |
 
 - どちらもファイル上は 100 と年 10 で、道路の 1 m あたりと同じ扱いである（`alley.edge.lua:8`、`alley.edge.lua:12`、`barrier_b.edge.lua:7`、`barrier_b.edge.lua:11`）。
-- 建設メニューの「並木付き」「防音壁付き」の道路は、これらの装飾が最初から付いた同じ道路である（`town_new_medium_trees.street_template.lua:12-14`）。建設メニューはその効果を合算する（`construction_react_util.tl:2119-2142`）。
+- 建設メニューの「並木付き」「防音壁付き」の道路は、これらの装飾が最初から付いた同じ道路である（`town_new_medium_trees.street_template.lua:12-14`）。建設メニューはその効果を合算する（`construction_react_util.tl:2125-2148`）。
 - そのため並木付きの道路は **4 分の 1 遅い**。並木付きの新しい街道（中）は 50 km/h ではなく約 38 km/h になる。
 
 ```tip scripts

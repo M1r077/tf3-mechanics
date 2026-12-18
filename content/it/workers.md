@@ -4,8 +4,8 @@ summary: Come i residenti trovano lavoro in un'industria, quali contano per il b
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | lavoratori necessari per il booster
 fact: 2 anni | per quanto tempo conta un arrivo
 fact: ×1,5–2,5 | fattore del booster, fisso per ogni industria

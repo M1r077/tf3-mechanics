@@ -4,8 +4,8 @@ summary: Prędkość, cena i utrzymanie każdego typu toru i ulicy, ile kosztuj�
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | tory podstawowe, standardowe i dużych prędkości
 fact: ×9 | cena i utrzymanie torów dużych prędkości w porównaniu z torami podstawowymi
 fact: +30 % | ceny toru za sieć trakcyjną
@@ -22,8 +22,8 @@ Każdy typ ulicy i toru ma prędkość maksymalną, cenę za metr i utrzymanie z
 | Tory standardowe | 1930 | 160 km/h | 180 000 | 30 000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Tory dużych prędkości | 1980 | 350 km/h | 540 000 | 90 000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- **Sieć trakcyjna** kosztuje **30 %** więcej niż tor (`mod.script.tl:24-25`). Jest dostępna od 1921 na torach podstawowych i od początku każdego nowszego typu (`simple_catenary.street_template.lua:4`). W plikach nie kosztuje nic dodatkowo rocznie: wariant elektryczny ma to samo utrzymanie (`simple_catenary.street_template.lua:34`).
-- Wszystkie trzy typy pozwalają na te same nachylenia i łuki: **8,5 %** przy budowie (suwak Pochyłość sięga do tej wartości), najwyżej 13 % dla kształtu toru oraz promień łuku 55 m przy budowie, co najmniej 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- **Sieć trakcyjna** kosztuje **30 %** więcej niż tor (`mod.script.tl:36-37`). Jest dostępna od 1921 na torach podstawowych i od początku każdego nowszego typu (`simple_catenary.street_template.lua:4`). W plikach nie kosztuje nic dodatkowo rocznie: wariant elektryczny ma to samo utrzymanie (`simple_catenary.street_template.lua:34`).
+- Wszystkie trzy typy pozwalają na te same nachylenia i łuki: **8,5 %** przy budowie (suwak Pochyłość sięga do tej wartości), najwyżej 13 % dla kształtu toru oraz promień łuku 55 m przy budowie, co najmniej 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - Zanieczyszczenie samego toru rośnie z typem: 2, 4 i 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ Tory dużych prędkości kosztują 9 razy więcej niż tory podstawowe, przy bud
 | Autostrada dwupasmowa | od 1940 | 120 km/h | 360 000 | 60 000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Autostrada trzypasmowa | od 1940 | 120 km/h | 540 000 | 90 000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Tory tramwajowe (stare) | do 1910 | 40 km/h | 36 000 | 6 000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Tory tramwajowe (nowe) | od 1925 | 100 km/h | 120 000 | 20 000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Tory tramwajowe (nowe) | od 1940 | 100 km/h | 120 000 | 20 000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - **Zmiana w 1940** sprawia, że ulice miejskie są o 10 km/h szybsze, ale **trzy razy** droższe, przy budowie i co roku: mała ulica drożeje z 60 000 do 180 000 za km.
 - Średnie i szerokie warianty szos kosztują 2 i 3 razy tyle co wąska, przy tej samej prędkości (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Dodatki do ulicy: **buspas** +10 %, **tor tramwajowy** +20 %, **elektryczny tor tramwajowy** +40 % ceny ulicy (`mod.script.tl:24-28`).
+- Dodatki do ulicy: **buspas** +10 %, **tor tramwajowy** +20 %, **elektryczny tor tramwajowy** +40 % ceny ulicy (`mod.script.tl:36-40`).
 - Gracz zwykle nie jest właścicielem ulic, nawet tych, które sam zbudował; narzędzia ulic mogą zmienić właściciela ulicy (oficjalna wiki). O tym, kto płaci za utrzymanie ulicy, decyduje silnik.
 
 ## Aleje i ekrany akustyczne
@@ -66,7 +66,7 @@ Tory dużych prędkości kosztują 9 razy więcej niż tory podstawowe, przy bud
 | Narzędzie ekranów akustycznych | -65 % | bez zmian | bez zmian | ulice i tory, nie w tunelach | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Oba kosztują w swoich plikach 100 i 10 rocznie, jak ulica za metr (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- Typy ulic „z drzewami” i „z ekranami” w menu budowy to te same ulice z już nałożonymi dekoracjami (`town_new_medium_trees.street_template.lua:12-14`). Menu budowy sumuje ich efekty (`construction_react_util.tl:2119-2142`).
+- Typy ulic „z drzewami” i „z ekranami” w menu budowy to te same ulice z już nałożonymi dekoracjami (`town_new_medium_trees.street_template.lua:12-14`). Menu budowy sumuje ich efekty (`construction_react_util.tl:2125-2148`).
 - Ulica z drzewami jest więc **o jedną czwartą wolniejsza**: nowa średnia ulica z drzewami pozwala na około 38 km/h zamiast 50.
 
 ```tip scripts

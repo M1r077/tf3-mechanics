@@ -4,8 +4,8 @@ summary: Geschwindigkeit, Preis und Unterhalt jedes Gleis- und Straßentyps, was
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | einfaches, Standard- und Hochgeschwindigkeitsgleis
 fact: ×9 | Preis und Unterhalt eines Hochgeschwindigkeitsgleises im Vergleich zum einfachen Gleis
 fact: +30 % | Preis der Oberleitung auf einem Gleis
@@ -22,8 +22,8 @@ Jeder Straßen- und Gleistyp hat eine Höchstgeschwindigkeit, einen Preis pro Me
 | Standardgleise | 1930 | 160 km/h | 180.000 | 30.000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Hochgeschwindigkeitsgleise | 1980 | 350 km/h | 540.000 | 90.000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- Die **Oberleitung** kostet **30 %** mehr als das Gleis (`mod.script.tl:24-25`). Sie ist ab 1921 auf dem einfachen Gleis verfügbar und ab dem Start jedes neueren Typs (`simple_catenary.street_template.lua:4`). Pro Jahr kostet sie laut den Dateien nichts extra: die elektrische Variante hat denselben Unterhalt (`simple_catenary.street_template.lua:34`).
-- Alle drei Typen erlauben dieselbe Steigung und dieselben Kurven: **8,5 %** beim Bauen (so weit geht der Regler Steigung), höchstens 13 % für die Form des Gleises, und einen Kurvenradius von 55 m beim Bauen, mindestens 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- Die **Oberleitung** kostet **30 %** mehr als das Gleis (`mod.script.tl:36-37`). Sie ist ab 1921 auf dem einfachen Gleis verfügbar und ab dem Start jedes neueren Typs (`simple_catenary.street_template.lua:4`). Pro Jahr kostet sie laut den Dateien nichts extra: die elektrische Variante hat denselben Unterhalt (`simple_catenary.street_template.lua:34`).
+- Alle drei Typen erlauben dieselbe Steigung und dieselben Kurven: **8,5 %** beim Bauen (so weit geht der Regler Steigung), höchstens 13 % für die Form des Gleises, und einen Kurvenradius von 55 m beim Bauen, mindestens 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - Die Verschmutzung des Gleises selbst steigt mit seinem Typ: 2, 4 und 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ Hochgeschwindigkeitsgleis kostet das 9-Fache des einfachen Gleises, beim Bau und
 | Zweispurige Autobahn | ab 1940 | 120 km/h | 360.000 | 60.000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Dreispurige Autobahn | ab 1940 | 120 km/h | 540.000 | 90.000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Tramgleise (alt) | bis 1910 | 40 km/h | 36.000 | 6.000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Tramgleise (neu) | ab 1925 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Tramgleise (neu) | ab 1940 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - Der **Wechsel 1940** macht Stadtstraßen 10 km/h schneller, aber **dreimal** so teuer, beim Bau und jedes Jahr: eine kleine Straße steigt von 60.000 auf 180.000 pro km.
 - Die mittlere und große Variante der Landstraßen kosten das 2- und 3-Fache der kleinen, bei gleicher Geschwindigkeit (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Zusätze zu einer Straße: eine **Busspur** +10 %, ein **Tramgleis** +20 %, ein **elektrisches Tramgleis** +40 % des Straßenpreises (`mod.script.tl:24-28`).
+- Zusätze zu einer Straße: eine **Busspur** +10 %, ein **Tramgleis** +20 %, ein **elektrisches Tramgleis** +40 % des Straßenpreises (`mod.script.tl:36-40`).
 - Der Spieler besitzt Straßen meist nicht, auch nicht die selbst gebauten; die Straßenwerkzeuge können den Besitzer einer Straße ändern (offizielles Wiki). Wer den Unterhalt einer Straße zahlt, entscheidet die Engine.
 
 ## Alleen und Lärmschutzwände
@@ -66,7 +66,7 @@ Hochgeschwindigkeitsgleis kostet das 9-Fache des einfachen Gleises, beim Bau und
 | Lärmschutzwand-Werkzeug | -65 % | keine Änderung | keine Änderung | Straßen und Gleise, nicht in Tunneln | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Beide kosten laut ihren Dateien 100 und 10 pro Jahr, wie eine Straße pro Meter (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- Die Straßentypen „mit Bäumen“ und „mit Lärmschutz“ im Baumenü sind dieselben Straßen, auf denen diese Dekorationen schon angebracht sind (`town_new_medium_trees.street_template.lua:12-14`). Das Baumenü addiert ihre Wirkungen (`construction_react_util.tl:2119-2142`).
+- Die Straßentypen „mit Bäumen“ und „mit Lärmschutz“ im Baumenü sind dieselben Straßen, auf denen diese Dekorationen schon angebracht sind (`town_new_medium_trees.street_template.lua:12-14`). Das Baumenü addiert ihre Wirkungen (`construction_react_util.tl:2125-2148`).
 - Eine Straße mit Bäumen ist also **ein Viertel langsamer**: eine neue mittlere Straße mit Bäumen erlaubt etwa 38 km/h statt 50.
 
 ```tip scripts

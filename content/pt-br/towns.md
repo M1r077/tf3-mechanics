@@ -4,8 +4,8 @@ summary: De onde vem o XP de um município, como as seis classificações define
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Os estoques de carga dos prédios são mantidos quando uma rua é melhorada (notas de lançamento oficiais).
 fact: 0% | de crescimento quando uma classificação está Muito Ruim
 fact: ×1,5 | de XP para cada nível seguinte (1.000 para o nível 2)
@@ -34,15 +34,15 @@ Todo XP bruto é multiplicado pela **taxa de crescimento** do município (`town_
 
 ## A taxa de crescimento
 
-A taxa de crescimento vem de duas classificações da janela do município (`town_util.tl:607-633`, `town_util.tl:954-962`):
+A taxa de crescimento vem de duas classificações da janela do município (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Autoridade do Município**: a **mais baixa** das suas seis classificações, não a média (`town_util.tl:754-784`).
-2. **Suprimentos**: a média dos níveis de suprimento de passageiros e de carga, arredondada para cima (`town_util.tl:555-589`).
+1. **Autoridade do Município**: a **mais baixa** das suas seis classificações, não a média (`towns.script.tl:82-97`).
+2. **Suprimentos**: a média dos níveis de suprimento de passageiros e de carga, arredondada para cima (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Cada classificação tem seis níveis: um valor de 0 a 1 dividido em sextos (`town_util.tl:983-985`). **Excelente** exige 5/6 = 83% ou mais.
+- Cada classificação tem seis níveis: um valor de 0 a 1 dividido em sextos (`town_util.tl:901-903`). **Excelente** exige 5/6 = 83% ou mais.
 - Com **uma única** classificação em Muito Ruim, a autoridade fica Muito Ruim e a taxa de crescimento é **0%**: o município para, não importa o que você entregue.
 - 100% exige autoridade Excelente com suprimentos Muito Boa ou melhor, ou autoridade Muito Boa com suprimentos Excelente.
 - A sua **Sede** soma +5% ao município mais próximo dela, várias extensões somam +5%, algumas menos ou nada; o valor está no arquivo de cada módulo (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Esse bônus multiplica a taxa, então não faz nada em 0%.
@@ -55,20 +55,20 @@ A taxa de crescimento vem de duas classificações da janela do município (`tow
 
 | Classificação | O que a reduz | Fonte |
 |---|---|---|
-| **Reputação** | terraplenagem, demolição de prédios do município, remoção de árvores ou rochas, subsídios fracassados; cada ligação principal cortada com outro município −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Tráfego** | ruas congestionadas no município | `town_util.tl:445-456` |
-| **Felicidade** | fração de viajantes insatisfeitos (no mínimo 15 pessoas consideradas) | `town_util.tl:479-503` |
-| **Entrega** | fração de entregas de carga atrasadas (veja [Renda por carga](income.html)) | `town_util.tl:505-519` |
-| **Barulho** | barulho do município: 65 dB ou menos → classificação cheia, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Poluição** | poluição média por célula de 16 m da área do município, na escala logarítmica dos scripts ("dB", não é um nível sonoro): 60 → cheia, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputação** | terraplenagem, demolição de prédios do município, remoção de árvores ou rochas, subsídios fracassados; cada ligação principal cortada com outro município −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Tráfego** | ruas congestionadas no município; sem dados de trânsito, nota cheia desde a 40464 | `town_util.tl:384-396` |
+| **Felicidade** | fração de viajantes insatisfeitos (no mínimo 15 pessoas consideradas) | `town_util.tl:420-444` |
+| **Entrega** | fração de entregas de carga atrasadas (veja [Renda por carga](income.html)) | `town_util.tl:446-460` |
+| **Barulho** | barulho do município: 65 dB ou menos → classificação cheia, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Poluição** | poluição média por célula de 16 m da área do município, na escala logarítmica dos scripts ("dB", não é um nível sonoro): 60 → cheia, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 As configurações de **sensibilidade** movem esses limites: Reputação só tem Desligado / Ligado, as outras cinco têm sete níveis de Desligado a Extremo, com Normal ×1 (Ruído e Poluição vão mais alto: até ×3,5 e ×5, contra ×3 nas outras); Desligado significa classificação sempre cheia (`difficulty_util.tl:44-49`).
 
 ## Suprimentos
 
-- **Passageiros**: uso das linhas do município × 2, então **50% de uso das linhas dá a classificação cheia** (`town_util.tl:546-553`).
-- **Carga**: oferta ÷ demanda de cada distrito (residencial, comercial, industrial), com todas as suas cargas juntas; conta o **melhor** distrito, não a média (`town_util.tl:521-543`).
-- Um município sem nada a ser abastecido conta como suprimentos cheios. Um município que não recebe de você nem passageiros nem carga conta como "sem entregas": taxa de crescimento 0% (`town_util.tl:565-588`).
+- **Passageiros**: uso das linhas do município × 2, então **50% de uso das linhas dá a classificação cheia** (`town_util.tl:487-494`).
+- **Carga**: oferta ÷ demanda de cada distrito (residencial, comercial, industrial), com todas as suas cargas juntas; conta o **melhor** distrito, não a média (`town_util.tl:462-470`).
+- Um município sem nada a ser abastecido conta como suprimentos cheios. Um município que não recebe de você nem passageiros nem carga conta como "sem entregas": taxa de crescimento 0% (`town_util.tl:506-529`).
 
 ```tip scripts
 **Você não precisa de todos os moradores nas suas linhas: 50 % de uso já dá a classificação máxima de passageiros.**
@@ -98,9 +98,9 @@ O motor calcula o uso das linhas, a velocidade do tráfego, os mapas de barulho 
 - A janela do prédio mostra uma **Taxa de Consumo**: a velocidade com que o prédio usa a sua carga em relação ao máximo (`town_building.tl:103-132`).
 - Desde a 40444, melhorar uma rua não esvazia mais os estoques dos prédios afetados (notas de lançamento oficiais: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - XP e pagamento vêm quando uma unidade entra no estoque de um prédio (`town_growth.script.tl:620-642`).
-- Uma parada só alcança os prédios da sua área de cobertura. Os estoques deles podem estar cheios enquanto o município como um todo ainda está em falta: então a carga que não cabe **fica no veículo**, a menos que **Forçar descarregamento de todas as cargas na chegada** esteja marcado ("Descarregar carga mesmo se os estoques estiverem cheios.") (`cargofilter_window.tl:757-763`), o que destrói o que não cabe (veja [Velocidade de carga e descarga](loading.html)).
-- A carga que fica a bordo gera a notificação **Problema com o Descarregamento de Carga**: "O descarregamento de {cargoCount} carga(s) de {vehicle} não foi realizado na linha." (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); seu rótulo de tipo é **Carga Não Descarregada** (`cargo_rtc_warning.res.lua:6`).
-- **Demandas de Carga do Município** ("Escolha o número máximo de demandas de carga por município."): 2, 4 ou 6, padrão 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Os scripts adicionam demandas por nível (acima) e passam esse valor ao motor.
+- Uma parada só alcança os prédios da sua área de cobertura. Os estoques deles podem estar cheios enquanto o município como um todo ainda está em falta: então a carga que não cabe **fica no veículo**, a menos que **Forçar descarregamento de todas as cargas na chegada** esteja marcado ("Descarregar carga mesmo se os estoques estiverem cheios.") (`cargofilter_window.tl:818-827`), o que destrói o que não cabe (veja [Velocidade de carga e descarga](loading.html)).
+- A carga que fica a bordo gera a notificação **Problema com o Descarregamento de Carga**: "O descarregamento de {cargoCount} carga(s) de {vehicle} não foi realizado na linha." (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); seu rótulo de tipo é **Carga Não Descarregada** (`cargo_rtc_warning.res.lua:6`).
+- **Demandas de Carga do Município** ("Escolha o número máximo de demandas de carga por município."): 2, 4 ou 6, padrão 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Os scripts adicionam demandas por nível (acima) e passam esse valor ao motor.
 
 ```engine
 A velocidade com que um prédio consome o seu estoque (consumeFrequency), qual prédio de uma área de cobertura recebe cada unidade, o que acontece com a carga que fica rodando e como o motor usa Demandas de Carga do Município ficam no lado do motor.
@@ -109,7 +109,7 @@ A velocidade com que um prédio consome o seu estoque (consumeFrequency), qual p
 ## Dá para impedir um município de crescer?
 
 - Em um jogo normal **não há configuração** para um tamanho máximo de município (`difficulty_util.tl:90-199`).
-- No **modo sandbox**, a janela do município tem um cartão **Capacidades do Distrito Alvo** com **Ativar Desenvolvimento de Município** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Desmarcado, o município não recebe XP e não é redimensionado; a janela mostra **Desenvolvimento do Município Inativo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- No **modo sandbox**, a janela do município tem um cartão **Capacidades do Distrito Alvo** com **Ativar Desenvolvimento de Município** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Desmarcado, o município não recebe XP e não é redimensionado; a janela mostra **Desenvolvimento do Município Inativo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Sem sandbox, os únicos meios são indiretos: um município só cresce com os seus passageiros e cargas, e uma única classificação Muito Ruim o para (acima).
 
 ## Bom saber

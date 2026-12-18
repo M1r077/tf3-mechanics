@@ -4,8 +4,8 @@ summary: O que paga, o que custa, e uma verificação em seis passos para achar 
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 1 | pagamento por item, no consumidor, pela linha reta
 fact: 0 | pago num armazém ou numa transferência
 fact: 100 % | pago mesmo atrasado

@@ -4,8 +4,8 @@ summary: 비행장인가 공항인가, 어떤 비행기가 어디에 착륙하�
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | 비행기 크기: 소형과 대형
 fact: 1950 | 첫 공항과 첫 헬리콥터
 fact: 1980 | 두 번째 활주로

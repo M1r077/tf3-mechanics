@@ -1450,13 +1450,11 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "visual only (stone fence, old entrance before 1940); stock rules unchanged, refs remapped 40464",
     "pages": [
-     "warehouses",
-     "costs",
-     "money"
-    ],
-    "why": "era variants and their x3/x9 price (warehouse.tl:48) may change"
+     "warehouses"
+    ]
    }
   },
   {
@@ -1467,13 +1465,12 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "depot pools, radius and capacity unchanged (vehicles.md table re-read on 40464); new era_a decor only",
     "pages": [
      "vehicles",
-     "costs",
-     "money"
-    ],
-    "why": "depot table (pool, radius, stored) and era variant prices"
+     "costs"
+    ]
    }
   },
   {
@@ -1483,12 +1480,12 @@
     40454
    ],
    "triage": {
-    "status": "todo",
+    "status": "watch",
+    "why": "departure.md/loading.md updated for 40464; dashboard line commands: compare the game line manager code with the mod",
     "pages": [
      "loading",
      "departure"
     ],
-    "why": "stop cargo settings described there; check the dashboard's line commands too",
     "dashboard": true
    }
   },
@@ -1500,11 +1497,11 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "loading.md updated for 40464",
     "pages": [
      "loading"
-    ],
-    "why": "default cargo of a new line"
+    ]
    }
   },
   {
@@ -1580,11 +1577,11 @@
     40454
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "notifications.md updated for 40464",
     "pages": [
      "notifications"
-    ],
-    "why": "notification timing rules from notifications.script.tl"
+    ]
    }
   },
   {
@@ -1594,11 +1591,11 @@
     40454
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "notifications.md updated for 40464",
     "pages": [
      "notifications"
-    ],
-    "why": "quoted notification texts (gamestrings.py)"
+    ]
    }
   },
   {
@@ -1609,12 +1606,12 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "notifications.md updated for 40464",
     "pages": [
      "notifications",
      "warehouses"
-    ],
-    "why": "new notification"
+    ]
    }
   },
   {
@@ -1743,11 +1740,8 @@
     40454
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "warehouses"
-    ],
-    "why": "official/in-game text quoted on the page"
+    "status": "none",
+    "why": "warehouses.md quotes no official description text"
    }
   },
   {
@@ -1778,11 +1772,11 @@
     40454
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "achievements.md updated for 40464",
     "pages": [
      "achievements"
-    ],
-    "why": "achievements.md:68-88: re-read savegame_react_util.tl / new_game_or_map_settings_page.tl, maybe settings now shown"
+    ]
    }
   },
   {
@@ -1924,12 +1918,12 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "watch",
+    "why": "vehicleMaintenanceStationExtraCharge = 0.25 is new in 40464 (mod.script.tl:197); what the engine charges with it is unknown, not on the pages",
     "pages": [
      "vehicles",
      "costs"
-    ],
-    "why": "new maintenance station charge: read its default with scan.py --diff"
+    ]
    }
   },
   {
@@ -2013,11 +2007,8 @@
     40464
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "vehicles"
-    ],
-    "why": "loaded weight now counts: check what vehicles.md says about weight and performance"
+    "status": "none",
+    "why": "vehicles.md does not describe how weight changes performance"
    }
   },
   {
@@ -2049,12 +2040,11 @@
     40454
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "achievements.md updated for 40464 (HQ counts for Centralized)",
     "pages": [
-     "achievements",
-     "company"
-    ],
-    "why": "achievements.md:32,40: HQ now counts as a landmark"
+     "achievements"
+    ]
    }
   },
   {
@@ -2065,11 +2055,8 @@
     40464
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "ships"
-    ],
-    "why": "station comfort of harbours"
+    "status": "none",
+    "why": "ships.md does not quote harbour comfort"
    }
   },
   {
@@ -2091,11 +2078,8 @@
     40464
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "industries"
-    ],
-    "why": "industry upgrade section"
+    "status": "none",
+    "why": "industries.md does not describe terminal positions on upgrade"
    }
   },
   {
@@ -2140,12 +2124,8 @@
     40464
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "company",
-     "landmarks"
-    ],
-    "why": "perk effects may have stacked after a load before this build; check the bonus values"
+    "status": "none",
+    "why": "fix of a reload bug; perk values on company.md re-read on 40464"
    }
   },
   {
@@ -2332,11 +2312,11 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "achievements.md updated for 40464",
     "pages": [
      "achievements"
-    ],
-    "why": "blocking rules section"
+    ]
    }
   },
   {
@@ -2402,11 +2382,11 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "industries.md updated for 40464",
     "pages": [
      "industries"
-    ],
-    "why": "industry list by era: re-read the industry files with scan.py --diff"
+    ]
    }
   },
   {
@@ -2427,11 +2407,11 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "industries.md updated for 40464",
     "pages": [
      "industries"
-    ],
-    "why": "spawn rules: scan.py --diff on the industry spawning script"
+    ]
    }
   },
   {
@@ -2441,12 +2421,11 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "emission.md line 57 (new games: weighting by size)",
     "pages": [
-     "emission",
-     "towns"
-    ],
-    "why": "pollution scaling factors may change: scan.py --diff"
+     "emission"
+    ]
    }
   },
   {
@@ -2456,12 +2435,12 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "company.md + emission.md: 15 permits; effect -90 % (emission_config.tl:32 0.80 -> 0.90), old greenified industries keep -80 %",
     "pages": [
-     "emission",
-     "industries"
-    ],
-    "why": "permit count and effect values"
+     "company",
+     "emission"
+    ]
    }
   },
   {
@@ -2471,12 +2450,12 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "landmarks.md: -60 % since 40464 (con.lua 0.8 -> 0.4), -20 % for landmarks built before (deduced, landmark_util.tl:26)",
     "pages": [
      "landmarks",
      "emission"
-    ],
-    "why": "landmark bonus values"
+    ]
    }
   },
   {
@@ -2486,11 +2465,8 @@
     40459
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "towns"
-    ],
-    "why": "station comfort bonus value"
+    "status": "none",
+    "why": "simPersonTerminalComfortBonusMultiplier (mod.script.tl:271-273): old games keep 1.0; the new value is an engine default, not on the pages"
    }
   },
   {
@@ -2500,11 +2476,8 @@
     40459
    ],
    "triage": {
-    "status": "todo",
-    "pages": [
-     "reputation"
-    ],
-    "why": "terrain penalty values"
+    "status": "none",
+    "why": "town_authority_config.res.lua unchanged in the cache; reputation.md values still match; the reduction is engine-side (unknown)"
    }
   },
   {
@@ -2514,13 +2487,13 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "company.md, income.md, costs.md updated (difficulty_util.tl:50, mod.script.tl:14-19)",
     "pages": [
+     "company",
      "income",
-     "money",
      "costs"
-    ],
-    "why": "inflation rate per difficulty: difficulty_util.tl:50 High 0.6 -> 0.675, Very High 0.5 -> 0.6 in 40459; income.md:64 quotes the old values"
+    ]
    }
   },
   {
@@ -2551,11 +2524,11 @@
     40459
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "notifications.md updated for 40464",
     "pages": [
      "notifications"
-    ],
-    "why": "check the icons or categories the page describes"
+    ]
    }
   },
   {
@@ -2812,11 +2785,11 @@
     40464
    ],
    "triage": {
-    "status": "todo",
+    "status": "done",
+    "why": "vehicles.md line 55 rewritten (vehicle_store_util.tl:311-322)",
     "pages": [
      "vehicles"
-    ],
-    "why": "comfort shown in the vehicle window: re-check the comfort bar section"
+    ]
    }
   },
   {
@@ -2903,7 +2876,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2913,7 +2887,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2923,7 +2898,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2934,7 +2910,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "in-game names come from base.mo; re-read when quoting"
    }
   },
   {
@@ -2944,7 +2921,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2954,7 +2932,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2964,7 +2943,12 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "departure.md/loading.md updated for 40464",
+    "pages": [
+     "loading",
+     "departure"
+    ]
    }
   },
   {
@@ -2974,7 +2958,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2984,7 +2969,8 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -2994,7 +2980,11 @@
     40462
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "company.md: the file is kept for mods but no longer used; ref removed",
+    "pages": [
+     "company"
+    ]
    }
   },
   {
@@ -3004,7 +2994,8 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3014,7 +3005,8 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3024,7 +3016,13 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "legacy rules noted on company, income, emission (mod.script.tl:14-19)",
+    "pages": [
+     "company",
+     "income",
+     "emission"
+    ]
    }
   },
   {
@@ -3034,7 +3032,9 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "watch",
+    "why": "Layer Control: compare layer_terrain.tl / layer_colors.gres 40444 vs 40464 with addRelief/addContours",
+    "dashboard": true
    }
   },
   {
@@ -3044,7 +3044,8 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3054,7 +3055,8 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3064,7 +3066,8 @@
     40461
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3075,7 +3078,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3085,7 +3089,8 @@
     40460
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3095,7 +3100,11 @@
     40459
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "same as 264",
+    "pages": [
+     "emission"
+    ]
    }
   },
   {
@@ -3105,7 +3114,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3115,7 +3125,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3125,7 +3136,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "industries.md updated for 40464",
+    "pages": [
+     "industries"
+    ]
    }
   },
   {
@@ -3135,7 +3150,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "emission.md line 57",
+    "pages": [
+     "emission"
+    ]
    }
   },
   {
@@ -3145,7 +3164,12 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "same as 202",
+    "pages": [
+     "company",
+     "emission"
+    ]
    }
   },
   {
@@ -3155,7 +3179,12 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "landmarks.md: -60 % since 40464 (con.lua 0.8 -> 0.4), -20 % for landmarks built before (deduced, landmark_util.tl:26)",
+    "pages": [
+     "landmarks",
+     "emission"
+    ]
    }
   },
   {
@@ -3165,7 +3194,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "same as 204"
    }
   },
   {
@@ -3175,7 +3205,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "same as 205"
    }
   },
   {
@@ -3185,7 +3216,13 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "same as 206",
+    "pages": [
+     "company",
+     "income",
+     "costs"
+    ]
    }
   },
   {
@@ -3195,7 +3232,12 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "same as 119",
+    "pages": [
+     "loading",
+     "departure"
+    ]
    }
   },
   {
@@ -3205,7 +3247,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3215,7 +3258,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3225,7 +3269,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "notifications.md updated for 40464",
+    "pages": [
+     "notifications"
+    ]
    }
   },
   {
@@ -3235,7 +3283,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "notifications.md updated for 40464",
+    "pages": [
+     "notifications"
+    ]
    }
   },
   {
@@ -3245,7 +3297,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3255,7 +3308,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "notifications.md updated for 40464",
+    "pages": [
+     "notifications"
+    ]
    }
   },
   {
@@ -3265,7 +3322,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3275,7 +3333,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3285,7 +3344,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3295,7 +3355,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "in-game names come from base.mo; re-read when quoting"
    }
   },
   {
@@ -3305,7 +3366,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3315,7 +3377,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "same as 141"
    }
   },
   {
@@ -3325,7 +3388,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "achievements.md updated for 40464",
+    "pages": [
+     "achievements"
+    ]
    }
   },
   {
@@ -3335,7 +3402,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3345,7 +3413,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3355,7 +3424,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3365,7 +3435,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3375,7 +3446,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3385,7 +3457,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3395,7 +3468,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   },
   {
@@ -3405,7 +3479,11 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "done",
+    "why": "same as 168",
+    "pages": [
+     "achievements"
+    ]
    }
   },
   {
@@ -3415,7 +3493,9 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "watch",
+    "why": "Layer Control: compare layer_terrain.tl / layer_colors.gres 40444 vs 40464 with addRelief/addContours",
+    "dashboard": true
    }
   },
   {
@@ -3425,7 +3505,8 @@
     40464
    ],
    "triage": {
-    "status": "new"
+    "status": "none",
+    "why": "nothing in the pages or the dashboard depends on it"
    }
   }
  ]

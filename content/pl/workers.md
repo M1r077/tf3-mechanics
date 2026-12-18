@@ -4,8 +4,8 @@ summary: Jak mieszkańcy dostają pracę w zakładzie przemysłowym, którzy z n
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | pracowników potrzeba do premii
 fact: 2 lata | tak długo liczy się przyjazd
 fact: ×1,5–2,5 | mnożnik premii, stały dla każdego zakładu

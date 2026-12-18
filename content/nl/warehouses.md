@@ -4,8 +4,8 @@ summary: Universele of gespecialiseerde modules, wat elke voorraad bevat, een vr
 domain: warehouses
 official: gamemanual:infrastructure:warehouses
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 500 | eenheden vracht per module, van elk type
 fact: ×2 | laadsnelheid bij een gespecialiseerde module, ×1 bij een universele
 fact: 150.000 / 300.000 | prijs van een universele / gespecialiseerde module
@@ -18,11 +18,11 @@ Een opslagplaats is een ingang met een aantal **modules**. Ze bewaart vracht tus
 
 | Module | Voorraad | Bevat | Laadfactor | Bron |
 |---|---|---|---|---|
-| **Universele opslag** | alle universele modules delen **één** voorraad | elke vracht, gemengd | ×1 | `warehouse.script.lua:272-295`, `modules.script.lua:49` |
-| **Vloeistoffenopslag**, **Bulkopslag**, **Diepladeropslag**, **Goederenopslag** | **één voorraad per module** | één vrachttype tegelijk, van zijn klasse | ×2 | `warehouse.script.lua:296-314`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
+| **Universele opslag** | alle universele modules delen **één** voorraad | elke vracht, gemengd | ×1 | `warehouse.script.lua:274-298`, `modules.script.lua:49` |
+| **Vloeistoffenopslag**, **Bulkopslag**, **Diepladeropslag**, **Goederenopslag** | **één voorraad per module** | één vrachttype tegelijk, van zijn klasse | ×2 | `warehouse.script.lua:299-319`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
 
 - Elke module voegt **500** eenheden toe (`modules.script.lua:49`, `modules.script.lua:120`). Vijf universele modules vormen één voorraad van 2.500; vijf vloeistofmodules vormen vijf voorraden van 500.
-- Passagiers worden nooit opgeslagen (`warehouse.script.lua:279`, `warehouse.script.lua:304`).
+- Passagiers worden nooit opgeslagen (`warehouse.script.lua:281`, `warehouse.script.lua:307`).
 - Een gespecialiseerde module neemt één vrachttype tegelijk aan: om ruwe olie en brandstof op te slaan heb je twee vloeistofmodules nodig (officiële wiki).
 - De ×2 van een gespecialiseerde module wordt vermenigvuldigd met de perronfactor: een bulkperron en een bulkmodule geven ×4. Details: [Laad- en lossnelheid](loading.html).
 
@@ -35,17 +35,17 @@ Een opslagplaats is een ingang met een aantal **modules**. Ze bewaart vracht tus
 
 ## Versnelt een opslagplaats het lossen?
 
-- **Gespecialiseerde module**: ja, ×2 voor de vracht die ze aanneemt. De laadtooltip van het voertuig toont "Gespecialiseerde opslagplaats: +100 %" (`cargo_react_util.tl:51-54`).
-- **Universele module**: nee. Haar voorraad wordt met ×1 aangemaakt; de ×2 die de module vraagt, wordt genegeerd (`warehouse.script.lua:284`, `warehouse.script.lua:288-289`).
+- **Gespecialiseerde module**: ja, ×2 voor de vracht die ze aanneemt. De laadtooltip van het voertuig toont "Gespecialiseerde opslagplaats: +100 %" (`cargo_react_util.tl:52-55`).
+- **Universele module**: nee. Haar voorraad wordt met ×1 aangemaakt; de ×2 die de module vraagt, wordt genegeerd (`warehouse.script.lua:286`, `warehouse.script.lua:291-292`).
 - Gaat een deel van de vracht naar een opslagplaats en een deel naar een industriebedrijf, dan bedient het voertuig ze om de beurt, dus de snelheid verandert tijdens één stop (gemeten in het spel, zie [Laad- en lossnelheid](loading.html)).
 
 ## De sectie Voorraad
 
-- Eén rij per voorraad: de vracht die ze aanneemt, de hoeveelheid, en bij aanwijzen de **Gemiddelde resterende bezorgtijd** (`entity_window_util.tl:408-410`).
-- **Een vrachttype vastzetten**: klik bij een gespecialiseerde module op een vrachtpictogram. Het spel bouwt de opslagplaats opnieuw, met die module gereserveerd voor deze vracht (`entity_window_util.tl:339-367`, `warehouse.script.lua:308`). De module verwijderen of vervangen wist de vastzetting (`warehouse.script.lua:403-405`).
-- **Alle vracht annuleren**: leegt die rij in één keer (`entity_window_util.tl:423-434`). De vracht gaat verloren.
-- Beide knoppen ontbreken alleen bij een opslagplaats van een andere speler; die van jou en opslagplaatsen zonder eigenaar hebben ze (`warehouse_eow.script.tl:127-137`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:83-86`).
-- De grafiek **Statistieken** toont **Inkomend** (gelost) en **Uitgaand** (geladen) per jaar (`warehouse_eow.script.tl:159-160`).
+- Eén rij per voorraad: de vracht die ze aanneemt, de hoeveelheid, en bij aanwijzen de **Gemiddelde resterende bezorgtijd** (`entity_window_util.tl:409-411`).
+- **Een vrachttype vastzetten**: klik bij een gespecialiseerde module op een vrachtpictogram. Het spel bouwt de opslagplaats opnieuw, met die module gereserveerd voor deze vracht (`entity_window_util.tl:340-368`, `warehouse.script.lua:311`). De module verwijderen of vervangen wist de vastzetting (`warehouse.script.lua:411-413`).
+- **Alle vracht annuleren**: leegt die rij in één keer (`entity_window_util.tl:424-435`). De vracht gaat verloren.
+- Beide knoppen ontbreken alleen bij een opslagplaats van een andere speler; die van jou en opslagplaatsen zonder eigenaar hebben ze (`warehouse_eow.script.tl:138-148`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:92-95`).
+- De grafiek **Statistieken** toont **Inkomend** (gelost) en **Uitgaand** (geladen) per jaar (`warehouse_eow.script.tl:170-171`).
 
 ## Kosten en vervuiling
 
@@ -56,12 +56,12 @@ Een opslagplaats is een ingang met een aantal **modules**. Ze bewaart vracht tus
 | Geluid | 20 | 20 | `wh_universal.module.lua:33`, `wh_liquid.module.lua:37` |
 | Vervuiling | 25 | 50 | `wh_universal.module.lua:34`, `wh_liquid.module.lua:38` |
 
-- De opslagplaats voegt haar eigen vervuiling toe: **25**, of **50** zodra er één gespecialiseerde module is gebouwd (`warehouse.script.lua:327`, `warehouse.script.lua:338-345`).
-- Het bouwmenu heeft één item per klasse en tijdperk (vanaf 1900, 1940 en 1980) (`warehouses/warehouse.tl:3-5`); latere tijdperken tonen ×3 en ×9 (`warehouses/warehouse.tl:48`, `warehouses/warehouse.tl:75-76`), en het onderhoud van opslagplaatsen stijgt ook met het jaar. Details: [Kosten, onderhoud en leningen](costs.html).
+- De opslagplaats voegt haar eigen vervuiling toe: **25**, of **50** zodra er één gespecialiseerde module is gebouwd (`warehouse.script.lua:331`, `warehouse.script.lua:342-349`).
+- Het bouwmenu heeft één item per klasse en tijdperk (vanaf 1900, 1940 en 1980) (`warehouses/warehouse.tl:3-5`); latere tijdperken tonen ×3 en ×9 (`warehouses/warehouse.tl:49`, `warehouses/warehouse.tl:76-77`), en het onderhoud van opslagplaatsen stijgt ook met het jaar. Details: [Kosten, onderhoud en leningen](costs.html).
 - Bulk-, dieplader- en goederenmodules kosten hetzelfde als vloeistofmodules (`wh_bulk.module.lua:22-23`, `wh_flatbed.module.lua:22-23`, `wh_goods.module.lua:18-19`).
 
 ```engine
-De scripts geven twee emissieniveaus, het tweede twee keer het eerste (`warehouse.script.lua:342-343`); de opslagplaats gaat van het eerste naar het tweede naarmate de voorraden vollopen, volle voorraden = twee keer (`emissions.script.tl:237-249`). De prijs die echt voor modules wordt afgeschreven, berekent de engine.
+De scripts geven twee emissieniveaus, het tweede twee keer het eerste (`warehouse.script.lua:346-347`); de opslagplaats gaat van het eerste naar het tweede naarmate de voorraden vollopen, volle voorraden = twee keer (`emissions.script.tl:259-271`). De prijs die echt voor modules wordt afgeschreven, berekent de engine.
 ```
 
 ## Wat een opslagplaats niet doet
@@ -69,7 +69,7 @@ De scripts geven twee emissieniveaus, het tweede twee keer het eerste (`warehous
 - **Ze betaalt niets.** Lossen bij een opslagplaats levert geen inkomsten op; de vracht wordt één keer betaald, als hij zijn afnemer bereikt, voor de rechte afstand vanaf zijn bron (gemeten in het spel, zie [Vrachtinkomsten en bezorgtijd](income.html)).
 - **Ze bevoorraadt geen steden of industriebedrijven** in de buurt: die nemen alleen vracht van voertuigen aan (officiële wiki).
 - **Ze is geen bestemming voor de automatische lijnconfiguratie**, die alleen producenten en afnemers zoekt; maar een halte naast een opslagplaats die een vracht opslaat, laat die vracht uit de lijst Lading, zodat treinen hem daar lossen (zie [Laad- en lossnelheid](loading.html)).
-- **Ze heeft geen weg nodig.** De ingang klikt vast aan een straat, maar vracht beweegt alleen via verzorgingsgebieden van stations (`warehouse.script.lua:386-389`, officiële wiki). Het venster van de opslagplaats toont haar verzorgingsgebied (`gui/entity_window/warehouse/warehouse.tl:88-96`).
+- **Ze heeft geen weg nodig.** De ingang klikt vast aan een straat, maar vracht beweegt alleen via verzorgingsgebieden van stations (`warehouse.script.lua:394-397`, officiële wiki). Het venster van de opslagplaats toont haar verzorgingsgebied (`gui/entity_window/warehouse/warehouse.tl:88-96`).
 
 ```engine
 Waar geloste vracht naartoe gaat, en of de bezorgtimer van opgeslagen vracht stopt, beslist de engine. Geen enkel script bevriest de timer: de officiële wiki zegt dat gespecialiseerde modules dat doen en een universele niet.

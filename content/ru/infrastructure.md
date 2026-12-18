@@ -4,8 +4,8 @@ summary: Скорость, цена и обслуживание каждого �
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 км/ч | простые, обычные и скоростные пути
 fact: ×9 | цена и обслуживание скоростных путей по сравнению с простыми
 fact: +30 % | к цене путей за контактную сеть
@@ -22,8 +22,8 @@ fact: -65 % | шума улицы или путей с шумозащитным 
 | Обычные пути | 1930 | 160 км/ч | 180 000 | 30 000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Скоростные пути | 1980 | 350 км/ч | 540 000 | 90 000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- **Контактная сеть** стоит на **30 %** больше путей (`mod.script.tl:24-25`). Она доступна с 1921 года на простых путях и с самого появления каждого более нового типа (`simple_catenary.street_template.lua:4`). По файлам она ничего не добавляет в год: у электрифицированного варианта то же обслуживание (`simple_catenary.street_template.lua:34`).
-- Все три типа допускают одинаковые уклоны и кривые: **8,5 %** при строительстве (ползунок «Наклон» доходит до этого значения), не более 13 % для формы путей, и радиус кривой 55 м при строительстве, не менее 40 м (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- **Контактная сеть** стоит на **30 %** больше путей (`mod.script.tl:36-37`). Она доступна с 1921 года на простых путях и с самого появления каждого более нового типа (`simple_catenary.street_template.lua:4`). По файлам она ничего не добавляет в год: у электрифицированного варианта то же обслуживание (`simple_catenary.street_template.lua:34`).
+- Все три типа допускают одинаковые уклоны и кривые: **8,5 %** при строительстве (ползунок «Наклон» доходит до этого значения), не более 13 % для формы путей, и радиус кривой 55 м при строительстве, не менее 40 м (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - Загрязнение от самих путей растёт с типом: 2, 4 и 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ fact: -65 % | шума улицы или путей с шумозащитным 
 | Двухполосное шоссе | с 1940 | 120 км/ч | 360 000 | 60 000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Трехполосное шоссе | с 1940 | 120 км/ч | 540 000 | 90 000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Трамвайные пути (старые) | до 1910 | 40 км/ч | 36 000 | 6 000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Трамвайные пути (новые) | с 1925 | 100 км/ч | 120 000 | 20 000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Трамвайные пути (новые) | с 1940 | 100 км/ч | 120 000 | 20 000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - **Смена 1940 года** делает городские улицы на 10 км/ч быстрее, но **втрое** дороже, и при постройке, и каждый год: небольшая улица дорожает с 60 000 до 180 000 за км.
 - Средний и широкий варианты проселочных дорог стоят в 2 и 3 раза больше маленькой при той же скорости (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Добавки к улице: **автобусная полоса** +10 %, **трамвайные пути** +20 %, **электрифицированные трамвайные пути** +40 % цены улицы (`mod.script.tl:24-28`).
+- Добавки к улице: **автобусная полоса** +10 %, **трамвайные пути** +20 %, **электрифицированные трамвайные пути** +40 % цены улицы (`mod.script.tl:36-40`).
 - Обычно игрок не владеет улицами, даже построенными им самим; инструменты улиц могут сменить владельца улицы (официальная вики). Кто платит за обслуживание улицы, решает движок.
 
 ## Аллеи и шумозащитные экраны
@@ -66,7 +66,7 @@ fact: -65 % | шума улицы или путей с шумозащитным 
 | Шумозащитные экраны | -65 % | без изменений | без изменений | улицы и пути, не в туннелях | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Оба стоят в своих файлах 100 и 10 в год, как улица за метр (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- Типы улиц «с деревьями» и «с экранами» в меню строительства - это те же улицы с уже нанесёнными украшениями (`town_new_medium_trees.street_template.lua:12-14`). Меню строительства суммирует их эффекты (`construction_react_util.tl:2119-2142`).
+- Типы улиц «с деревьями» и «с экранами» в меню строительства - это те же улицы с уже нанесёнными украшениями (`town_new_medium_trees.street_template.lua:12-14`). Меню строительства суммирует их эффекты (`construction_react_util.tl:2125-2148`).
 - Поэтому улица с деревьями **на четверть медленнее**: новая средняя улица с деревьями допускает около 38 км/ч вместо 50.
 
 ```tip scripts

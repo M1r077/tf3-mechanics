@@ -4,8 +4,8 @@ summary: 회사 등급을 올리는 것, 각 등급이 여는 것, 허가와 자
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | 회사 등급, 주니어부터 거물까지
 fact: ×12.5 | 등급 15에 필요한 세계 인구(시작 시와 비교)
 fact: ×0.75 | 인플레이션 보통에서 등급 15의 수입
@@ -16,7 +16,7 @@ fact: 0 | 인구가 줄어도 잃는 등급
 
 ## 등급을 올리는 것
 
-- 게임은 **시작 시의 세계 인구**, 즉 모든 마을의 주민 수를 기억한다(`company.script.tl:392-396`, `company_util.tl:365-371`).
+- 게임은 **시작 시의 세계 인구**, 즉 모든 마을의 주민 수를 기억한다(`company.script.tl:393-397`, `company_util.tl:365-371`).
 - 그리고 지금까지 도달한 **최대** 세계 인구를 그 시작 값과 비교한다(`company_growth.script.tl:25-27`). 이 값은 오르기만 하므로, 마을이 줄어도 등급을 잃지 않는다.
 - 등급 1은 시작 값에서, 등급 15는 그 약 **12.5배**에서 도달한다(`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - 캠페인 미션과 맵 편집기에는 등급이 없다(`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ fact: 0 | 인구가 줄어도 잃는 등급
 
 | 인플레이션 | 등급 15의 수입 | 출처 |
 |---|---|---|
-| 없음 | ×1(변화 없음) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| 없음 | ×1(변화 없음) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | 낮음 | ×0.9 | |
 | 보통 | ×0.75 | |
-| 높음 | ×0.6 | |
-| 매우 높음 | ×0.5 | |
+| 높음 | ×0.675 | |
+| 매우 높음 | ×0.6 | |
 
 - 보통에서는 등급마다 수입의 약 1.8 %를 잃는다. 등급 3에서 ×0.96, 등급 8에서 ×0.875, 등급 15에서 ×0.75.
+- **40464 이후**, 높음은 ×0.675, 매우 높음은 ×0.6. 그 전에 만든 게임은 예전의 ×0.6과 ×0.5를 유지 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - 인플레이션은 어떤 비용도 올리지 않는다. 비용은 달력의 연도를 따른다([비용, 유지비와 대출](costs.html) 참조).
 - 등급이 높으면 새 보조금 제안도 드물어진다([보조금](subsidies.html) 참조).
 
@@ -77,14 +78,14 @@ fact: 0 | 인구가 줄어도 잃는 등급
 
 - 허가는 등급을 거치며 **합산된다**. 등급 3에서 1, 등급 5에서 1을 주는 특전은 등급 5부터 2개를 허용한다(`company_util.tl:51-56`).
 - 건물은 철거하면 허가를 돌려준다. 게임은 서 있는 것을 센다(`company_util.tl:143-163`, `company_util.tl:203-206`).
-- 자원 탐사, 마케팅 캠페인, 녹화는 시작할 때 허가를 소모한다(`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). 그 뒤 건설 메뉴에 **이미 사용됨** 또는 **쿨타임**이 표시된다(`company_util.tl:207-226`).
-- **마케팅** 허가는 각 캠페인 **5년** 뒤에 돌아온다(`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- 자원 탐사, 마케팅 캠페인, 녹화는 시작할 때 허가를 소모한다(`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). 그 뒤 건설 메뉴에 **이미 사용됨** 또는 **쿨타임**이 표시된다(`company_util.tl:207-226`).
+- **마케팅** 허가는 각 캠페인 **5년** 뒤에 돌아온다(`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | 특전 | 허가 | 출처 |
 |---|---|---|
 | 본부 | 등급 1에서 1 | `hq.res.lua:6` |
 | 마케팅 캠페인 | 등급 4에서 1, 5년 뒤 돌아옴 | `marketing.res.lua:6-7` |
-| 산업 녹화 | 등급 3, 6, 9, 12, 15에서 1 | `industry_greenify_tool.script.tl:101-102` |
+| 산업 녹화 | 등급 3에서 1, 6에서 2, 9에서 3, 12에서 4, 15에서 5: 총 15 | `industry_greenify_tool.script.tl:101-102` |
 | 정화 시설 | 등급 10에서 15 | `pollution_cleanup_facility.con.lua:106-108` |
 | 랜드마크 | 각각 하나: 원형극장 2, 알렉산드리아 등대 5, 히메지성 7, 선박 박물관 9, 노이슈반슈타인 성 10, 자유의 여신상 11, 이화원 13, 오페라 하우스 14, 국회의사당 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ fact: 0 | 인구가 줄어도 잃는 등급
 | 어류 | 2 | `exploration_fish.res.lua:9-11` |
 | 찰흙 | 3 | `exploration_clay.res.lua:9-11` |
 | 원유 | 4 | `exploration_crude_oil.res.lua:9-11` |
-| 곡물, 채소 | 4, **공유 허가 하나**(산업) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| 곡물, 채소 | 4, **각각** 허가 1개 (40464 이전에는 공유) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | 통나무 | 5 | `exploration_logs.res.lua:9-11` |
 | 석탄, 철광석 | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | 석재, 모직 | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | 모래 | 9 | `exploration_sand.res.lua:9-11` |
 | 고무 | 12 | `exploration_rubber.res.lua:9-11` |
 
-- 자원마다 허가는 **하나**이며, 자원 탐사를 시작할 때 쓴다(`company.script.tl:451-462`).
-- 최대 **6개월** 동안 진행된다. 한 달에 한 번 산업 배치를 시도하며, 확률은 6개월에 걸쳐 20 %에서 60 %로 오른다(`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- 게임이 마을 근처에서 그 산업을 둘 곳을 찾지 못해도 시도는 실패한다(`company.script.tl:199-210`).
-- 마지막 시도가 실패하면 **허가가 돌아오고** 알림이 그렇게 알려 준다(`company.script.tl:106-126`, `company.script.tl:170-181`).
-- 마을과 자원 조합마다 한 번에 하나의 자원 탐사만 진행할 수 있다(`company.script.tl:442-447`).
+- 자원마다 허가는 **하나**이며, 자원 탐사를 시작할 때 쓴다(`company.script.tl:452-463`).
+- 최대 **6개월** 동안 진행된다. 한 달에 한 번 산업 배치를 시도하며, 확률은 6개월에 걸쳐 20 %에서 60 %로 오른다(`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- 게임이 마을 근처에서 그 산업을 둘 곳을 찾지 못해도 시도는 실패한다(`company.script.tl:200-211`).
+- 마지막 시도가 실패하면 **허가가 돌아오고** 알림이 그렇게 알려 준다(`company.script.tl:107-127`, `company.script.tl:171-182`).
+- 마을과 자원 조합마다 한 번에 하나의 자원 탐사만 진행할 수 있다(`company.script.tl:443-448`).
 
 ```engine
 새 산업이 설 수 있는 곳(마을 근처의 makeIndustrySpawnProposal)은 엔진이 정한다. 물에서 먼 어류 자원 탐사나 주변에 빈 땅이 없는 마을에서는 그냥 실패하고 허가가 돌아온다.

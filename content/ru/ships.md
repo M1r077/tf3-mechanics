@@ -4,8 +4,8 @@ summary: Маленькие и большие суда, какой порт ка
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | размера судов: маленькие и большие
 fact: 1, 2, 4 | терминала на порт
 fact: 27 | судов в базовой игре

@@ -4,8 +4,8 @@ summary: Como os moradores conseguem emprego em uma indústria, quais contam par
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | trabalhadores necessários para o reforço
 fact: 2 anos | tempo durante o qual uma chegada conta
 fact: ×1,5–2,5 | fator de reforço, fixo para cada indústria

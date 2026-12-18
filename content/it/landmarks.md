@@ -4,10 +4,10 @@ summary: Quanto costa ogni monumento in merci, quando si sblocca e cosa dà ai v
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | monumenti: 9 nel gioco base (gradi dal 2 al 15), altri 3 con i pacchetti DLC (grado 1)
-fact: +20 % / +25 % / -20 % / -25 % | velocità massima, inquinamento o comfort per i veicoli della sua città
+fact: +20 % / +25 % / -60 % / -25 % | velocità massima, inquinamento o comfort per i veicoli della sua città
 fact: ×0 a ×4 | di merci necessarie, con l'impostazione Livello risorse per luoghi di riferimento
 fact: 2-4 anni | tra due UFO
 ---
@@ -22,11 +22,11 @@ Merci con **Livello risorse per luoghi di riferimento** ×1 (Normale).
 |---|---|---|---|---|
 | **Anfiteatro** | 2 | 800 pietra | veicoli stradali: rumore **-25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Grande faro** | 5 | 1.200 pietra, 200 carburante | navi: velocità massima **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **Castello dell'airone bianco** | 7 | 1.200 pietra, 400 assi | treni: inquinamento **-20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **Castello dell'airone bianco** | 7 | 1.200 pietra, 400 assi | treni: inquinamento **-60 %** (-20 % se costruito prima della 40464, dedotto) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Museo navale** | 9 | 600 tronchi, 600 assi, 200 tessuti | navi: comfort **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Castello di Neuschwanstein** | 10 | 1.000 pietra, 600 assi, 200 tinture | veicoli stradali: comfort **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Statua della Libertà** | 11 | 800 pietra, 400 acciaio, 400 lamine di metallo | navi: inquinamento **-20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Palazzo d'estate** | 13 | 600 pietra, 300 assi, 300 tinture, 300 mobili | aerei: inquinamento **-20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Statua della Libertà** | 11 | 800 pietra, 400 acciaio, 400 lamine di metallo | navi: inquinamento **-60 %** (-20 % se costruito prima della 40464, dedotto) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Palazzo d'estate** | 13 | 600 pietra, 300 assi, 300 tinture, 300 mobili | aerei: inquinamento **-60 %** (-20 % se costruito prima della 40464, dedotto) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Teatro dell'opera** | 14 | 800 pietra, 400 vetro, 400 lamine di metallo, 400 tessuti | treni: comfort **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Parlamento** | 15 | 800 pietra, 400 assi, 400 vetro, 400 mobili | veicoli stradali, treni, navi e aerei: velocità massima **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Merci con **Livello risorse per luoghi di riferimento** ×1 (Normale).
 
 ## Costruire un monumento
 
-- Il cantiere ha **4 fasi**. Avanza man mano che arrivano le merci: fase 2 a un terzo di tutte le merci, fase 3 a due terzi, finito al 100 %. Ogni merce conta solo fino alla sua quantità, quindi la pietra in più non compensa le assi mancanti (`landmarks.script.tl:34-46`).
-- Il bonus funziona solo quando il monumento è **finito** (`landmark_util_serialized.tl:393-395`). Appare allora il messaggio «Costruzione ultimata» (`landmarks.script.tl:49-61`).
-- L'impostazione **Livello risorse per luoghi di riferimento** moltiplica tutte le merci: Nessuno ×0, Ridotto ×0,5, Normale ×1, Elevato ×2 o Molto elevato ×4. I livelli sono Facile ×0,5, Normale ×1, Difficile ×2, Molto difficile ×4. A ×0 un monumento è finito appena piazzato (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- Il cantiere ha **4 fasi**. Avanza man mano che arrivano le merci: fase 2 a un terzo di tutte le merci, fase 3 a due terzi, finito al 100 %. Ogni merce conta solo fino alla sua quantità, quindi la pietra in più non compensa le assi mancanti (`landmarks.script.tl:65-73`).
+- Il bonus funziona solo quando il monumento è **finito** (`landmark_util_serialized.tl:393-395`). Appare allora il messaggio «Costruzione ultimata» (`landmarks.script.tl:76-88`).
+- L'impostazione **Livello risorse per luoghi di riferimento** moltiplica tutte le merci: Nessuno ×0, Ridotto ×0,5, Normale ×1, Elevato ×2 o Molto elevato ×4. I livelli sono Facile ×0,5, Normale ×1, Difficile ×2, Molto difficile ×4. A ×0 un monumento è finito appena piazzato (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Chi riceve il bonus
 
-- Il bonus va alla città **più vicina al monumento**, e ai veicoli del tipo di trasporto indicato la cui città più vicina è quella città (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- Quando un veicolo entra nell'area di un'altra città, prende i bonus di quella città e perde i vecchi (`landmarks.script.tl:279-299`).
+- Il bonus va alla città **più vicina al monumento**, e ai veicoli del tipo di trasporto indicato la cui città più vicina è quella città (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- Quando un veicolo entra nell'area di un'altra città, prende i bonus di quella città e perde i vecchi (`landmarks.script.tl:315-342`).
 - I bonus di più monumenti nella stessa città **si sommano**: due +20 % di velocità massima danno +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ Una celebrazione è la piccola festa mostrata sopra una città quando qualcosa a
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Nove monumenti base, uno per grado dal 2 al 15, più tre monumenti DLC al grado 1, ciascuno costruito con merci consegnate in 4 fasi, scalate da Livello risorse per luoghi di riferimento ×0 a ×4. Una volta finito, ognuno dà un bonus (+20 % o +25 % di velocità massima, -20 % di inquinamento, -25 % di rumore o +25 % di comfort) ai veicoli di un tipo di trasporto nella sua città più vicina; i bonus si sommano. Le celebrazioni aggiungono il 50 % o il 20 % di Reputazione; un UFO arriva ogni 2-4 anni.
+scripts: Nove monumenti base, uno per grado dal 2 al 15, più tre monumenti DLC al grado 1, ciascuno costruito con merci consegnate in 4 fasi, scalate da Livello risorse per luoghi di riferimento ×0 a ×4. Una volta finito, ognuno dà un bonus (+20 % o +25 % di velocità massima, -60 % di inquinamento, -25 % di rumore o +25 % di comfort) ai veicoli di un tipo di trasporto nella sua città più vicina; i bonus si sommano. Le celebrazioni aggiungono il 50 % o il 20 % di Reputazione; un UFO arriva ogni 2-4 anni.
 result: adds
 ```

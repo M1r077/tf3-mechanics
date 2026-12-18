@@ -4,8 +4,8 @@ summary: 居民如何在产业找到工作，哪些工人计入加成，以及�
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | 触发加成所需的工人
 fact: 2 年 | 一次到达的计入时长
 fact: ×1.5–2.5 | 加成系数，每个产业固定

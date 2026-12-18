@@ -4,8 +4,8 @@ summary: Small and large ships, which port takes which, port terminals and costs
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | ship sizes: small and large
 fact: 1, 2, 4 | terminals per port
 fact: 27 | ships in the base game

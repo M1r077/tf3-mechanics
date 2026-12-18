@@ -4,10 +4,10 @@ summary: Ile ładunku kosztuje każdy zabytek, kiedy się odblokowuje i co daje 
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | zabytków: 9 w grze podstawowej (rangi od 2 do 15), 3 więcej z pakietami DLC (ranga 1)
-fact: +20 % / +25 % / −20 % / −25 % | prędkość maksymalna, zanieczyszczenie lub komfort pojazdów jego miasta
+fact: +20 % / +25 % / −60 % / −25 % | prędkość maksymalna, zanieczyszczenie lub komfort pojazdów jego miasta
 fact: ×0 do ×4 | potrzebnego ładunku, z ustawieniem Surowce budynków specjalnych
 fact: 2-4 lata | między dwoma UFO
 ---
@@ -22,11 +22,11 @@ Zabytek buduje się jak plac budowy: odblokowujesz go rangą firmy, stawiasz, a 
 |---|---|---|---|---|
 | **Amfiteatr** | 2 | 800 kamienia | pojazdy drogowe: hałas **−25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Wielka Latarnia** | 5 | 1 200 kamienia, 200 paliwa | statki: prędkość maksymalna **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **Zamek Białej Czapli** | 7 | 1 200 kamienia, 400 desek | pociągi: zanieczyszczenie **−20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **Zamek Białej Czapli** | 7 | 1 200 kamienia, 400 desek | pociągi: zanieczyszczenie **−60 %** (−20 %, jeśli zbudowany przed 40464, wywnioskowane) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Muzeum Morskie** | 9 | 600 drewna, 600 desek, 200 płócien | statki: komfort **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Zamek Neuschwanstein** | 10 | 1 000 kamienia, 600 desek, 200 barwników | pojazdy drogowe: komfort **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Statua Wolności** | 11 | 800 kamienia, 400 stali, 400 blachy | statki: zanieczyszczenie **−20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Pałac Letni** | 13 | 600 kamienia, 300 desek, 300 barwników, 300 mebli | samoloty: zanieczyszczenie **−20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Statua Wolności** | 11 | 800 kamienia, 400 stali, 400 blachy | statki: zanieczyszczenie **−60 %** (−20 %, jeśli zbudowany przed 40464, wywnioskowane) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Pałac Letni** | 13 | 600 kamienia, 300 desek, 300 barwników, 300 mebli | samoloty: zanieczyszczenie **−60 %** (−20 %, jeśli zbudowany przed 40464, wywnioskowane) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Opera Miejska** | 14 | 800 kamienia, 400 szkła, 400 blachy, 400 płócien | pociągi: komfort **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Gmach Parlamentu** | 15 | 800 kamienia, 400 desek, 400 szkła, 400 mebli | pojazdy drogowe, pociągi, statki i samoloty: prędkość maksymalna **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Zabytek buduje się jak plac budowy: odblokowujesz go rangą firmy, stawiasz, a 
 
 ## Budowa zabytku
 
-- Plac ma **4 etapy**. Przechodzi wyżej w miarę napływu ładunku: etap 2 przy jednej trzeciej całego ładunku, etap 3 przy dwóch trzecich, ukończenie przy 100 %. Każdy ładunek liczy się tylko do własnej ilości, więc nadmiar kamienia nie zastąpi brakujących desek (`landmarks.script.tl:34-46`).
-- Bonus działa dopiero, gdy zabytek jest **ukończony** (`landmark_util_serialized.tl:393-395`). Wtedy pojawia się komunikat "Budowa ukończona" (`landmarks.script.tl:49-61`).
-- Ustawienie **Surowce budynków specjalnych** mnoży cały ładunek: Brak ×0, Niska ×0,5, Wysoka ×1, Bardzo wysoka ×2 lub Bardzo wysoki ×4. Gotowe poziomy to "Niski" ×0,5, "Normalny" ×1, "Wysoki" ×2, "Bardzo wysoki" ×4. Przy ×0 zabytek jest ukończony od razu po postawieniu (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- Plac ma **4 etapy**. Przechodzi wyżej w miarę napływu ładunku: etap 2 przy jednej trzeciej całego ładunku, etap 3 przy dwóch trzecich, ukończenie przy 100 %. Każdy ładunek liczy się tylko do własnej ilości, więc nadmiar kamienia nie zastąpi brakujących desek (`landmarks.script.tl:65-73`).
+- Bonus działa dopiero, gdy zabytek jest **ukończony** (`landmark_util_serialized.tl:393-395`). Wtedy pojawia się komunikat "Budowa ukończona" (`landmarks.script.tl:76-88`).
+- Ustawienie **Surowce budynków specjalnych** mnoży cały ładunek: Brak ×0, Niska ×0,5, Wysoka ×1, Bardzo wysoka ×2 lub Bardzo wysoki ×4. Gotowe poziomy to "Niski" ×0,5, "Normalny" ×1, "Wysoki" ×2, "Bardzo wysoki" ×4. Przy ×0 zabytek jest ukończony od razu po postawieniu (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Kto dostaje bonus
 
-- Bonus trafia do miasta **najbliższego zabytkowi** i do pojazdów podanego rodzaju transportu, których najbliższym miastem jest to miasto (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- Gdy pojazd wjeżdża na obszar innego miasta, przejmuje bonusy tego miasta i traci dawne (`landmarks.script.tl:279-299`).
+- Bonus trafia do miasta **najbliższego zabytkowi** i do pojazdów podanego rodzaju transportu, których najbliższym miastem jest to miasto (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- Gdy pojazd wjeżdża na obszar innego miasta, przejmuje bonusy tego miasta i traci dawne (`landmarks.script.tl:315-342`).
 - Bonusy kilku zabytków w tym samym mieście **sumują się**: dwa razy +20 % prędkości maksymalnej daje +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ Obchody to małe przyjęcie widoczne nad miastem, gdy coś dzieje się po raz pi
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Dziewięć zabytków podstawowych, po jednym na rangę od 2 do 15, plus trzy zabytki z DLC na randze 1, każdy budowany z dostarczonego ładunku w 4 etapach, skalowanego przez Surowce budynków specjalnych od ×0 do ×4. Po ukończeniu każdy daje jeden bonus (+20 % lub +25 % prędkości maksymalnej, −20 % zanieczyszczenia, −25 % hałasu lub +25 % komfortu) pojazdom jednego rodzaju transportu w najbliższym mieście; bonusy się sumują. Obchody dodają 50 % lub 20 % Reputacji; UFO pojawia się co 2 do 4 lat.
+scripts: Dziewięć zabytków podstawowych, po jednym na rangę od 2 do 15, plus trzy zabytki z DLC na randze 1, każdy budowany z dostarczonego ładunku w 4 etapach, skalowanego przez Surowce budynków specjalnych od ×0 do ×4. Po ukończeniu każdy daje jeden bonus (+20 % lub +25 % prędkości maksymalnej, −60 % zanieczyszczenia, −25 % hałasu lub +25 % komfortu) pojazdom jednego rodzaju transportu w najbliższym mieście; bonusy się sumują. Obchody dodają 50 % lub 20 % Reputacji; UFO pojawia się co 2 do 4 lat.
 result: adds
 ```

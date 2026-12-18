@@ -4,8 +4,8 @@ summary: Da dove arriva l'XP di una cittadina, come le sei valutazioni determina
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Le scorte di merci degli edifici vengono mantenute quando una strada viene migliorata (note di rilascio ufficiali).
 fact: 0% | di crescita quando una valutazione è Pessima
 fact: ×1,5 | di XP per ogni livello successivo (1.000 per il livello 2)
@@ -34,15 +34,15 @@ Ogni XP grezzo viene moltiplicato per l'**indice di crescita** della cittadina (
 
 ## L'indice di crescita
 
-L'indice di crescita deriva da due valutazioni della finestra della cittadina (`town_util.tl:607-633`, `town_util.tl:954-962`):
+L'indice di crescita deriva da due valutazioni della finestra della cittadina (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Autorità cittadina**: la **più bassa** delle sue sei valutazioni, non la media (`town_util.tl:754-784`).
-2. **Forniture**: la media dei livelli di fornitura di passeggeri e merci, arrotondata per eccesso (`town_util.tl:555-589`).
+1. **Autorità cittadina**: la **più bassa** delle sue sei valutazioni, non la media (`towns.script.tl:82-97`).
+2. **Forniture**: la media dei livelli di fornitura di passeggeri e merci, arrotondata per eccesso (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Ogni valutazione ha sei livelli: un valore tra 0 e 1 diviso in sesti (`town_util.tl:983-985`). **Eccellente** richiede 5/6 = 83% o più.
+- Ogni valutazione ha sei livelli: un valore tra 0 e 1 diviso in sesti (`town_util.tl:901-903`). **Eccellente** richiede 5/6 = 83% o più.
 - Con **una sola** valutazione Pessima, l'autorità è Pessima e l'indice di crescita è **0%**: la cittadina si ferma, qualunque cosa tu consegni.
 - Il 100% richiede un'autorità Eccellente con forniture Ottima o migliori, oppure un'autorità Ottima con forniture Eccellente.
 - La tua **Sede centrale** aggiunge +5% alla cittadina più vicina, diverse estensioni aggiungono +5%, alcune meno o niente; il valore è nel file di ogni modulo (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Questo bonus moltiplica l'indice, quindi a 0% non fa nulla.
@@ -55,20 +55,20 @@ L'indice di crescita deriva da due valutazioni della finestra della cittadina (`
 
 | Valutazione | Che cosa la abbassa | Fonte |
 |---|---|---|
-| **Reputazione** | modifiche del terreno, demolizione di edifici della cittadina, rimozione di alberi o rocce, sussidi falliti; ogni collegamento principale interrotto con un'altra cittadina −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Traffico** | strade congestionate nella cittadina | `town_util.tl:445-456` |
-| **Felicità** | quota di viaggiatori insoddisfatti (si presumono almeno 15 persone) | `town_util.tl:479-503` |
-| **Consegna** | quota di consegne di merci in ritardo (vedi [Entrate dalle merci](income.html)) | `town_util.tl:505-519` |
-| **Rumore** | rumore della cittadina: 65 dB o meno → valutazione piena, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Inquinamento** | inquinamento medio per cella di 16 m dell'area della cittadina, sulla scala logaritmica degli script («dB», non un livello sonoro): 60 → piena, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputazione** | modifiche del terreno, demolizione di edifici della cittadina, rimozione di alberi o rocce, sussidi falliti; ogni collegamento principale interrotto con un'altra cittadina −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Traffico** | strade congestionate nella cittadina; senza dati sul traffico, valutazione piena dalla 40464 | `town_util.tl:384-396` |
+| **Felicità** | quota di viaggiatori insoddisfatti (si presumono almeno 15 persone) | `town_util.tl:420-444` |
+| **Consegna** | quota di consegne di merci in ritardo (vedi [Entrate dalle merci](income.html)) | `town_util.tl:446-460` |
+| **Rumore** | rumore della cittadina: 65 dB o meno → valutazione piena, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Inquinamento** | inquinamento medio per cella di 16 m dell'area della cittadina, sulla scala logaritmica degli script («dB», non un livello sonoro): 60 → piena, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 Le impostazioni di **sensibilità** spostano questi limiti: Reputazione ha solo Mai / Sì, le altre cinque hanno sette livelli da No a Estrema, con Normale ×1 (Rumore e Inquinamento salgono di più: fino a ×3,5 e ×5, contro ×3 per le altre); No significa valutazione sempre piena (`difficulty_util.tl:44-49`).
 
 ## Forniture
 
-- **Passeggeri**: utilizzo linea della cittadina × 2, quindi **un utilizzo linea del 50% dà la valutazione piena** (`town_util.tl:546-553`).
-- **Merci**: offerta ÷ domanda di ogni quartiere (residenziale, commerciale, industriale), con tutte le sue merci insieme; conta il quartiere **migliore**, non la media (`town_util.tl:521-543`).
-- Una cittadina senza nulla da rifornire conta come forniture piene. Una cittadina che non riceve da te né passeggeri né merci conta come "nessuna consegna": indice di crescita 0% (`town_util.tl:565-588`).
+- **Passeggeri**: utilizzo linea della cittadina × 2, quindi **un utilizzo linea del 50% dà la valutazione piena** (`town_util.tl:487-494`).
+- **Merci**: offerta ÷ domanda di ogni quartiere (residenziale, commerciale, industriale), con tutte le sue merci insieme; conta il quartiere **migliore**, non la media (`town_util.tl:462-470`).
+- Una cittadina senza nulla da rifornire conta come forniture piene. Una cittadina che non riceve da te né passeggeri né merci conta come "nessuna consegna": indice di crescita 0% (`town_util.tl:506-529`).
 
 ```tip scripts
 **Non servono tutti gli abitanti sulle tue linee: il 50 % di utilizzo dà già la valutazione passeggeri massima.**
@@ -98,9 +98,9 @@ Il motore calcola l'utilizzo delle linee, la velocità del traffico, le mappe de
 - La finestra dell'edificio mostra una **Valutazione consumo**: quanto velocemente l'edificio usa le sue merci rispetto al suo massimo (`town_building.tl:103-132`).
 - Dalla 40444 il miglioramento di una strada non svuota più le scorte degli edifici interessati (note di rilascio ufficiali: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - XP e pagamento arrivano quando un'unità entra nella scorta di un edificio (`town_growth.script.tl:620-642`).
-- Una fermata raggiunge solo gli edifici nella sua area di influenza. Le loro scorte possono essere piene mentre alla cittadina nel complesso mancano ancora merci: allora le merci che non entrano **restano sul veicolo**, a meno che non sia spuntato **Forza scarico di tutte le merci all'arrivo** ("Scarica anche con scorte al completo.") (`cargofilter_window.tl:757-763`), che distrugge ciò che non entra (vedi [Velocità di carico e scarico](loading.html)).
-- Le merci rimaste a bordo generano la notifica **Problema di scarico**: "Unità del carico di {vehicle} non scaricate sulla linea: {cargoCount}" (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); la sua etichetta di tipo è **Merci non scaricate** (`cargo_rtc_warning.res.lua:6`).
-- **Richiesta di carico delle cittadine** ("Seleziona il numero massimo di carichi richiesti dalle cittadine."): 2, 4 o 6, predefinito 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Gli script aggiungono le richieste in base al livello (vedi sopra) e passano questo valore al motore.
+- Una fermata raggiunge solo gli edifici nella sua area di influenza. Le loro scorte possono essere piene mentre alla cittadina nel complesso mancano ancora merci: allora le merci che non entrano **restano sul veicolo**, a meno che non sia spuntato **Forza scarico di tutte le merci all'arrivo** ("Scarica anche con scorte al completo.") (`cargofilter_window.tl:818-827`), che distrugge ciò che non entra (vedi [Velocità di carico e scarico](loading.html)).
+- Le merci rimaste a bordo generano la notifica **Problema di scarico**: "Unità del carico di {vehicle} non scaricate sulla linea: {cargoCount}" (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); la sua etichetta di tipo è **Merci non scaricate** (`cargo_rtc_warning.res.lua:6`).
+- **Richiesta di carico delle cittadine** ("Seleziona il numero massimo di carichi richiesti dalle cittadine."): 2, 4 o 6, predefinito 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Gli script aggiungono le richieste in base al livello (vedi sopra) e passano questo valore al motore.
 
 ```engine
 La velocità con cui un edificio consuma la sua scorta (consumeFrequency), quale edificio di un'area di influenza riceve ogni unità, che cosa succede alle merci portate in giro e come il motore usa Richiesta di carico delle cittadine sono gestiti dal motore.
@@ -109,7 +109,7 @@ La velocità con cui un edificio consuma la sua scorta (consumeFrequency), quale
 ## Posso impedire a una cittadina di crescere?
 
 - In una partita normale **non c'è nessuna impostazione** per una dimensione massima delle cittadine (`difficulty_util.tl:90-199`).
-- In **modalità sandbox**, la finestra della cittadina ha una scheda **Capacità quartiere obiettivo** con **Attiva sviluppo cittadina** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Se non è spuntata, la cittadina non riceve XP e non viene ridimensionata; la finestra mostra **Sviluppo cittadina non attivo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- In **modalità sandbox**, la finestra della cittadina ha una scheda **Capacità quartiere obiettivo** con **Attiva sviluppo cittadina** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Se non è spuntata, la cittadina non riceve XP e non viene ridimensionata; la finestra mostra **Sviluppo cittadina non attivo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Senza sandbox, gli unici modi sono indiretti: una cittadina cresce solo con i tuoi passeggeri e le tue merci, e una sola valutazione Pessima la ferma (vedi sopra).
 
 ## Da sapere

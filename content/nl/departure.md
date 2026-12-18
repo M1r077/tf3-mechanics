@@ -4,11 +4,11 @@ summary: Wanneer een voertuig een halte verlaat: de drie vertrekmodi, het vulniv
 domain: stations
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 600 s | standaard Max. stoptijd van een nieuwe halte
 fact: 30 s / 60 s | standaard Maximale extra wachttijd, weg / spoor
-fact: 0–100 % | Vulniveau, per vracht, van de capaciteit van het voertuig
+fact: 1–100 % | Vulniveau, per vracht, van de capaciteit van het voertuig
 ---
 
 Elke halte van een lijn heeft eigen vertrekinstellingen, in het venster "Vrachtfilter" van de halte (klik op de halte in het lijnvenster). Ze bepalen **hoeveel** het voertuig daar laadt en **hoe lang** het mag wachten.
@@ -17,15 +17,15 @@ Elke halte van een lijn heeft eigen vertrekinstellingen, in het venster "Vrachtf
 
 | Instelling | Waarden | Nieuwe halte | Bron |
 |---|---|---|---|
-| "Laden indien beschikbaar", "Volledige belading (willekeurig)", "Volledige belading (alle)" | een van de drie | Laden indien beschikbaar (gemeten) | `cargofilter_window.tl:798-821` |
-| "Min. stoptijd" | 0–600 s, stap 10 | 0 s (gemeten) | `cargofilter_window.tl:841-845` |
-| "Max. stoptijd" | 0–600 s, of "---" (geen limiet, schuif aan het eind) | **600 s** (gemeten) | `cargofilter_window.tl:855-863` |
-| "Maximale extra wachttijd" | 0–600 s, stap 10 | 60 s; 30 s bij een weg- of tramstation zonder spoor | `cargofilter_window.tl:827-831`, `line_util.tl:479-487` |
-| "Vulniveau", per geladen vracht | 0–100 %, stap 1 | 100 % | `cargofilter_window.tl:698-704`, `line_util.tl:473` |
+| "Laden indien beschikbaar", "Volledige belading (willekeurig)", "Volledige belading (alle)" | een van de drie | Laden indien beschikbaar (gemeten) | `cargofilter_window.tl:732-760` |
+| "Min. stoptijd" | 0–600 s, stap 10 | 0 s (gemeten) | `cargofilter_window.tl:777-782` |
+| "Max. stoptijd" | 0–600 s, of "---" (geen limiet, schuif aan het eind) | **600 s** (gemeten) | `cargofilter_window.tl:791-800` |
+| "Maximale extra wachttijd" | 0–600 s, stap 10 | 60 s; 30 s bij een weg- of tramstation zonder spoor | `cargofilter_window.tl:763-768`, `line_util.tl:491-499` |
+| "Vulniveau", per geladen vracht | 1–100 %, stap 5 | 100 % | `cargofilter_window.tl:253-264`, `line_util.tl:485` |
 
-- Klikken op een tijd opent een invoervak: daar kun je waarden boven 600 s typen (`cargofilter_window.tl:204-208`).
-- De drie tijden blijven op volgorde: als je het minimum of de extra wachttijd boven het maximum zet, gaat het maximum ook omhoog (`cargofilter_window.tl:834-836`, `cargofilter_window.tl:848-850`); het maximum verlagen verlaagt de andere twee (`cargofilter_window.tl:865-869`). Zolang het maximum "---" is, wordt niets aangepast.
-- Elke wijziging markeert de lijn als aangepast: de automatische configuratie raakt haar lijsten Lading niet meer aan (`cargofilter_window.tl:438`, zie [Laad- en lossnelheid](loading.html)). De automatische configuratie zelf wijzigt nooit de modus of de tijden, maar zet elk Vulniveau terug op 100 % (`line_util.tl:497-721`, `line_util.tl:513`, `line_util.tl:545`).
+- Klikken op een tijd opent een invoervak: daar kun je waarden boven 600 s typen (`cargofilter_window.tl:221-226`). Het vak gaat tot één standaardjaar (`cargofilter_window.tl:221-224`).
+- De drie tijden blijven op volgorde: als je het minimum of de extra wachttijd boven het maximum zet, gaat het maximum ook omhoog (`cargofilter_window.tl:771-773`, `cargofilter_window.tl:785-787`); het maximum verlagen verlaagt de andere twee (`cargofilter_window.tl:802-807`). Zolang het maximum "---" is, wordt niets aangepast.
+- Elke wijziging markeert de lijn als aangepast: de automatische configuratie raakt haar lijsten Lading niet meer aan (`cargofilter_window.tl:530`, zie [Laad- en lossnelheid](loading.html)). De automatische configuratie zelf wijzigt nooit de modus of de tijden, maar zet elk Vulniveau terug op 100 % (`line_util.tl:509-525`, `line_util.tl:956-976`).
 
 ## Vulniveau: een limiet per vracht
 
@@ -40,7 +40,7 @@ Het vulniveau is het maximum van die vracht dat het voertuig bij deze halte meen
 
 - Vracht die al aan boord is, telt mee: een tram die met 14 brandstof aankwam, vertrok met 18, niet met 14 + 18.
 - Boven de limiet wordt daardoor niets geladen **en niets gelost**: een vrachtwagen die met 22 kunstmest aankwam (limiet 11), vertrok met 22.
-- **0 %** betekent: deze vracht hier niet laden.
+- **1 %** is het laagste Fill Level, in stappen van 5 %. Wil je een vracht hier niet meer laden, haal ze dan van de laadlijst; stond ze op 0 %, dan zet opnieuw toevoegen haar op 100 % (`cargofilter_window.tl:17`, `cargofilter_window.tl:253-264`, `cargofilter_window.tl:607-614`).
 - Met een modus voor volledige belading telt de limiet als vol: vrachtwagens met boomstammen met een vulniveau van 50 % wachtten ongeveer 270 s en vertrokken met 8 van 15, niet 15.
 - Er is geen lospercentage. Het lossen wordt bepaald door de lijst Lading en "Alle vracht bij aankomst verplicht lossen" ([Laad- en lossnelheid](loading.html)).
 
@@ -51,7 +51,7 @@ Het vulniveau is het maximum van die vracht dat het voertuig bij deze halte meen
 - **Volledige belading (willekeurig)**: het voertuig vertrekt als één vracht vol is. Een trein voor boomstammen en planken vertrok na 369–380 s met 143 en 144 boomstammen; twee andere vertrekken na ongeveer 30 s met 57 en 118 boomstammen zijn niet verklaard.
 - **Max. stoptijd** beëindigt het wachten, ook als er niets geladen is. Een groentetrein in Volledige belading (alle) met een maximum van 120 s werd ofwel in ongeveer 25 s vol (64 van 64), ofwel vertrok na 116–120 s met 26 of **0**. Met de standaard 600 s vertrok hij na 596–600 s met 26 van 64.
 - **Min. stoptijd** is de hele stop, laden inbegrepen, geen extra tijd erna: met 60 s stonden glastreinen elke keer 55–61 s stil, wat ze ook laadden.
-- **Maximale extra wachttijd**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:828`). Het voertuigvenster toont "Veilige afstand bewaren" terwijl het op zijn geplande vertrek wacht (`entity_window_util.tl:2285-2286`), vermoedelijk tijdens deze wachttijd.
+- **Maximale extra wachttijd**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:765`). Het voertuigvenster toont "Veilige afstand bewaren" terwijl het op zijn geplande vertrek wacht (`entity_window_util.tl:2252-2253`), vermoedelijk tijdens deze wachttijd.
 - **Meerdere voertuigen bij één halte laden tegelijk**, ongeacht wanneer elk aankwam (gezien in het spel). Twee vrachtwagens met boomstammen die ongeveer 90 s na elkaar aankwamen, vertrokken in dezelfde seconde, elk met 8. Hoe de vracht tussen hen verdeeld wordt, is niet gemeten.
 
 ```engine

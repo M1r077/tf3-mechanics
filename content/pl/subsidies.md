@@ -4,8 +4,8 @@ summary: Cztery rodzaje kontraktów, co naprawdę je wypełnia, co zyskujesz i c
 domain: subsidies
 official: gamemanual:management:subsidies
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Połącz miasta: linia, która dostaje 2x, jest ustalana w chwili wypełnienia kontraktu; pasażer liczy się dopiero po przyjęciu oferty; każda linia bezpośrednia z pojazdem pasażerskim blokuje ofertę.
 fact: 4 | rodzaje kontraktów w grze swobodnej
 fact: 5 | przyjętych kontraktów najwyżej naraz
@@ -25,16 +25,16 @@ Subsydium to kontrakt: zakład przemysłowy lub miasto proponuje zadanie, przy p
 
 | Kontrakt | Cel | Co go wypełnia | Źródło |
 |---|---|---|---|
-| **Zaopatrz zakład przemysłowy** | zakład przemysłowy, który jeszcze nigdy nic nie wyprodukował i potrzebuje ładunku produkowanego już gdzieś na mapie (`deliver_cargo.script.tl:163`) | wymagana liczba dostaw do niego, **dowolnym z jego surowców wejściowych** | `deliver_cargo.script.tl:60-67`, `deliver_cargo.script.tl:236-240`, `deliver_cargo.script.tl:463-472` |
-| **Zaopatrz miasto** | towar, którego miasto potrzebuje i w ogóle nie dostaje | wymagana liczba jednostek **tego towaru** dostarczonych do budynków miasta | `deliver_cargo_town.script.tl:559-574` |
-| **Połącz miasta** | dwa miasta | **jeden** pasażer, który zaczyna podróż między tymi miastami linią zatrzymującą się w obu | `deliver_passengers.script.tl:252-274`, `subvention_util.tl:561-592` |
-| **Przewieź pracowników** | zakład przemysłowy, który już wysyła lub przyjmuje towary i nie ma jeszcze premii | włącza się jego premia za pracowników (połowa miejsc pracy) | `deliver_workers.script.tl:121-131`, `deliver_workers.script.tl:152-156` |
+| **Zaopatrz zakład przemysłowy** | zakład przemysłowy, który jeszcze nigdy nic nie wyprodukował i potrzebuje ładunku produkowanego już gdzieś na mapie (`deliver_cargo.script.tl:163`) | wymagana liczba dostaw do niego, **dowolnym z jego surowców wejściowych** | `deliver_cargo.script.tl:60-67`, `deliver_cargo.script.tl:241-245`, `deliver_cargo.script.tl:480-487` |
+| **Zaopatrz miasto** | towar, którego miasto potrzebuje i w ogóle nie dostaje | wymagana liczba jednostek **tego towaru** dostarczonych do budynków miasta | `deliver_cargo_town.script.tl:557-577` |
+| **Połącz miasta** | dwa miasta | **jeden** pasażer, który zaczyna podróż między tymi miastami linią zatrzymującą się w obu | `deliver_passengers.script.tl:260-287`, `subvention_util.tl:570-601` |
+| **Przewieź pracowników** | zakład przemysłowy, który już wysyła lub przyjmuje towary i nie ma jeszcze premii | włącza się jego premia za pracowników (połowa miejsc pracy) | `deliver_workers.script.tl:121-131`, `deliver_workers.script.tl:157-161` |
 
 - Każda nowa oferta wybiera, z równymi szansami, jeden z rodzajów, które mogą się w danej chwili pojawić (`subventions.script.tl:147-169`).
-- **Zaopatrz zakład przemysłowy** i **Zaopatrz miasto** liczą dostawy, a nie kursy: każda opłacona jednostka, która dotrze do celu, dodaje 1. Przeładunki są dozwolone (`deliver_cargo.script.tl:463-472`).
+- **Zaopatrz zakład przemysłowy** i **Zaopatrz miasto** liczą dostawy, a nie kursy: każda opłacona jednostka, która dotrze do celu, dodaje 1. Przeładunki są dozwolone (`deliver_cargo.script.tl:480-487`).
 - **Połącz miasta** nie wymaga żadnej liczby pasażerów: wypełnia go pierwszy pasażer, który wsiądzie do twojej linii między tymi dwoma miastami. „Bez przesiadki” oznacza, że ten odcinek podróży odbywa się jedną linią obsługującą oba miasta. Oferta się nie pojawia, jeśli jakaś linia już ładuje pasażerów w obu miastach i ma pojazd, który może ich przewieźć (`deliver_passengers.script.tl:76-85`).
-- Bliskie miasta są dużo bardziej prawdopodobne: waga pary to (waga odległości)^7 × 100 plus **średnia** wartości obu miast, każda co najmniej 1, które silnik odczytuje w miejscu miasta ze swojej siatki infrastruktury gracza (`deliver_passengers.script.tl:159`, `deliver_passengers.script.tl:183`, `deliver_passengers.script.tl:188`). Waga odległości wynosi 1 przy 1 km i spada równomiernie do 0,01 przy 20 km (`deliver_passengers.script.tl:157-159`, `deliver_passengers.script.tl:175-191`). Część odległości wynosi więc około 19 przy 5 km, około 1 przy 10 km i prawie zero powyżej około 15 km, gdzie zostają tylko wartości miast.
-- **Zaopatrz miasto** woli towary, które są już gdzieś produkowane na mapie: 16 razy bardziej prawdopodobne niż pozostałe (`deliver_cargo_town.script.tl:283-286`).
+- Bliskie miasta są dużo bardziej prawdopodobne: waga pary to (waga odległości)^7 × 100 plus **średnia** wartości obu miast, każda co najmniej 1, które silnik odczytuje w miejscu miasta ze swojej siatki infrastruktury gracza (`deliver_passengers.script.tl:167`, `deliver_passengers.script.tl:191`, `deliver_passengers.script.tl:196`). Waga odległości wynosi 1 przy 1 km i spada równomiernie do 0,01 przy 20 km (`deliver_passengers.script.tl:165-167`, `deliver_passengers.script.tl:183-199`). Część odległości wynosi więc około 19 przy 5 km, około 1 przy 10 km i prawie zero powyżej około 15 km, gdzie zostają tylko wartości miast.
+- **Zaopatrz miasto** woli towary, które są już gdzieś produkowane na mapie: 16 razy bardziej prawdopodobne niż pozostałe (`deliver_cargo_town.script.tl:288-291`).
 - Ilość do dostarczenia zależy od ustawienia **Ryzyko subsydiów**:
 
 | Ryzyko subsydiów | Zaopatrz zakład przemysłowy | Zaopatrz miasto (najwyżej zapotrzebowanie miasta) | Źródło |
@@ -48,11 +48,11 @@ Subsydium to kontrakt: zakład przemysłowy lub miasto proponuje zadanie, przy p
 
 Karta **Połącz miasta** prosi: „Stwórz bezprzesiadkowe połączenie między miastami {fromTownName} i {toTownName}, a potem przewoź między nimi pasażerów.” (`deliver_passengers.script.tl:14`).
 
-- **Jedna linia z przystankiem w każdym mieście.** Gra przechodzi przez przystanki linii i bierze miasto każdego z nich; linia się liczy, gdy co najmniej jeden przystanek leży w każdym z dwóch miast. Inne przystanki, ich kolejność i typ pojazdu (autobus, tramwaj, pociąg, statek, samolot) nie mają znaczenia (`subvention_util.tl:561-592`).
-- **Wypełnia go jeden pasażer**: pierwszy pasażer po przyjęciu oferty, który jedzie tą linią z przystanku w jednym mieście do przystanku w drugim, w dowolnym kierunku (`deliver_passengers.script.tl:252-274`, `deliver_passengers.script.tl:207-215`). Sprawdzenie patrzy tylko na ten przejazd, więc przesiadka przed nim lub po nim nie powinna mieć znaczenia.
-- **Miasto przystanku** to miasto pierwszej stacji jego grupy stacji (`town_util.tl:1844-1873`). O tym, do którego miasta należy stacja, decyduje silnik.
+- **Jedna linia z przystankiem w każdym mieście.** Gra przechodzi przez przystanki linii i bierze miasto każdego z nich; linia się liczy, gdy co najmniej jeden przystanek leży w każdym z dwóch miast. Inne przystanki, ich kolejność i typ pojazdu (autobus, tramwaj, pociąg, statek, samolot) nie mają znaczenia (`subvention_util.tl:570-601`).
+- **Wypełnia go jeden pasażer**: pierwszy pasażer po przyjęciu oferty, który jedzie tą linią z przystanku w jednym mieście do przystanku w drugim, w dowolnym kierunku (`deliver_passengers.script.tl:260-287`, `deliver_passengers.script.tl:215-223`). Sprawdzenie patrzy tylko na ten przejazd, więc przesiadka przed nim lub po nim nie powinna mieć znaczenia.
+- **Miasto przystanku** to miasto pierwszej stacji jego grupy stacji (`town_util.tl:1762-1791`). O tym, do którego miasta należy stacja, decyduje silnik.
 - **Brak oferty**, gdy dowolna linia ma już w każdym mieście przystanek, który ładuje pasażerów, oraz pojazd, który zabiera pasażerów; sprawdzana jest każda taka linia (`deliver_passengers.script.tl:76-85`). Linia tylko towarowa między nimi nie blokuje oferty.
-- Kontrakt kończy się jako **Koniec subsydium**, gdy jedno z dwóch miast albo linia, która go wypełniła, zmieni się w sposób, który gra liczy jako nową wersję (`deliver_passengers.script.tl:229-237`).
+- Kontrakt kończy się jako **Koniec subsydium**, gdy jedno z dwóch miast albo linia, która go wypełniła, zmieni się w sposób, który gra liczy jako nową wersję (`deliver_passengers.script.tl:237-245`).
 
 ```engine
 To, do którego miasta należy stacja (stationSystem.getTown), kiedy dokładnie pasażer „zaczyna korzystać” z linii (OnStartedLineUsage) i które zmiany linii liczą się jako nowa wersja, ustala silnik. Nie sprawdzono, czy zmiana linii po wypełnieniu kontraktu kończy efekt „Podwojony dochód”.
@@ -73,18 +73,18 @@ Każdy kontrakt ma trzy listy, pokazane na jego karcie jako **W chwili przyjęci
 - Kwoty rosną z **rokiem kalendarzowym**, a nie z ustawieniem „Inflacja”: ×1 w 1900, równomiernie do ×4 od 2000, zaokrąglone w górę do 10 000 (`finances_util.tl:87-90`). W finansach są księgowane jako **Subsydia** (`subvention_util.tl:126-135`).
 - **Zaopatrz miasto** może mieć zapłatę pieniężną za wykonanie i karę pieniężną tylko wtedy, gdy stan twojego konta jest poniżej 100 mln w chwili tworzenia oferty; powyżej może to już tylko 1 oferta na 10, pozostałe dają zamiast tego doświadczenie miasta i odbierają reputację. Zaliczka się nie zmienia (`deliver_cargo_town.script.tl:200-235`).
 - **Doświadczenie miasta** to część bieżącego poziomu miasta: od 20 % do 100 % XP między jego poziomem a następnym (`deliver_cargo_town.script.tl:222`, `town_growth.script.tl:605-608`). W **Połącz miasta** jest mnożone przez mnożnik odległości, od 0,3 przy 1 km do 3,0 przy 20 km: odległe miasta mogą zyskać kilka poziomów (`deliver_passengers.script.tl:101-103`, `deliver_passengers.script.tl:123-125`).
-- **Reputacja** utracona po niepowodzeniu widnieje w ocenie reputacji miasta jako **Nieuzyskane subsydia** (`towns.script.tl:310-331`). Reputacja zyskana przy przyjęciu tylko usuwa istniejące kary, nie może przekroczyć maksimum (`town_util.tl:1644-1647`).
+- **Reputacja** utracona po niepowodzeniu widnieje w ocenie reputacji miasta jako **Nieuzyskane subsydia** (`towns.script.tl:405-429`). Reputacja zyskana przy przyjęciu tylko usuwa istniejące kary, nie może przekroczyć maksimum (`town_util.tl:1562-1565`). Od 40464 miasto z wyłączonym rozwojem (piaskownica **Włącz rozwój miast** albo misja) nie traci ani nie zyskuje w ten sposób reputacji (`towns.script.tl:416`).
 
 ## Efekt „Podwojony dochód”
 
 - Trwa **60 miesięcy** (5 lat) od wypełnienia kontraktu (`subvention_util.tl:286`, `subvention_util.tl:292`).
-- **Zaopatrz zakład przemysłowy**: dostawy do tego zakładu, na liniach, które dostarczały do niego w czasie kontraktu (`deliver_cargo.script.tl:456-462`).
-- **Zaopatrz miasto**: dostawy do dowolnego budynku tego miasta, **dowolnego towaru**, na liniach, które dostarczały towar z kontraktu (`deliver_cargo_town.script.tl:547-558`).
-- **Połącz miasta**: pasażerowie między tymi dwoma miastami, tylko na **jednej** linii bezpośredniej: linii, która wypełniła kontrakt. Po wypełnieniu to się już nie zmienia, nawet przy kilku liniach bezpośrednich (`deliver_passengers.script.tl:252-299`).
+- **Zaopatrz zakład przemysłowy**: dostawy do tego zakładu, na liniach, które dostarczały do niego w czasie kontraktu (`deliver_cargo.script.tl:471-479`).
+- **Zaopatrz miasto**: dostawy do dowolnego budynku tego miasta, **dowolnego towaru**, na liniach, które dostarczały towar z kontraktu (`deliver_cargo_town.script.tl:557-567`).
+- **Połącz miasta**: pasażerowie między tymi dwoma miastami, tylko na **jednej** linii bezpośredniej: linii, która wypełniła kontrakt. Po wypełnieniu to się już nie zmienia, nawet przy kilku liniach bezpośrednich (`deliver_passengers.script.tl:260-312`).
 - Karta podaje linie: "2x Income for {duration} on All Supplying Lines" w Zaopatrz zakład przemysłowy i Zaopatrz miasto (`deliver_cargo.script.tl:40-41`, `deliver_cargo_town.script.tl:44-45`), "2x Income for {duration} on First Established Connection" w Połącz miasta (`deliver_passengers.script.tl:48-51`).
-- **Przewieź pracowników** nie ma żadnego efektu przychodowego (`deliver_workers.script.tl:189-190`).
+- **Przewieź pracowników** nie ma żadnego efektu przychodowego (`deliver_workers.script.tl:194-195`).
 - W Zaopatrz zakład przemysłowy i Zaopatrz miasto linia, która zaczęła dostarczać dopiero po wypełnieniu kontraktu, nic nie dostaje: lista linii jest wypełniana tylko w czasie kontraktu.
-- Dwa kontrakty nigdy nie podwajają tej samej płatności dwukrotnie: gdy pasuje kilka, liczy się tylko ostatnia odpowiedź (`subventions.script.tl:570-583`).
+- Dwa kontrakty nigdy nie podwajają tej samej płatności dwukrotnie: gdy pasuje kilka, liczy się tylko ostatnia odpowiedź (`subventions.script.tl:569-582`).
 
 ```tip scripts
 **Chcesz podwójny dochód z Zaopatrz zakład przemysłowy lub Zaopatrz miasto na kilku liniach? Niech wszystkie dostarczają przed wypełnieniem kontraktu.** Linia dodana później nic nie dostaje. Połącz miasta podwaja tylko jedną linię, tę, która go wypełniła: niech linia, którą chcesz podwoić, przewiezie pierwszego pasażera.
@@ -117,13 +117,13 @@ Długość miesiąca gry, a więc rzeczywistą długość terminów, ustala siln
 
 ## Jak często pojawiają się nowe oferty
 
-- **Dostępność subsydiów**: „Rzadko”, „Czasem” (domyślnie), „Często”, „Bardzo często” dają nową ofertę co 12, 6, 3 lub 1 miesiąc; **„Nigdy”** wyłącza subsydia (`subvention_util.tl:13-38`, `mod.script.tl:248-249`).
+- **Dostępność subsydiów**: „Rzadko”, „Czasem” (domyślnie), „Często”, „Bardzo często” dają nową ofertę co 12, 6, 3 lub 1 miesiąc; **„Nigdy”** wyłącza subsydia (`subvention_util.tl:13-38`, `mod.script.tl:262-263`).
 - Odstęp rośnie z **rangą firmy**: ×1 przy randze 1 do ×2 przy randze 15 (`subvention_util.tl:19-22`).
-- **Odrzucenie** oferty skraca następny odstęp o połowę; przyjęcie lub nowa oferta go resetuje (`subventions.script.tl:429`, `subventions.script.tl:395`, `subventions.script.tl:118`).
+- **Odrzucenie** oferty skraca następny odstęp o połowę; przyjęcie lub nowa oferta go resetuje (`subventions.script.tl:428`, `subventions.script.tl:394`, `subventions.script.tl:118`).
 - Nowych ofert nie ma, dopóki **5 kontraktów** jest przyjętych i w toku (`subventions.script.tl:23`, `subventions.script.tl:256-262`). Pierwsza oferta pojawia się po pół miesiąca (`subventions.script.tl:25`).
 - Ten sam cel (zakład, miasto i towar, para miast) jest oferowany **tylko raz na grę**, nawet po przekroczonym terminie lub nieudanym kontrakcie (`subventions.script.tl:107-113`, `subventions.script.tl:186`).
 - Gotowe poziomy trudności, dostępność / ryzyko (`difficulty_util.tl:104-105`, `difficulty_util.tl:132-133`, `difficulty_util.tl:159-160`, `difficulty_util.tl:186-187`): „Niski” „Często” / „Brak”, „Normalny” „Czasem” / „Rozsądne”, „Wysoki” „Rzadko” / „Ryzykowne”, **„Bardzo wysoki” „Nigdy”**: żadnych subsydiów.
-- Warunek, który pozwalałby na subsydia tylko w miastach z oceną „Bardzo dobre”, istnieje, ale jest wyłączony (`town_util.tl:1574-1580`, `deliver_cargo_town.script.tl:278-281`).
+- Warunek, który pozwalałby na subsydia tylko w miastach z oceną „Bardzo dobre”, istnieje, ale jest wyłączony (`town_util.tl:1492-1498`, `deliver_cargo_town.script.tl:283-286`).
 
 ## Warto wiedzieć
 

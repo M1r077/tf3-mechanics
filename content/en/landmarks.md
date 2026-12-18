@@ -4,10 +4,10 @@ summary: What each landmark costs in cargo, when it unlocks and what it does for
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | landmarks: 9 in the base game (ranks 2 to 15), 3 more with the DLC packs (rank 1)
-fact: +20 % / +25 % / −20 % / −25 % | top speed, pollution or comfort for the vehicles of its town
+fact: +20 % / +25 % / −60 % / −25 % | top speed, pollution or comfort for the vehicles of its town
 fact: ×0 to ×4 | cargo needed, with the Landmark Required Resources setting
 fact: 2-4 years | between two UFOs
 ---
@@ -22,11 +22,11 @@ Cargo at **Landmark Required Resources** Normal (×1).
 |---|---|---|---|---|
 | **Amphitheater** | 2 | 800 stone | road vehicles: noise **−25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Great Lighthouse** | 5 | 1,200 stone, 200 fuel | ships: top speed **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **White Heron Castle** | 7 | 1,200 stone, 400 planks | trains: pollution **−20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **White Heron Castle** | 7 | 1,200 stone, 400 planks | trains: pollution **−60 %** (−20 % if built before 40464, deduced) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Ship Museum** | 9 | 600 logs, 600 planks, 200 fabric | ships: comfort **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Castle Neuschwanstein** | 10 | 1,000 stone, 600 planks, 200 dyes | road vehicles: comfort **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Statue of Liberty** | 11 | 800 stone, 400 steel, 400 sheet metal | ships: pollution **−20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Summer Palace** | 13 | 600 stone, 300 planks, 300 dyes, 300 furniture | aircraft: pollution **−20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Statue of Liberty** | 11 | 800 stone, 400 steel, 400 sheet metal | ships: pollution **−60 %** (−20 % if built before 40464, deduced) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Summer Palace** | 13 | 600 stone, 300 planks, 300 dyes, 300 furniture | aircraft: pollution **−60 %** (−20 % if built before 40464, deduced) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Opera House** | 14 | 800 stone, 400 glass, 400 sheet metal, 400 fabric | trains: comfort **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Houses of Parliament** | 15 | 800 stone, 400 planks, 400 glass, 400 furniture | road vehicles, trains, ships and aircraft: top speed **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Cargo at **Landmark Required Resources** Normal (×1).
 
 ## Building a landmark
 
-- The site has **4 stages**. It moves up as cargo arrives: stage 2 at one third of all the cargo, stage 3 at two thirds, finished at 100 %. Each cargo only counts up to its own amount, so extra stone does not make up for missing planks (`landmarks.script.tl:34-46`).
-- The bonus works only when the landmark is **finished** (`landmark_util_serialized.tl:393-395`). The message "Construction finished" appears then (`landmarks.script.tl:49-61`).
-- The **Landmark Required Resources** setting multiplies all the cargo: None ×0, Low ×0.5, Normal ×1, High ×2, Very High ×4. The presets are Easy ×0.5, Medium ×1, Hard ×2, Very Hard ×4. At ×0 a landmark is finished as soon as it is placed (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- The site has **4 stages**. It moves up as cargo arrives: stage 2 at one third of all the cargo, stage 3 at two thirds, finished at 100 %. Each cargo only counts up to its own amount, so extra stone does not make up for missing planks (`landmarks.script.tl:65-73`).
+- The bonus works only when the landmark is **finished** (`landmark_util_serialized.tl:393-395`). The message "Construction finished" appears then (`landmarks.script.tl:76-88`).
+- The **Landmark Required Resources** setting multiplies all the cargo: None ×0, Low ×0.5, Normal ×1, High ×2, Very High ×4. The presets are Easy ×0.5, Medium ×1, Hard ×2, Very Hard ×4. At ×0 a landmark is finished as soon as it is placed (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Who gets the bonus
 
-- The bonus goes to the town **closest to the landmark**, and to the vehicles whose closest town is that town, of the carrier listed (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- When a vehicle drives into the area of another town, it takes that town's bonuses and loses the old ones (`landmarks.script.tl:279-299`).
+- The bonus goes to the town **closest to the landmark**, and to the vehicles whose closest town is that town, of the carrier listed (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- When a vehicle drives into the area of another town, it takes that town's bonuses and loses the old ones (`landmarks.script.tl:315-342`).
 - Bonuses of several landmarks in the same town **add up**: two +20 % top speeds give +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ A celebration is the little party shown over a town when something happens for t
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Nine base landmarks, one per rank from 2 to 15, plus three DLC landmarks at rank 1, each built from delivered cargo in 4 stages, scaled by Landmark Required Resources ×0 to ×4. Once finished each gives one bonus (+20 % or +25 % top speed, −20 % pollution, −25 % noise or +25 % comfort) to the vehicles of one carrier in its closest town; bonuses add up. Celebrations add 50 % or 20 % Reputation; a UFO comes every 2 to 4 years.
+scripts: Nine base landmarks, one per rank from 2 to 15, plus three DLC landmarks at rank 1, each built from delivered cargo in 4 stages, scaled by Landmark Required Resources ×0 to ×4. Once finished each gives one bonus (+20 % or +25 % top speed, −60 % pollution, −25 % noise or +25 % comfort) to the vehicles of one carrier in its closest town; bonuses add up. Celebrations add 50 % or 20 % Reputation; a UFO comes every 2 to 4 years.
 result: adds
 ```

@@ -4,8 +4,8 @@ summary: Airfield or airport, which airplane lands where, terminals, the second 
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | airplane sizes: small and large
 fact: 1950 | first airport, and first helicopters
 fact: 1980 | second runway

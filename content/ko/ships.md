@@ -4,8 +4,8 @@ summary: 소형 선박과 대형 선박, 어떤 항구가 어떤 선박을 받�
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | 선박 크기: 소형과 대형
 fact: 1, 2, 4 | 항구당 터미널 수
 fact: 27 | 기본 게임의 선박 수

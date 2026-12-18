@@ -4,8 +4,8 @@ summary: Woher die XP einer Stadt kommen, wie die sechs Wertungen ihre Wachstums
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Frachtlager von Gebäuden bleiben beim Ausbau einer Straße erhalten (offizielle Versionshinweise).
 fact: 0 % | Wachstum, wenn eine Wertung Sehr schlecht ist
 fact: ×1,5 | XP für jede weitere Stufe (1.000 für Stufe 2)
@@ -34,15 +34,15 @@ Jede Roh-XP wird mit der **Wachstumsrate** der Stadt multipliziert (`town_growth
 
 ## Die Wachstumsrate
 
-Die Wachstumsrate kommt aus zwei Wertungen des Stadtfensters (`town_util.tl:607-633`, `town_util.tl:954-962`):
+Die Wachstumsrate kommt aus zwei Wertungen des Stadtfensters (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Stadtverwaltung**: die **niedrigste** ihrer sechs Wertungen, nicht der Durchschnitt (`town_util.tl:754-784`).
-2. **Versorgung**: die Versorgungsstufen für Passagiere und Fracht gemittelt, aufgerundet (`town_util.tl:555-589`).
+1. **Stadtverwaltung**: die **niedrigste** ihrer sechs Wertungen, nicht der Durchschnitt (`towns.script.tl:82-97`).
+2. **Versorgung**: die Versorgungsstufen für Passagiere und Fracht gemittelt, aufgerundet (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Jede Wertung hat sechs Stufen: ein Wert von 0–1 wird in Sechstel geteilt (`town_util.tl:983-985`). **Ausgezeichnet** braucht 5/6 = 83 % oder mehr.
+- Jede Wertung hat sechs Stufen: ein Wert von 0–1 wird in Sechstel geteilt (`town_util.tl:901-903`). **Ausgezeichnet** braucht 5/6 = 83 % oder mehr.
 - Steht **eine einzige** Wertung auf Sehr schlecht, ist die Verwaltung Sehr schlecht und die Rate **0 %**: die Stadt steht still, egal was du lieferst.
 - 100 % braucht Verwaltung Ausgezeichnet mit Versorgung Sehr gut oder besser, oder Verwaltung Sehr gut mit Versorgung Ausgezeichnet.
 - Dein **Hauptquartier** gibt der nächstgelegenen Stadt +5 %, mehrere Erweiterungen geben +5 %, manche weniger oder nichts; der Wert steht in der Datei jedes Moduls (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Der Bonus multipliziert die Rate, bei 0 % bringt er nichts.
@@ -55,20 +55,20 @@ Die Wachstumsrate kommt aus zwei Wertungen des Stadtfensters (`town_util.tl:607-
 
 | Wertung | Was sie senkt | Quelle |
 |---|---|---|
-| **Ruf** | Terraforming, Abriss von Stadtgebäuden, entfernte Bäume oder Felsen, gescheiterte Subventionen; jede getrennte Hauptverbindung zu einer anderen Stadt −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Verkehr** | verstopfte Straßen in der Stadt | `town_util.tl:445-456` |
-| **Zufriedenheit** | Anteil unzufriedener Reisender (mindestens 15 Personen angenommen) | `town_util.tl:479-503` |
-| **Lieferung** | Anteil verspäteter Frachtlieferungen (siehe [Frachteinnahmen](income.html)) | `town_util.tl:505-519` |
-| **Lärm** | Lärm der Stadt: 65 dB oder weniger → volle Wertung, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Verschmutzung** | mittlere Verschmutzung pro 16-m-Zelle des Stadtgebiets, auf der logarithmischen Skala der Skripte („dB“, kein Schallpegel): 60 → voll, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Ruf** | Terraforming, Abriss von Stadtgebäuden, entfernte Bäume oder Felsen, gescheiterte Subventionen; jede getrennte Hauptverbindung zu einer anderen Stadt −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Verkehr** | verstopfte Straßen in der Stadt; ohne Verkehrsdaten seit 40464 volle Bewertung | `town_util.tl:384-396` |
+| **Zufriedenheit** | Anteil unzufriedener Reisender (mindestens 15 Personen angenommen) | `town_util.tl:420-444` |
+| **Lieferung** | Anteil verspäteter Frachtlieferungen (siehe [Frachteinnahmen](income.html)) | `town_util.tl:446-460` |
+| **Lärm** | Lärm der Stadt: 65 dB oder weniger → volle Wertung, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Verschmutzung** | mittlere Verschmutzung pro 16-m-Zelle des Stadtgebiets, auf der logarithmischen Skala der Skripte („dB“, kein Schallpegel): 60 → voll, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 Die **Empfindlichkeits**-Einstellungen verschieben diese Grenzen: Ruf ist nur Aus / Ein, die fünf anderen haben sieben Stufen von Aus bis Extrem, Normal ist ×1 (Lärm und Verschmutzung gehen oben weiter: bis ×3,5 und ×5, gegen ×3 bei den anderen); Aus heißt immer volle Wertung (`difficulty_util.tl:44-49`).
 
 ## Versorgung
 
-- **Passagiere**: Linienauslastung der Stadt × 2, also **gibt 50 % Auslastung die volle Wertung** (`town_util.tl:546-553`).
-- **Fracht**: Angebot ÷ Bedarf jedes Viertels (Wohnen, Gewerbe, Industrie), alle seine Frachten zusammen; es zählt das **beste** Viertel, nicht der Durchschnitt (`town_util.tl:521-543`).
-- Eine Stadt ohne etwas zu versorgen zählt als voll versorgt. Eine Stadt, die von dir weder Passagiere noch Fracht bekommt, zählt als „keine Lieferungen": Wachstumsrate 0 % (`town_util.tl:565-588`).
+- **Passagiere**: Linienauslastung der Stadt × 2, also **gibt 50 % Auslastung die volle Wertung** (`town_util.tl:487-494`).
+- **Fracht**: Angebot ÷ Bedarf jedes Viertels (Wohnen, Gewerbe, Industrie), alle seine Frachten zusammen; es zählt das **beste** Viertel, nicht der Durchschnitt (`town_util.tl:462-470`).
+- Eine Stadt ohne etwas zu versorgen zählt als voll versorgt. Eine Stadt, die von dir weder Passagiere noch Fracht bekommt, zählt als „keine Lieferungen": Wachstumsrate 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **Du brauchst nicht alle Einwohner auf deinen Linien: 50 % Linienauslastung gibt schon die volle Passagierwertung.**
@@ -98,9 +98,9 @@ Die Engine berechnet die Linienauslastung, die Verkehrsgeschwindigkeit, die Lär
 - Das Gebäudefenster zeigt eine **Verbrauchsrate**: wie schnell das Gebäude seine Fracht im Vergleich zu seinem Maximum verbraucht (`town_building.tl:103-132`).
 - Seit 40444 leert ein Straßenausbau die Lager der betroffenen Gebäude nicht mehr (offizielle Versionshinweise: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - XP und Bezahlung gibt es, wenn eine Einheit in das Lager eines Gebäudes gelangt (`town_growth.script.tl:620-642`).
-- Eine Haltestelle erreicht nur die Gebäude in ihrem Einzugsgebiet. Deren Lager können voll sein, während der Stadt insgesamt noch Fracht fehlt: dann **bleibt** die Fracht, die nicht hineinpasst, **im Fahrzeug**, außer **Entladen aller Güter nach Ankunft erzwingen** ist angehakt („Entladen, auch wenn das Lager voll ist.") (`cargofilter_window.tl:757-763`), was vernichtet, was nicht hineinpasst (siehe [Lade- und Entladegeschwindigkeit](loading.html)).
-- An Bord gebliebene Fracht löst die Meldung **Güter-Entladeproblem** aus: „{cargoCount} Güter von {vehicle} wurden auf der Linie nicht entladen." (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); ihr Typname ist **Güter nicht entladen** (`cargo_rtc_warning.res.lua:6`).
-- **Stadtgüterbedarf** („Wähle die maximale Anzahl an Güterbedürfnissen pro Stadt."): 2, 4 oder 6, Standard 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Die Skripte fügen Bedarfe nach Stufe hinzu (siehe oben) und geben diesen Wert an die Engine weiter.
+- Eine Haltestelle erreicht nur die Gebäude in ihrem Einzugsgebiet. Deren Lager können voll sein, während der Stadt insgesamt noch Fracht fehlt: dann **bleibt** die Fracht, die nicht hineinpasst, **im Fahrzeug**, außer **Entladen aller Güter nach Ankunft erzwingen** ist angehakt („Entladen, auch wenn das Lager voll ist.") (`cargofilter_window.tl:818-827`), was vernichtet, was nicht hineinpasst (siehe [Lade- und Entladegeschwindigkeit](loading.html)).
+- An Bord gebliebene Fracht löst die Meldung **Güter-Entladeproblem** aus: „{cargoCount} Güter von {vehicle} wurden auf der Linie nicht entladen." (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); ihr Typname ist **Güter nicht entladen** (`cargo_rtc_warning.res.lua:6`).
+- **Stadtgüterbedarf** („Wähle die maximale Anzahl an Güterbedürfnissen pro Stadt."): 2, 4 oder 6, Standard 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Die Skripte fügen Bedarfe nach Stufe hinzu (siehe oben) und geben diesen Wert an die Engine weiter.
 
 ```engine
 Wie schnell ein Gebäude sein Lager verbraucht (consumeFrequency), welches Gebäude im Einzugsgebiet jede Einheit bekommt, was mit herumgefahrener Fracht passiert und wie die Engine den Stadtgüterbedarf nutzt, liegt in der Engine.
@@ -109,7 +109,7 @@ Wie schnell ein Gebäude sein Lager verbraucht (consumeFrequency), welches Gebä
 ## Kann ich verhindern, dass eine Stadt wächst?
 
 - In einem normalen Spiel gibt es **keine Einstellung** für eine maximale Stadtgröße (`difficulty_util.tl:90-199`).
-- Im **Sandbox-Modus** hat das Stadtfenster eine Karte **Angestrebte Gebietskapazitäten** mit **Stadtentwicklung aktivieren** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Nicht angehakt bekommt die Stadt keine XP und wird nicht in der Größe angepasst; das Fenster zeigt **Stadtentwicklung inaktiv** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- Im **Sandbox-Modus** hat das Stadtfenster eine Karte **Angestrebte Gebietskapazitäten** mit **Stadtentwicklung aktivieren** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Nicht angehakt bekommt die Stadt keine XP und wird nicht in der Größe angepasst; das Fenster zeigt **Stadtentwicklung inaktiv** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Ohne Sandbox geht es nur indirekt: eine Stadt wächst nur durch deine Passagiere und deine Fracht, und eine einzige Wertung Sehr schlecht stoppt sie (siehe oben).
 
 ## Gut zu wissen

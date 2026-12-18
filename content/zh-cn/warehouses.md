@@ -4,8 +4,8 @@ summary: 通用或专用模块，每个库存装什么，固定货物类型，�
 domain: warehouses
 official: gamemanual:infrastructure:warehouses
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 500 | 每个模块可存的货物单位，不论类型
 fact: ×2 | 专用模块的装载速度，通用模块为 ×1
 fact: 15 万 / 30 万 | 通用 / 专用模块的价格
@@ -18,11 +18,11 @@ fact: 0 | 在仓库卸下的货物带来的收入
 
 | 模块 | 库存 | 存放 | 系数 | 来源 |
 |---|---|---|---|---|
-| **通用** | 所有通用模块共享**一个**库存 | 任何货物，可混放 | ×1 | `warehouse.script.lua:272-295`，`modules.script.lua:49` |
-| **液体**、**散货**、**拖车**、**商品** | **每个模块一个库存** | 一次一种货物，属于本类别 | ×2 | `warehouse.script.lua:296-314`，`modules.script.lua:120`，`modules.script.lua:165`，`modules.script.lua:247`，`modules.script.lua:296` |
+| **通用** | 所有通用模块共享**一个**库存 | 任何货物，可混放 | ×1 | `warehouse.script.lua:274-298`，`modules.script.lua:49` |
+| **液体**、**散货**、**拖车**、**商品** | **每个模块一个库存** | 一次一种货物，属于本类别 | ×2 | `warehouse.script.lua:299-319`，`modules.script.lua:120`，`modules.script.lua:165`，`modules.script.lua:247`，`modules.script.lua:296` |
 
 - 每个模块增加 **500** 个单位（`modules.script.lua:49`，`modules.script.lua:120`）。五个通用模块组成一个 2,500 的库存；五个液体模块组成五个 500 的库存。
-- 乘客从不存放（`warehouse.script.lua:279`，`warehouse.script.lua:304`）。
+- 乘客从不存放（`warehouse.script.lua:281`，`warehouse.script.lua:307`）。
 - 专用模块一次只接收一种货物：要存放原油和燃料，需要两个液体模块（官方 wiki）。
 - 专用模块的 ×2 与站台系数相乘：散货站台加散货模块得到 ×4。详见：[装载与卸载速度](loading.html)。
 
@@ -35,17 +35,17 @@ fact: 0 | 在仓库卸下的货物带来的收入
 
 ## 仓库会加快卸货吗？
 
-- **专用模块**：会，对它接收的货物为 ×2。载具的装载提示框显示“专用仓库：+100 %”（`cargo_react_util.tl:51-54`）。
-- **通用模块**：不会。它的库存创建时为 ×1；模块申请的 ×2 被忽略（`warehouse.script.lua:284`，`warehouse.script.lua:288-289`）。
+- **专用模块**：会，对它接收的货物为 ×2。载具的装载提示框显示“专用仓库：+100 %”（`cargo_react_util.tl:52-55`）。
+- **通用模块**：不会。它的库存创建时为 ×1；模块申请的 ×2 被忽略（`warehouse.script.lua:286`，`warehouse.script.lua:291-292`）。
 - 当一部分货物进仓库、一部分进产业时，载具轮流为它们服务，所以一次停靠中速度会变化（游戏内实测，见 [装载与卸载速度](loading.html)）。
 
 ## 库存部分
 
-- 每个库存一行：它接收的货物、数量，以及悬停时显示的**平均剩余运输时间**（`entity_window_util.tl:408-410`）。
-- **固定货物类型**：在专用模块上点击一个货物图标。游戏会重建仓库，把该模块留给这种货物（`entity_window_util.tl:339-367`，`warehouse.script.lua:308`）。移除或替换模块会清除固定（`warehouse.script.lua:403-405`）。
-- **丢弃全部货物**：立即清空这一行（`entity_window_util.tl:423-434`）。货物会丢失。
-- 只有属于其他玩家的仓库没有这两个按钮；你自己的仓库和没有所有者的仓库都有（`warehouse_eow.script.tl:127-137`，`gui/entity_window/warehouse/warehouse.tl:38`，`entity_util.tl:83-86`）。
-- **数据**图表按年显示**即将抵达**（卸下的）和**即将出发**（装上的）（`warehouse_eow.script.tl:159-160`）。
+- 每个库存一行：它接收的货物、数量，以及悬停时显示的**平均剩余运输时间**（`entity_window_util.tl:409-411`）。
+- **固定货物类型**：在专用模块上点击一个货物图标。游戏会重建仓库，把该模块留给这种货物（`entity_window_util.tl:340-368`，`warehouse.script.lua:311`）。移除或替换模块会清除固定（`warehouse.script.lua:411-413`）。
+- **丢弃全部货物**：立即清空这一行（`entity_window_util.tl:424-435`）。货物会丢失。
+- 只有属于其他玩家的仓库没有这两个按钮；你自己的仓库和没有所有者的仓库都有（`warehouse_eow.script.tl:138-148`，`gui/entity_window/warehouse/warehouse.tl:38`，`entity_util.tl:92-95`）。
+- **数据**图表按年显示**即将抵达**（卸下的）和**即将出发**（装上的）（`warehouse_eow.script.tl:170-171`）。
 
 ## 成本与污染
 
@@ -56,12 +56,12 @@ fact: 0 | 在仓库卸下的货物带来的收入
 | 噪音 | 20 | 20 | `wh_universal.module.lua:33`，`wh_liquid.module.lua:37` |
 | 污染 | 25 | 50 | `wh_universal.module.lua:34`，`wh_liquid.module.lua:38` |
 
-- 仓库本身也会增加污染：**25**，只要建了一个专用模块就是 **50**（`warehouse.script.lua:327`，`warehouse.script.lua:338-345`）。
-- 建造菜单中每个类别和时代（从 1900、1940 和 1980 年起）各有一项（`warehouses/warehouse.tl:3-5`）；后面的时代显示 ×3 和 ×9（`warehouses/warehouse.tl:48`，`warehouses/warehouse.tl:75-76`），仓库维护费也随年份增长。详见：[成本、维护费与贷款](costs.html)。
+- 仓库本身也会增加污染：**25**，只要建了一个专用模块就是 **50**（`warehouse.script.lua:331`，`warehouse.script.lua:342-349`）。
+- 建造菜单中每个类别和时代（从 1900、1940 和 1980 年起）各有一项（`warehouses/warehouse.tl:3-5`）；后面的时代显示 ×3 和 ×9（`warehouses/warehouse.tl:49`，`warehouses/warehouse.tl:76-77`），仓库维护费也随年份增长。详见：[成本、维护费与贷款](costs.html)。
 - 散货、拖车和商品模块的花费与液体模块相同（`wh_bulk.module.lua:22-23`，`wh_flatbed.module.lua:22-23`，`wh_goods.module.lua:18-19`）。
 
 ```engine
-脚本给出两个排放等级，第二个是第一个的两倍（`warehouse.script.lua:342-343`）；仓库随着库存填满从第一个过渡到第二个，库存满时为两倍（`emissions.script.tl:237-249`）。模块实际收取的价格由引擎计算。
+脚本给出两个排放等级，第二个是第一个的两倍（`warehouse.script.lua:346-347`）；仓库随着库存填满从第一个过渡到第二个，库存满时为两倍（`emissions.script.tl:259-271`）。模块实际收取的价格由引擎计算。
 ```
 
 ## 仓库不做的事
@@ -69,7 +69,7 @@ fact: 0 | 在仓库卸下的货物带来的收入
 - **它不付钱。** 在仓库卸货没有收入；货物只在到达消费者时按离来源地的直线距离支付一次（游戏内实测，见 [货物收入与运输时间](income.html)）。
 - **它不给附近的城镇或产业供货**：它们只从载具接收货物（官方 wiki）。
 - **它不是线路自动配置的目的地**，自动配置只寻找生产者和消费者；但在存放某种货物的仓库旁的站点，这种货物不会进入载重列表，所以列车会在那里把它卸下（见 [装载与卸载速度](loading.html)）。
-- **它不需要道路。** 入口会吸附到街道上，但货物只通过车站的服务范围移动（`warehouse.script.lua:386-389`，官方 wiki）。仓库窗口会显示它的服务范围（`gui/entity_window/warehouse/warehouse.tl:88-96`）。
+- **它不需要道路。** 入口会吸附到街道上，但货物只通过车站的服务范围移动（`warehouse.script.lua:394-397`，官方 wiki）。仓库窗口会显示它的服务范围（`gui/entity_window/warehouse/warehouse.tl:88-96`）。
 
 ```engine
 卸下的货物去哪里，以及存放的货物的交付计时是否停止，都由引擎决定。没有脚本冻结计时：官方 wiki 说专用模块会冻结，通用模块不会。

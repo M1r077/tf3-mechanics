@@ -4,8 +4,8 @@ summary: Wat oplevert, wat kost, en een controle in zes stappen om de lijnen te 
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 1 | betaling per eenheid, bij de afnemer, voor de rechte lijn
 fact: 0 | betaald bij een opslagplaats of een overstap
 fact: 100 % | betaald, ook als het te laat is

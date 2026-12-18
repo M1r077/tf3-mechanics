@@ -4,8 +4,8 @@ summary: What the vehicle stats mean, how condition and age work, what depots an
 domain: vehicles
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 5 | condition levels, from Very Bad to Very Good, 20 % each
 fact: 20 % | condition that triggers the Vehicle Condition warning
 fact: 6 × | the base yearly running cost: the price of a vehicle
@@ -17,7 +17,7 @@ Every vehicle has fixed stats (speed, capacity, load speed, price, running costs
 ## The stats in the vehicle store
 
 - The store shows each stat as a bar. The bar uses a fixed scale per carrier that changes with the year (for example ship load speed: 10 to 45 from 2003). It does not compare the vehicle with other vehicles (`vehicle_util.tl:210-245`, `vehicle_util.tl:259-268`).
-- For a train, the store shows the **highest** load speed of all its parts (`vehicle_store_util.tl:333`).
+- For a train, the store shows the **highest** load speed of all its parts (`vehicle_store_util.tl:348`).
 - A vehicle whose file sets no load speed, noise, pollution or comfort gets a value computed from its other stats (year, speed, power, weight, size) (`model_metadata_util.lua:395-417`, `vehicle_metadata_util.lua:233-256`). The computed load speed is rounded to 0.5 and never below 1 (`vehicle_metadata_util.lua:267-269`).
 
 ## Which vehicle loads fastest?
@@ -50,14 +50,14 @@ How the vehicle load speed, the cargo load factor and the platform and stock fac
 | up to 20 % | **Very Bad** | `vehicle_util.tl:159-172` |
 
 - A train's condition is the **average** of all its wagons and locomotives (`vehicle_util.tl:285-295`).
-- A worn vehicle loses top speed, power and comfort, and gains noise, pollution and running costs (`vehicle_store_util.tl:236-258`). How much, and from which condition, are engine values. The vehicle window lists these penalties under **Condition**.
-- How strong these penalties are is set by **Vehicle Maintenance Effect** (None, Low, Medium, High, Very High); with None, condition has no effect (`difficulty_util.tl:42`, `mod.script.tl:242-246`, `vehicle_store_util.tl:166-168`, `vehicle_store_util.tl:216-228`). Details: [Costs, upkeep and loans](costs.html).
-- On a train pulled by a locomotive, the red part of the **Comfort** bar is not only wear. The train's comfort is the lowest comfort of the parts with seats, but the comfort after wear is the average of **all** parts, and the locomotive counts as 0. So 1 locomotive and 2 coaches show at most 2/3 of the comfort, even when new. This only shows when the condition penalties are on (setting above) (`vehicle_store_util.tl:299-307`, `vehicle_store_util.tl:369-371`, `vehicle_eow.script.tl:459-460`).
-- At **20 %** or less you get the **Vehicle Condition** warning. It stays until the vehicle is back above **30 %** (`notifications.script.tl:310-318`).
-- A cloned vehicle is a new purchase: condition 100 %, new purchase date (`manager_window.tl:8744-8748`).
+- A worn vehicle loses top speed, power and comfort, and gains noise, pollution and running costs (`vehicle_store_util.tl:248-270`). How much, and from which condition, are engine values. The vehicle window lists these penalties under **Condition**.
+- How strong these penalties are is set by **Vehicle Maintenance Effect** (None, Low, Medium, High, Very High); with None, condition has no effect (`difficulty_util.tl:42`, `mod.script.tl:256-260`, `vehicle_store_util.tl:178-180`, `vehicle_store_util.tl:228-240`). Details: [Costs, upkeep and loans](costs.html).
+- On a train, the **Comfort** bar after wear uses the lowest comfort of the parts with seats, like the comfort of a new train; the locomotive does not lower it. Before 40464, the locomotive counted as 0 in an average, so 1 locomotive and 2 coaches showed at most 2/3 of the comfort (`vehicle_store_util.tl:311-322`, `vehicle_eow.script.tl:459-460`).
+- At **20 %** or less you get the **Vehicle Condition** warning. It stays until the vehicle is back above **30 %** (`notifications.script.tl:309-317`).
+- A cloned vehicle is a new purchase: condition 100 %, new purchase date (`manager_window.tl:8776-8780`).
 
 ```engine
-How fast condition falls, how much a visit to a maintenance station restores, and the size of each penalty (getMaintenanceTopSpeedPenalty and the others) are engine values. Each vehicle model can also set its own top-speed penalty per level (`vehicle_store_util.tl:250-253`).
+How fast condition falls, how much a visit to a maintenance station restores, and the size of each penalty (getMaintenanceTopSpeedPenalty and the others) are engine values. Each vehicle model can also set its own top-speed penalty per level (`vehicle_store_util.tl:262-265`).
 ```
 
 ## Depots and maintenance stations
@@ -66,17 +66,17 @@ Vehicles are maintained by a depot or maintenance station nearby. Each one serve
 
 | Building | Maintenance pool | Radius | Vehicles stored | Source |
 |---|---|---|---|---|
-| Train depot | 6 | 800 m | 5 | `rail_depot.script.lua:341-349` |
-| Train maintenance station | 12 | 800 m | – | `rail_maint_station.script.lua:151-157` |
+| Train depot | 6 | 800 m | 5 | `rail_depot.script.lua:545-553` |
+| Train maintenance station | 12 | 800 m | – | `rail_maint_station.script.lua:221-227` |
 | Road depot, tram depot | 12 | 400 m | 10 / 8 | `road_depot.script.lua:189-198`, `tram_depot.script.lua:217-226` |
-| Road maintenance station | 16 | 600 m | – | `road_maint_station.script.lua:234-240` |
-| Ship depot | 8 | 1000 m | 5 | `water_depot.script.lua:370-379` |
-| Ship maintenance station | 12 | 1400 m | – | `water_maint_station.script.lua:256-262` |
-| Airfield or airport hangar | 16 | 550 m | 5 | `af_hangar.module.lua:272-280`, `ap_hangar.module.lua:455-463` |
+| Road maintenance station | 16 | 600 m | – | `road_maint_station.script.lua:362-368` |
+| Ship depot | 8 | 1000 m | 5 | `water_depot.script.lua:563-572` |
+| Ship maintenance station | 12 | 1400 m | – | `water_maint_station.script.lua:431-437` |
+| Airfield or airport hangar | 16 | 550 m | 5 | `af_hangar.module.lua:468-476`, `ap_hangar.module.lua:455-463` |
 | Heliport | 4 | 800 m | 5 | `heliport.script.lua:300-309` |
 
-- The building window shows "used / pool" (for example 14 / 12) and the list of vehicles it serves, with their condition (`entity_window_util.tl:2010-2039`, `maintenance_station_eow.script.tl:188-215`).
-- A fuller pool makes the building noisier and dirtier: emissions go up with the share of the pool in use (`emissions.script.tl:223-234`).
+- The building window shows "used / pool" (for example 14 / 12) and the list of vehicles it serves, with their condition (`entity_window_util.tl:1985-2014`, `maintenance_station_eow.script.tl:188-215`).
+- A fuller pool makes the building noisier and dirtier: emissions go up with the share of the pool in use (`emissions.script.tl:245-256`).
 - A train maintenance station serves twice as many trains as a train depot: 12 against 6.
 - Maintenance stations cannot buy or store vehicles, but their radius is often larger than the depot's: 600 m against 400 m on roads, 1400 m against 1000 m for ships. Trams are maintained by the tram depot and the road maintenance station; the road depot does not maintain trams (`tram_depot.script.lua:209`, `tram_depot.script.lua:226`).
 - The official wiki suggests waypoints to send vehicles past a maintenance building.
@@ -89,7 +89,7 @@ Which station a vehicle is assigned to, what happens when more vehicles use a st
 
 - Base-game vehicles have no fixed price: running costs come from speed and capacity, and the price is **6 ×** the base yearly running cost, before the Vehicle Costs and Vehicle Maintenance settings (`model_metadata_util.lua:548-549`). It equals exactly 6 years of running costs only when both settings are equal. Full formula: [Costs, upkeep and loans](costs.html).
 - **Vehicle Costs** scales prices from 50 % to 150 % (`post_run_util.tl:54-81`), and **Vehicle Maintenance** scales running costs the same way. Measured in game on the 921 vehicles of one savegame, reloaded at 75 %, 100 % and 125 %: the running costs follow the slider (median ×0.75 and ×1.25; vehicles whose condition changed between loads differ a little).
-- A vehicle in bad condition pays more running costs, on top of the base value (`vehicle_store_util.tl:256-259`).
+- A vehicle in bad condition pays more running costs, on top of the base value (`vehicle_store_util.tl:268-271`).
 
 ## Age and lifespan
 
@@ -105,7 +105,7 @@ What reaching the lifespan changes (for example faster loss of condition or lowe
 1. **Condition stays low** even with a maintenance station nearby: the vehicle loses speed and pays more running costs. Check the pool of the station first: it may be full.
 2. **Lifetime Reached** in the Age tooltip: the model is past its planned life.
 3. **A better model exists**: faster or bigger vehicles cost more to run, but they carry more (price follows speed × capacity).
-4. Use **Replace Vehicles** in the line manager. It opens the store with a comparison against the current vehicle (`vehicle_store_window.tl:4997-5032`, `vehicle_store_window.tl:2678`).
+4. Use **Replace Vehicles** in the line manager. It opens the store with a comparison against the current vehicle (`vehicle_store_window.tl:5123-5158`, `vehicle_store_window.tl:2680`).
 
 ```tip scripts
 **Vehicles stay in bad condition next to a depot? Open its window and check "used / pool".** A train depot serves 6 trains, a train maintenance station 12. What the engine does with the vehicles over the pool is not in the scripts; a second building is the safe answer.

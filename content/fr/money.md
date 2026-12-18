@@ -4,8 +4,8 @@ summary: Ce qui rapporte, ce qui coûte, et une vérification en six étapes pou
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 1 | paiement par unité, au consommateur, pour la ligne droite
 fact: 0 | payé dans un entrepôt ou en correspondance
 fact: 100 % | payé même en retard

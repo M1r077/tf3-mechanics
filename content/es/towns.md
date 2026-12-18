@@ -4,8 +4,8 @@ summary: De dónde viene la XP de una localidad, cómo sus seis calificaciones f
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Las reservas de cargamento de los edificios se conservan al mejorar una calle (notas de versión oficiales).
 fact: 0 % | de crecimiento cuando una calificación está en Muy baja
 fact: ×1,5 | de XP para cada nivel siguiente (1.000 para el nivel 2)
@@ -34,15 +34,15 @@ Toda XP bruta se multiplica por la **tasa de crecimiento** de la localidad (`tow
 
 ## La tasa de crecimiento
 
-La tasa de crecimiento sale de dos calificaciones de la ventana de la localidad (`town_util.tl:607-633`, `town_util.tl:954-962`):
+La tasa de crecimiento sale de dos calificaciones de la ventana de la localidad (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Autoridad municipal**: la **más baja** de sus seis calificaciones, no la media (`town_util.tl:754-784`).
-2. **Suministros**: la media de los niveles de suministro de pasajeros y de cargamento, redondeada hacia arriba (`town_util.tl:555-589`).
+1. **Autoridad municipal**: la **más baja** de sus seis calificaciones, no la media (`towns.script.tl:82-97`).
+2. **Suministros**: la media de los niveles de suministro de pasajeros y de cargamento, redondeada hacia arriba (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Cada calificación tiene seis niveles: un valor de 0 a 1 dividido en sextos (`town_util.tl:983-985`). **Excelente** exige 5/6 = 83 % o más.
+- Cada calificación tiene seis niveles: un valor de 0 a 1 dividido en sextos (`town_util.tl:901-903`). **Excelente** exige 5/6 = 83 % o más.
 - Con **una sola** calificación en Muy baja, la autoridad queda en Muy baja y la tasa de crecimiento es **0 %**: la localidad se detiene, entregues lo que entregues.
 - El 100 % exige autoridad Excelente con suministros Muy buena o mejor, o autoridad Muy buena con suministros Excelente.
 - Tu **sede central** añade +5 % a la localidad más cercana, varias ampliaciones añaden +5 %, algunas menos o nada; el valor está en el archivo de cada módulo (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Esta bonificación multiplica la tasa, así que no hace nada con 0 %.
@@ -55,20 +55,20 @@ La tasa de crecimiento sale de dos calificaciones de la ventana de la localidad 
 
 | Calificación | Qué la baja | Fuente |
 |---|---|---|
-| **Reputación** | modificar el terreno, demoler edificios de la localidad, quitar árboles o rocas, subsidios fallidos; cada conexión principal cortada con otra localidad −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Tráfico** | calles congestionadas en la localidad | `town_util.tl:445-456` |
-| **Felicidad** | proporción de viajeros descontentos (se suponen al menos 15 personas) | `town_util.tl:479-503` |
-| **Entrega** | proporción de entregas de cargamento con retraso (ver [Ingresos por cargamento](income.html)) | `town_util.tl:505-519` |
-| **Ruido** | ruido de la localidad: 65 dB o menos → calificación máxima, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Polución** | polución media por celda de 16 m del área de la localidad, en la escala logarítmica de los scripts («dB», no es un nivel sonoro): 60 → máxima, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputación** | modificar el terreno, demoler edificios de la localidad, quitar árboles o rocas, subsidios fallidos; cada conexión principal cortada con otra localidad −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Tráfico** | calles congestionadas en la localidad; sin datos de tráfico, valoración completa desde la 40464 | `town_util.tl:384-396` |
+| **Felicidad** | proporción de viajeros descontentos (se suponen al menos 15 personas) | `town_util.tl:420-444` |
+| **Entrega** | proporción de entregas de cargamento con retraso (ver [Ingresos por cargamento](income.html)) | `town_util.tl:446-460` |
+| **Ruido** | ruido de la localidad: 65 dB o menos → calificación máxima, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Polución** | polución media por celda de 16 m del área de la localidad, en la escala logarítmica de los scripts («dB», no es un nivel sonoro): 60 → máxima, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 Los ajustes de **susceptibilidad** desplazan estos límites: Reputación solo tiene No / Sí, las otras cinco tienen siete niveles de No a Extrema, con Normal ×1 (Ruido y Contaminación llegan más alto: hasta ×3,5 y ×5, frente a ×3 en las demás); No significa calificación siempre máxima (`difficulty_util.tl:44-49`).
 
 ## Suministros
 
-- **Pasajeros**: uso de línea de la localidad × 2, así que **un 50 % de uso de línea da la calificación máxima** (`town_util.tl:546-553`).
-- **Cargamento**: suministro ÷ demanda de cada distrito (residencial, comercial, industrial), con todos sus cargamentos juntos; cuenta el **mejor** distrito, no la media (`town_util.tl:521-543`).
-- Una localidad sin nada que suministrar cuenta como suministros completos. Una localidad que no recibe de ti ni pasajeros ni cargamento cuenta como "sin entregas": tasa de crecimiento 0 % (`town_util.tl:565-588`).
+- **Pasajeros**: uso de línea de la localidad × 2, así que **un 50 % de uso de línea da la calificación máxima** (`town_util.tl:487-494`).
+- **Cargamento**: suministro ÷ demanda de cada distrito (residencial, comercial, industrial), con todos sus cargamentos juntos; cuenta el **mejor** distrito, no la media (`town_util.tl:462-470`).
+- Una localidad sin nada que suministrar cuenta como suministros completos. Una localidad que no recibe de ti ni pasajeros ni cargamento cuenta como "sin entregas": tasa de crecimiento 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **No necesitas a todos los habitantes en tus líneas: un 50 % de uso ya da la calificación máxima de pasajeros.**
@@ -98,9 +98,9 @@ El motor calcula el uso de línea, la velocidad del tráfico, los mapas de ruido
 - La ventana del edificio muestra una **Calificación de consumo**: lo rápido que el edificio usa su cargamento en comparación con su máximo (`town_building.tl:103-132`).
 - Desde 40444, mejorar una calle ya no vacía las reservas de los edificios afectados (notas de versión oficiales: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - La XP y el pago llegan cuando una unidad entra en la reserva de un edificio (`town_growth.script.tl:620-642`).
-- Una parada solo alcanza los edificios de su área de captación. Sus reservas pueden estar llenas mientras a la localidad en conjunto aún le falta cargamento: entonces el cargamento que no cabe **se queda en el vehículo**, salvo que esté marcado **Forzar la descarga de todo el cargamento al llegar** ("Descargar cargamento aunque se haya alcanzado el límite de existencias.") (`cargofilter_window.tl:757-763`), que destruye lo que no cabe (ver [Velocidad de carga y descarga](loading.html)).
-- El cargamento que se queda a bordo genera la notificación **Problema de descarga de cargamento**: "Número de cargamentos del vehículo {vehicle} no descargados en la línea: {cargoCount}." (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); su etiqueta de tipo es **Cargamento sin descargar** (`cargo_rtc_warning.res.lua:6`).
-- **Demandas de cargamento de localidades** ("Elige el límite de demandas de cargamento por cada localidad."): 2, 4 o 6, 2 por defecto (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Los scripts añaden demandas según el nivel (ver arriba) y pasan este valor al motor.
+- Una parada solo alcanza los edificios de su área de captación. Sus reservas pueden estar llenas mientras a la localidad en conjunto aún le falta cargamento: entonces el cargamento que no cabe **se queda en el vehículo**, salvo que esté marcado **Forzar la descarga de todo el cargamento al llegar** ("Descargar cargamento aunque se haya alcanzado el límite de existencias.") (`cargofilter_window.tl:818-827`), que destruye lo que no cabe (ver [Velocidad de carga y descarga](loading.html)).
+- El cargamento que se queda a bordo genera la notificación **Problema de descarga de cargamento**: "Número de cargamentos del vehículo {vehicle} no descargados en la línea: {cargoCount}." (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); su etiqueta de tipo es **Cargamento sin descargar** (`cargo_rtc_warning.res.lua:6`).
+- **Demandas de cargamento de localidades** ("Elige el límite de demandas de cargamento por cada localidad."): 2, 4 o 6, 2 por defecto (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Los scripts añaden demandas según el nivel (ver arriba) y pasan este valor al motor.
 
 ```engine
 La velocidad a la que un edificio consume su reserva (consumeFrequency), qué edificio de un área de captación recibe cada unidad, qué pasa con el cargamento que se lleva de un lado a otro y cómo usa el motor Demandas de cargamento de localidades se deciden en el motor.
@@ -109,7 +109,7 @@ La velocidad a la que un edificio consume su reserva (consumeFrequency), qué ed
 ## ¿Puedo impedir que una localidad crezca?
 
 - En una partida normal **no hay ningún ajuste** de tamaño máximo de las localidades (`difficulty_util.tl:90-199`).
-- En el **modo sandbox**, la ventana de la localidad tiene una tarjeta **Capacidades del distrito objetivo** con **Activar desarrollo de la localidad** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Si se desmarca, la localidad no recibe XP y no cambia de tamaño; la ventana muestra **Desarrollo de la localidad inactivo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- En el **modo sandbox**, la ventana de la localidad tiene una tarjeta **Capacidades del distrito objetivo** con **Activar desarrollo de la localidad** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Si se desmarca, la localidad no recibe XP y no cambia de tamaño; la ventana muestra **Desarrollo de la localidad inactivo** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Sin sandbox, las únicas formas son indirectas: una localidad solo crece con tus pasajeros y tu cargamento, y una sola calificación en Muy baja la detiene (ver arriba).
 
 ## Conviene saber

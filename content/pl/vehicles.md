@@ -4,8 +4,8 @@ summary: Co oznaczają statystyki pojazdów, jak działają stan i wiek, co robi
 domain: vehicles
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 5 | poziomów stanu, od Bardzo zły do Bardzo dobry, po 20 %
 fact: 20 % | stanu, przy którym pojawia się ostrzeżenie Stan pojazdu
 fact: 6 × | bazowy roczny koszt eksploatacji: cena pojazdu
@@ -17,7 +17,7 @@ Każdy pojazd ma stałe statystyki (prędkość, pojemność, szybkość załadu
 ## Statystyki w sklepie z pojazdami
 
 - Sklep pokazuje każdą statystykę jako pasek. Pasek używa stałej skali dla każdego rodzaju transportu, zmieniającej się z rokiem (na przykład prędkość załadunku statków: od 10 do 45 od 2003). Nie porównuje pojazdu z innymi pojazdami (`vehicle_util.tl:210-245`, `vehicle_util.tl:259-268`).
-- Dla pociągu sklep pokazuje **najwyższą** szybkość załadunku spośród wszystkich jego części (`vehicle_store_util.tl:333`).
+- Dla pociągu sklep pokazuje **najwyższą** szybkość załadunku spośród wszystkich jego części (`vehicle_store_util.tl:348`).
 - Pojazd, którego plik nie ustawia szybkości załadunku, hałasu, zanieczyszczenia ani komfortu, dostaje wartość obliczoną z pozostałych statystyk (rok, prędkość, moc, masa, rozmiar) (`model_metadata_util.lua:395-417`, `vehicle_metadata_util.lua:233-256`). Obliczona szybkość załadunku jest zaokrąglana do 0,5 i nigdy nie jest niższa niż 1 (`vehicle_metadata_util.lua:267-269`).
 
 ## Który pojazd ładuje najszybciej?
@@ -50,14 +50,14 @@ Jak szybkość załadunku pojazdu, współczynnik załadunku towaru oraz mnożni
 | do 20 % | **Bardzo zły** | `vehicle_util.tl:159-172` |
 
 - Stan pociągu to **średnia** wszystkich jego wagonów i lokomotyw (`vehicle_util.tl:285-295`).
-- Zużyty pojazd traci prędkość maksymalną, moc i komfort, a zyskuje hałas, zanieczyszczenie i koszty eksploatacji (`vehicle_store_util.tl:236-258`). Ile i od jakiego stanu, to wartości silnika gry. Okno pojazdu wymienia te kary w sekcji **Stan techniczny**.
-- Siłę tych kar ustawia **Wpływ konserwacji pojazdów** („Brak”, „Niski”, „Średni”, „Wysoki”, „Bardzo wysoki”); przy „Brak” stan nie ma wpływu (`difficulty_util.tl:42`, `mod.script.tl:242-246`, `vehicle_store_util.tl:166-168`, `vehicle_store_util.tl:216-228`). Szczegóły: [Koszty, utrzymanie i kredyty](costs.html).
-- W pociągu ciągniętym przez lokomotywę czerwona część paska **Komfortu** to nie tylko zużycie. Komfort pociągu to najniższy komfort części z miejscami, ale komfort po zużyciu to średnia **wszystkich** części, a lokomotywa liczy się jako 0. Zatem 1 lokomotywa i 2 wagony pokazują najwyżej 2/3 komfortu, nawet nowe. Widać to tylko, gdy kary za stan są włączone (ustawienie powyżej) (`vehicle_store_util.tl:299-307`, `vehicle_store_util.tl:369-371`, `vehicle_eow.script.tl:459-460`).
-- Przy **20 %** lub mniej pojawia się ostrzeżenie **Stan pojazdu**. Pozostaje, dopóki pojazd nie wróci powyżej **30 %** (`notifications.script.tl:310-318`).
-- Sklonowany pojazd to nowy zakup: stan 100 %, nowa data zakupu (`manager_window.tl:8744-8748`).
+- Zużyty pojazd traci prędkość maksymalną, moc i komfort, a zyskuje hałas, zanieczyszczenie i koszty eksploatacji (`vehicle_store_util.tl:248-270`). Ile i od jakiego stanu, to wartości silnika gry. Okno pojazdu wymienia te kary w sekcji **Stan techniczny**.
+- Siłę tych kar ustawia **Wpływ konserwacji pojazdów** („Brak”, „Niski”, „Średni”, „Wysoki”, „Bardzo wysoki”); przy „Brak” stan nie ma wpływu (`difficulty_util.tl:42`, `mod.script.tl:256-260`, `vehicle_store_util.tl:178-180`, `vehicle_store_util.tl:228-240`). Szczegóły: [Koszty, utrzymanie i kredyty](costs.html).
+- W pociągu pasek **Komfort** po zużyciu bierze najniższy komfort części z miejscami, jak w nowym pociągu; lokomotywa go nie obniża. Przed 40464 lokomotywa liczyła się jako 0 w średniej, więc 1 lokomotywa i 2 wagony pokazywały najwyżej 2/3 komfortu (`vehicle_store_util.tl:311-322`, `vehicle_eow.script.tl:459-460`).
+- Przy **20 %** lub mniej pojawia się ostrzeżenie **Stan pojazdu**. Pozostaje, dopóki pojazd nie wróci powyżej **30 %** (`notifications.script.tl:309-317`).
+- Sklonowany pojazd to nowy zakup: stan 100 %, nowa data zakupu (`manager_window.tl:8776-8780`).
 
 ```engine
-Jak szybko spada stan, ile przywraca wizyta w stacji konserwacji i wielkość każdej kary (getMaintenanceTopSpeedPenalty i pozostałe) to wartości silnika. Każdy model pojazdu może też ustawić własną karę prędkości maksymalnej na poziom (`vehicle_store_util.tl:250-253`).
+Jak szybko spada stan, ile przywraca wizyta w stacji konserwacji i wielkość każdej kary (getMaintenanceTopSpeedPenalty i pozostałe) to wartości silnika. Każdy model pojazdu może też ustawić własną karę prędkości maksymalnej na poziom (`vehicle_store_util.tl:262-265`).
 ```
 
 ## Bazy i stacje konserwacji
@@ -66,17 +66,17 @@ Pojazdy są konserwowane przez pobliską bazę lub stację konserwacji. Każda o
 
 | Budynek | Pula konserwacji | Promień | Pojazdy w bazie | Źródło |
 |---|---|---|---|---|
-| Baza kolejowa | 6 | 800 m | 5 | `rail_depot.script.lua:341-349` |
-| Kolejowa stacja konserwacji | 12 | 800 m | – | `rail_maint_station.script.lua:151-157` |
+| Baza kolejowa | 6 | 800 m | 5 | `rail_depot.script.lua:545-553` |
+| Kolejowa stacja konserwacji | 12 | 800 m | – | `rail_maint_station.script.lua:221-227` |
 | Baza drogowa, baza tramwajowa | 12 | 400 m | 10 / 8 | `road_depot.script.lua:189-198`, `tram_depot.script.lua:217-226` |
-| Drogowa stacja konserwacji | 16 | 600 m | – | `road_maint_station.script.lua:234-240` |
-| Stocznia | 8 | 1000 m | 5 | `water_depot.script.lua:370-379` |
-| Wodna stacja konserwacji | 12 | 1400 m | – | `water_maint_station.script.lua:256-262` |
-| Hangar lotniska lub portu lotniczego | 16 | 550 m | 5 | `af_hangar.module.lua:272-280`, `ap_hangar.module.lua:455-463` |
+| Drogowa stacja konserwacji | 16 | 600 m | – | `road_maint_station.script.lua:362-368` |
+| Stocznia | 8 | 1000 m | 5 | `water_depot.script.lua:563-572` |
+| Wodna stacja konserwacji | 12 | 1400 m | – | `water_maint_station.script.lua:431-437` |
+| Hangar lotniska lub portu lotniczego | 16 | 550 m | 5 | `af_hangar.module.lua:468-476`, `ap_hangar.module.lua:455-463` |
 | Lądowisko dla helikopterów | 4 | 800 m | 5 | `heliport.script.lua:300-309` |
 
-- Okno budynku pokazuje „zajęte / pula” (na przykład 14 / 12) i listę obsługiwanych pojazdów wraz z ich stanem (`entity_window_util.tl:2010-2039`, `maintenance_station_eow.script.tl:188-215`).
-- Pełniejsza pula sprawia, że budynek jest głośniejszy i brudniejszy: emisje rosną wraz z zajętą częścią puli (`emissions.script.tl:223-234`).
+- Okno budynku pokazuje „zajęte / pula” (na przykład 14 / 12) i listę obsługiwanych pojazdów wraz z ich stanem (`entity_window_util.tl:1985-2014`, `maintenance_station_eow.script.tl:188-215`).
+- Pełniejsza pula sprawia, że budynek jest głośniejszy i brudniejszy: emisje rosną wraz z zajętą częścią puli (`emissions.script.tl:245-256`).
 - Kolejowa stacja konserwacji obsługuje dwa razy więcej pociągów niż baza kolejowa: 12 wobec 6.
 - Stacje konserwacji nie kupują ani nie przechowują pojazdów, ale ich promień jest często większy niż bazy: 600 m wobec 400 m na drogach, 1400 m wobec 1000 m dla statków. Tramwaje konserwuje zajezdnia tramwajowa i drogowa stacja konserwacji; baza drogowa nie konserwuje tramwajów (`tram_depot.script.lua:209`, `tram_depot.script.lua:226`).
 - Oficjalna wiki radzi używać punktów trasy, by kierować pojazdy obok budynku konserwacji.
@@ -89,7 +89,7 @@ Do której stacji pojazd zostaje przypisany, co się dzieje, gdy stację używa 
 
 - Pojazdy z podstawowej gry nie mają stałej ceny: koszty eksploatacji wynikają z prędkości i pojemności, a cena to **6 ×** bazowy roczny koszt eksploatacji, przed ustawieniami Koszty pojazdów i Konserwacja pojazdów (`model_metadata_util.lua:548-549`). Dokładnie 6 lat kosztów eksploatacji wychodzi tylko, gdy oba ustawienia są równe. Pełny wzór: [Koszty, utrzymanie i kredyty](costs.html).
 - **Koszty pojazdów** skaluje ceny od 50 % do 150 % (`post_run_util.tl:54-81`), a **Konserwacja pojazdów** tak samo skaluje koszty eksploatacji. Zmierzone w grze na 921 pojazdach jednego zapisu, wczytanego przy 75 %, 100 % i 125 %: koszty eksploatacji podążają za suwakiem (mediana ×0,75 i ×1,25; pojazdy, których stan zmienił się między wczytaniami, nieco odbiegają).
-- Pojazd w złym stanie płaci wyższe koszty eksploatacji, ponad wartość bazową (`vehicle_store_util.tl:256-259`).
+- Pojazd w złym stanie płaci wyższe koszty eksploatacji, ponad wartość bazową (`vehicle_store_util.tl:268-271`).
 
 ## Wiek i okres trwałości
 
@@ -105,7 +105,7 @@ Co zmienia osiągnięcie okresu trwałości (na przykład szybszą utratę stanu
 1. **Stan pozostaje niski** mimo pobliskiej stacji konserwacji: pojazd traci prędkość i płaci wyższe koszty eksploatacji. Najpierw sprawdź pulę stacji: może być pełna.
 2. **Osiągnięto koniec okresu trwałości** w podpowiedzi Wiek: model przekroczył planowany okres eksploatacji.
 3. **Istnieje lepszy model**: szybsze lub większe pojazdy kosztują więcej w eksploatacji, ale przewożą więcej (cena wynika z prędkości × pojemności).
-4. Użyj **Wymień pojazdy** w menedżerze linii. Otwiera sklep z porównaniem z obecnym pojazdem (`vehicle_store_window.tl:4997-5032`, `vehicle_store_window.tl:2678`).
+4. Użyj **Wymień pojazdy** w menedżerze linii. Otwiera sklep z porównaniem z obecnym pojazdem (`vehicle_store_window.tl:5123-5158`, `vehicle_store_window.tl:2680`).
 
 ```tip scripts
 **Pojazdy przy bazie wciąż są w złym stanie? Otwórz jej okno i sprawdź „użyte / pula”.** Baza kolejowa obsługuje 6 pociągów, kolejowa stacja konserwacji 12. Co silnik robi z pojazdami ponad pulę, nie ma w skryptach; drugi budynek to bezpieczna odpowiedź.

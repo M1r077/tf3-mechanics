@@ -4,8 +4,8 @@ summary: Comment les habitants obtiennent un emploi dans une industrie, lesquels
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | travailleurs requis pour le bonus
 fact: 2 ans | durée pendant laquelle une arrivée compte
 fact: ×1,5–2,5 | facteur de bonus, fixe pour chaque industrie

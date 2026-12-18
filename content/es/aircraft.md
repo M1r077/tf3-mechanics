@@ -4,8 +4,8 @@ summary: Aeródromo o aeropuerto, qué avión aterriza dónde, terminales, la se
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | tamaños de avión: pequeño y grande
 fact: 1950 | primer aeropuerto y primeros helicópteros
 fact: 1980 | segunda pista

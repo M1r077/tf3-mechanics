@@ -4,8 +4,8 @@ summary: Cómo los residentes consiguen empleo en una industria, cuáles cuentan
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | trabajadores necesarios para el refuerzo
 fact: 2 años | tiempo durante el que cuenta una llegada
 fact: ×1,5–2,5 | factor de refuerzo, fijo para cada industria

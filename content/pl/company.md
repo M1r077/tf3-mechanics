@@ -4,8 +4,8 @@ summary: Co podnosi rangę firmy, co odblokowuje każda ranga, jak działają po
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | rang firmy, od Stażysty do Magnata
 fact: ×12,5 | populacji świata potrzeba do rangi 15, w porównaniu ze startem
 fact: ×0,75 | dochodu na randze 15 przy Inflacji Normalnej
@@ -16,7 +16,7 @@ Ranga firmy nie zależy od pieniędzy ani dostaw: zależy od **populacji całej 
 
 ## Co podnosi rangę
 
-- Gra zapamiętuje **populację świata na starcie** gry: mieszkańców wszystkich miast (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- Gra zapamiętuje **populację świata na starcie** gry: mieszkańców wszystkich miast (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Potem porównuje **najwyższą** kiedykolwiek osiągniętą populację świata z tą wartością startową (`company_growth.script.tl:25-27`). Wartość tylko rośnie: kurczące się miasta nigdy nie odbierają ci rangi.
 - Rangę 1 osiąga się przy wartości startowej, rangę 15 przy około **12,5-krotności** tej wartości (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - W misjach kampanii i w edytorze map nie ma rangi (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Przy **Inflacji** wszystkie dochody z ładunków i pasażerów spadają równomi
 
 | Inflacja | Dochód na randze 15 | Źródło |
 |---|---|---|
-| Brak | ×1 (bez zmian) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Brak | ×1 (bez zmian) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Niska | ×0,9 | |
 | Normalna | ×0,75 | |
-| Wysoka | ×0,6 | |
-| Bardzo wysoka | ×0,5 | |
+| Wysoka | ×0,675 | |
+| Bardzo wysoka | ×0,6 | |
 
 - Przy Normalnej każda ranga kosztuje około 1,8 % dochodu: ×0,96 na randze 3, ×0,875 na randze 8, ×0,75 na randze 15.
+- **Od 40464** Wysoka daje ×0,675, a Bardzo wysoka ×0,6. Gry utworzone wcześniej zachowują dawne ×0,6 i ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - Inflacja nie podnosi żadnych kosztów; koszty podążają za rokiem kalendarzowym (zob. [Koszty, utrzymanie i pożyczki](costs.html)).
 - Wyższa ranga sprawia też, że nowe oferty subsydiów są rzadsze (zob. [Subsydia](subsidies.html)).
 
@@ -77,14 +78,14 @@ Większość zalet jest ograniczona **pozwoleniami**. Ranga daje pozwolenia na z
 
 - Pozwolenia **sumują się** przez rangi: zaleta, która daje 1 na randze 3 i 1 na randze 5, pozwala na 2 od rangi 5 (`company_util.tl:51-56`).
 - Budynek oddaje pozwolenie po wyburzeniu: gra liczy to, co stoi (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Poszukiwania, kampanie reklamowe i zazielenianie zużywają pozwolenie przy starcie (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). Menu budowy pokazuje wtedy **Już użyto** lub **Regeneracja** (`company_util.tl:207-226`).
-- Pozwolenie na **Marketing** wraca **5 lat** po każdej kampanii (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Poszukiwania, kampanie reklamowe i zazielenianie zużywają pozwolenie przy starcie (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). Menu budowy pokazuje wtedy **Już użyto** lub **Regeneracja** (`company_util.tl:207-226`).
+- Pozwolenie na **Marketing** wraca **5 lat** po każdej kampanii (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Zaleta | Pozwolenia | Źródło |
 |---|---|---|
 | Centrala | 1 na randze 1 | `hq.res.lua:6` |
 | Kampania reklamowa | 1 na randze 4, wraca po 5 latach | `marketing.res.lua:6-7` |
-| Zazielenianie przemysłu | 1 na randze 3, 6, 9, 12 i 15 | `industry_greenify_tool.script.tl:101-102` |
+| Zazielenianie przemysłu | 1 na randze 3, 2 na 6, 3 na 9, 4 na 12, 5 na 15: razem 15 | `industry_greenify_tool.script.tl:101-102` |
 | Oczyszczalnia | 15 na randze 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Zabytki | po jednym: Amfiteatr 2, Wielka Latarnia 5, Zamek Białej Czapli 7, Muzeum Morskie 9, Zamek Neuschwanstein 10, Statua Wolności 11, Pałac Letni 13, Opera Miejska 14, Gmach Parlamentu 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Poszukiwanie szuka surowca w pobliżu miasta i, jeśli się uda, zakłada tam no
 | Ryby | 2 | `exploration_fish.res.lua:9-11` |
 | Glina | 3 | `exploration_clay.res.lua:9-11` |
 | Ropa surowa | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Zboża, warzywa | 4, **jedno wspólne pozwolenie** (Przemysł) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Zboża, warzywa | 4, **każde** ma własne pozwolenie (przed 40464 wspólne) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Drewno | 5 | `exploration_logs.res.lua:9-11` |
 | Węgiel, ruda żelaza | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Kamień, wełna | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Piasek | 9 | `exploration_sand.res.lua:9-11` |
 | Guma | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Każdy surowiec ma **jedno** pozwolenie, zużywane przy starcie poszukiwania (`company.script.tl:451-462`).
-- Trwa do **6 miesięcy**. Raz w miesiącu próbuje umieścić zakład, z szansą rosnącą od 20 % do 60 % w ciągu 6 miesięcy (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Próba nie udaje się też, gdy gra nie znajdzie miejsca na ten zakład w pobliżu miasta (`company.script.tl:199-210`).
-- Jeśli ostatnia próba się nie uda, **pozwolenie wraca**, a powiadomienie o tym informuje (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Na raz może trwać tylko jedno poszukiwanie na miasto i surowiec (`company.script.tl:442-447`).
+- Każdy surowiec ma **jedno** pozwolenie, zużywane przy starcie poszukiwania (`company.script.tl:452-463`).
+- Trwa do **6 miesięcy**. Raz w miesiącu próbuje umieścić zakład, z szansą rosnącą od 20 % do 60 % w ciągu 6 miesięcy (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Próba nie udaje się też, gdy gra nie znajdzie miejsca na ten zakład w pobliżu miasta (`company.script.tl:200-211`).
+- Jeśli ostatnia próba się nie uda, **pozwolenie wraca**, a powiadomienie o tym informuje (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Na raz może trwać tylko jedno poszukiwanie na miasto i surowiec (`company.script.tl:443-448`).
 
 ```engine
 Gdzie może stanąć nowy zakład (makeIndustrySpawnProposal w pobliżu miasta), decyduje silnik: poszukiwanie ryb daleko od wody albo miasto bez wolnego terenu wokół po prostu się nie udaje i oddaje pozwolenie.

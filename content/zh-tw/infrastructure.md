@@ -4,8 +4,8 @@ summary: 每種軌道與街道的速度、價格與維護費，橋梁、隧道�
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | 簡易軌道、標準軌道與高速軌道
 fact: ×9 | 高速軌道相對簡易軌道的價格與維護費
 fact: +30 % | 為軌道加上電纜的價格
@@ -22,8 +22,8 @@ fact: -65 % | 裝了隔音牆的街道或軌道的噪音
 | 標準軌道 | 1930 | 160 km/h | 18 萬 | 3 萬 | `standard.street_template.lua:4`，`standard.street_template.lua:11`，`standard.street_template.lua:30`，`standard.street_template.lua:35` |
 | 高速軌道 | 1980 | 350 km/h | 54 萬 | 9 萬 | `high_speed.street_template.lua:4`，`high_speed.street_template.lua:11`，`high_speed.street_template.lua:30`，`high_speed.street_template.lua:35` |
 
-- **電纜** 比軌道貴 **30 %**（`mod.script.tl:24-25`）。簡易軌道從 1921 年起可用，較新的類型從開放起就可用（`simple_catenary.street_template.lua:4`）。檔案裡它每年沒有額外費用：電氣化版本的維護費相同（`simple_catenary.street_template.lua:34`）。
-- 三種軌道的坡度與彎道條件相同：建造時 **8.5 %**（**坡度** 滑桿的上限），軌道形狀最多 13 %，彎道半徑建造時 55 m，最小 40 m（`standard.street_template.lua:36-37`，`standard.street_template.lua:48-49`，`construction_react_util.tl:241-242`，`construction_react_util.tl:1824`）。
+- **電纜** 比軌道貴 **30 %**（`mod.script.tl:36-37`）。簡易軌道從 1921 年起可用，較新的類型從開放起就可用（`simple_catenary.street_template.lua:4`）。檔案裡它每年沒有額外費用：電氣化版本的維護費相同（`simple_catenary.street_template.lua:34`）。
+- 三種軌道的坡度與彎道條件相同：建造時 **8.5 %**（**坡度** 滑桿的上限），軌道形狀最多 13 %，彎道半徑建造時 55 m，最小 40 m（`standard.street_template.lua:36-37`，`standard.street_template.lua:48-49`，`construction_react_util.tl:240-241`，`construction_react_util.tl:1830`）。
 - 軌道本身的污染隨類型增加：2、4、6（`simple.street_template.lua:18`，`standard.street_template.lua:20`，`high_speed.street_template.lua:20`）。
 
 ```engine
@@ -51,11 +51,11 @@ fact: -65 % | 裝了隔音牆的街道或軌道的噪音
 | 二線道高速公路 | 1940 年起 | 120 km/h | 36 萬 | 6 萬 | `highway_new_medium.street_template.lua:10`，`highway_new_medium.street_template.lua:32`，`highway_new_medium.street_template.lua:61` |
 | 三線道高速公路 | 1940 年起 | 120 km/h | 54 萬 | 9 萬 | `highway_new_large.street_template.lua:10`，`highway_new_large.street_template.lua:32`，`highway_new_large.street_template.lua:69` |
 | 輕軌軌道（舊） | 1910 年以前 | 40 km/h | 3.6 萬 | 6,000 | `tram_old.street_template.lua:4-5`，`tram_old.street_template.lua:8`，`tram_old.street_template.lua:27`，`tram_old.street_template.lua:40` |
-| 輕軌軌道（新） | 1925 年起 | 100 km/h | 12 萬 | 2 萬 | `tram_new.street_template.lua:4`，`tram_new.street_template.lua:9`，`tram_new.street_template.lua:29`，`tram_new.street_template.lua:42` |
+| 輕軌軌道（新） | 1940 年起 | 100 km/h | 12 萬 | 2 萬 | `tram_new.street_template.lua:4`，`tram_new.street_template.lua:9`，`tram_new.street_template.lua:29`，`tram_new.street_template.lua:42` |
 
 - **1940 年的更替** 讓城鎮街道快 10 km/h，但建造與每年維護都貴 **三倍**：小型街道從每公里 6 萬變成 18 萬。
 - 鄉村道路的中型與大型版本速度相同，花費是小型的 2 倍與 3 倍（`country_new_large.street_template.lua:10`，`country_new_large.street_template.lua:31`）。
-- 為街道加上：**公車專用道** +10 %，**輕軌軌道** +20 %，**電氣化輕軌軌道** +40 % 的街道價格（`mod.script.tl:24-28`）。
+- 為街道加上：**公車專用道** +10 %，**輕軌軌道** +20 %，**電氣化輕軌軌道** +40 % 的街道價格（`mod.script.tl:36-40`）。
 - 玩家通常不擁有街道，即使是玩家自己建的；街道工具可以改變街道的擁有者（官方 wiki）。街道的維護費由誰支付由引擎決定。
 
 ## 林蔭道與隔音牆
@@ -66,7 +66,7 @@ fact: -65 % | 裝了隔音牆的街道或軌道的噪音
 | 隔音牆工具 | -65 % | 不變 | 不變 | 街道與軌道，不能在隧道內 | `barrier_b.edge.lua:43`，`barrier_b.edge.lua:47`，`barrier_track_b.edge.lua:43` |
 
 - 兩者在檔案裡都是 100、每年 10，與街道每公尺的寫法一樣（`alley.edge.lua:8`，`alley.edge.lua:12`，`barrier_b.edge.lua:7`，`barrier_b.edge.lua:11`）。
-- 建造選單裡「有樹木」與「有隔音牆」的街道，就是已經裝好這些裝飾的同一種街道（`town_new_medium_trees.street_template.lua:12-14`）。建造選單會把它們的效果加總（`construction_react_util.tl:2119-2142`）。
+- 建造選單裡「有樹木」與「有隔音牆」的街道，就是已經裝好這些裝飾的同一種街道（`town_new_medium_trees.street_template.lua:12-14`）。建造選單會把它們的效果加總（`construction_react_util.tl:2125-2148`）。
 - 所以有樹木的街道 **慢四分之一**：有樹木的新中型街道只能跑約 38 km/h，而不是 50。
 
 ```tip scripts

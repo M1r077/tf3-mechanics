@@ -4,8 +4,8 @@ summary: Velocidad, precio y conservación de cada tipo de vía y de calle, qué
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | vía simple, estándar y de alta velocidad
 fact: ×9 | precio y conservación de la vía de alta velocidad frente a la vía simple
 fact: +30 % | precio de la catenaria sobre una vía
@@ -22,8 +22,8 @@ Cada tipo de calle y de vía tiene una velocidad máxima, un precio por metro y 
 | Vías estándar | 1930 | 160 km/h | 180.000 | 30.000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Vías de alta velocidad | 1980 | 350 km/h | 540.000 | 90.000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- La **catenaria** cuesta un **30 %** más que la vía (`mod.script.tl:24-25`). Está disponible desde 1921 en la vía simple y desde el inicio de cada tipo más reciente (`simple_catenary.street_template.lua:4`). En los archivos no cuesta nada más al año: la variante eléctrica tiene la misma conservación (`simple_catenary.street_template.lua:34`).
-- Los tres tipos permiten la misma pendiente y las mismas curvas: **8,5 %** al construir (el control Inclinación llega hasta ahí), 13 % como máximo para la forma de la vía, y un radio de curva de 55 m al construir, 40 m como mínimo (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- La **catenaria** cuesta un **30 %** más que la vía (`mod.script.tl:36-37`). Está disponible desde 1921 en la vía simple y desde el inicio de cada tipo más reciente (`simple_catenary.street_template.lua:4`). En los archivos no cuesta nada más al año: la variante eléctrica tiene la misma conservación (`simple_catenary.street_template.lua:34`).
+- Los tres tipos permiten la misma pendiente y las mismas curvas: **8,5 %** al construir (el control Inclinación llega hasta ahí), 13 % como máximo para la forma de la vía, y un radio de curva de 55 m al construir, 40 m como mínimo (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - La contaminación de la propia vía crece con su tipo: 2, 4 y 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ La vía de alta velocidad cuesta 9 veces la vía simple, al construirla y cada a
 | Autopista de dos carriles | desde 1940 | 120 km/h | 360.000 | 60.000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Autopista de tres carriles | desde 1940 | 120 km/h | 540.000 | 90.000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Vías del tranvía (antiguas) | hasta 1910 | 40 km/h | 36.000 | 6.000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Vías del tranvía (modernas) | desde 1925 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Vías del tranvía (modernas) | desde 1940 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - El **cambio de 1940** hace las calles urbanas 10 km/h más rápidas pero **tres veces** más caras, al construirlas y cada año: una calle pequeña pasa de 60.000 a 180.000 por km.
 - Las variantes mediana y grande de las carreteras rurales cuestan 2 y 3 veces la pequeña, a la misma velocidad (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Añadidos a una calle: un **carril bus** +10 %, una **vía de tranvía** +20 %, una **vía de tranvía eléctrico** +40 % del precio de la calle (`mod.script.tl:24-28`).
+- Añadidos a una calle: un **carril bus** +10 %, una **vía de tranvía** +20 %, una **vía de tranvía eléctrico** +40 % del precio de la calle (`mod.script.tl:36-40`).
 - Normalmente el jugador no es dueño de las calles, ni siquiera de las que construye; las herramientas de calle pueden cambiar el dueño de una calle (wiki oficial). Quién paga la conservación de una calle lo decide el motor.
 
 ## Travesías arboladas y barreras acústicas
@@ -66,7 +66,7 @@ La vía de alta velocidad cuesta 9 veces la vía simple, al construirla y cada a
 | Herramienta de barrera acústica | -65 % | sin cambio | sin cambio | calles y vías, no en túneles | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Ambas cuestan 100 y 10 al año en sus archivos, como una calle por metro (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- Los tipos de calle «con árboles» y «con barreras» del menú de construcción son las mismas calles con estas decoraciones ya puestas (`town_new_medium_trees.street_template.lua:12-14`). El menú de construcción suma sus efectos (`construction_react_util.tl:2119-2142`).
+- Los tipos de calle «con árboles» y «con barreras» del menú de construcción son las mismas calles con estas decoraciones ya puestas (`town_new_medium_trees.street_template.lua:12-14`). El menú de construcción suma sus efectos (`construction_react_util.tl:2125-2148`).
 - Así que una calle con árboles es **un cuarto más lenta**: una calle mediana moderna con árboles permite unos 38 km/h en lugar de 50.
 
 ```tip scripts

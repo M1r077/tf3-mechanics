@@ -4,11 +4,11 @@ summary: Wann ein Fahrzeug einen Halt verlässt: die drei Abfahrtsmodi, der Fül
 domain: stations
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 600 s | Standard-Max. Haltezeit eines neuen Halts
 fact: 30 s / 60 s | Standard-Max. zusätzlicher Aufenthalt, Straße / Schiene
-fact: 0–100 % | Füllstand, pro Fracht, der Fahrzeugkapazität
+fact: 1–100 % | Füllstand, pro Fracht, der Fahrzeugkapazität
 ---
 
 Jeder Halt einer Linie hat eigene Abfahrtseinstellungen, im Fenster „Güterfilter“ des Halts (klick den Halt im Linienfenster an). Sie bestimmen, **wie viel** das Fahrzeug dort lädt und **wie lange** es warten darf.
@@ -17,15 +17,15 @@ Jeder Halt einer Linie hat eigene Abfahrtseinstellungen, im Fenster „Güterfil
 
 | Einstellung | Werte | Neuer Halt | Quelle |
 |---|---|---|---|
-| „Lade wenn vorhanden“, „Vollladen einer Güterart“, „Vollladen jeder Güterart“ | einer von drei | Lade wenn vorhanden (gemessen) | `cargofilter_window.tl:798-821` |
-| „Min. Haltezeit“ | 0–600 s, Schritt 10 | 0 s (gemessen) | `cargofilter_window.tl:841-845` |
-| „Max. Haltezeit“ | 0–600 s oder „---“ (keine Grenze, Schieberegler am Ende) | **600 s** (gemessen) | `cargofilter_window.tl:855-863` |
-| „Max. zusätzlicher Aufenthalt“ | 0–600 s, Schritt 10 | 60 s; 30 s an einem Straßen- oder Straßenbahnbahnhof ohne Schiene | `cargofilter_window.tl:827-831`, `line_util.tl:479-487` |
-| „Füllstand“, pro geladener Fracht | 0–100 %, Schritt 1 | 100 % | `cargofilter_window.tl:698-704`, `line_util.tl:473` |
+| „Lade wenn vorhanden“, „Vollladen einer Güterart“, „Vollladen jeder Güterart“ | einer von drei | Lade wenn vorhanden (gemessen) | `cargofilter_window.tl:732-760` |
+| „Min. Haltezeit“ | 0–600 s, Schritt 10 | 0 s (gemessen) | `cargofilter_window.tl:777-782` |
+| „Max. Haltezeit“ | 0–600 s oder „---“ (keine Grenze, Schieberegler am Ende) | **600 s** (gemessen) | `cargofilter_window.tl:791-800` |
+| „Max. zusätzlicher Aufenthalt“ | 0–600 s, Schritt 10 | 60 s; 30 s an einem Straßen- oder Straßenbahnbahnhof ohne Schiene | `cargofilter_window.tl:763-768`, `line_util.tl:491-499` |
+| „Füllstand“, pro geladener Fracht | 1–100 %, Schritt 5 | 100 % | `cargofilter_window.tl:253-264`, `line_util.tl:485` |
 
-- Ein Klick auf eine Zeit öffnet ein Zahlenfeld: Dort lassen sich Werte über 600 s eingeben (`cargofilter_window.tl:204-208`).
-- Die drei Zeiten halten ihre Reihenfolge: Wird das Minimum oder der zusätzliche Aufenthalt über das Maximum gehoben, steigt das Maximum mit (`cargofilter_window.tl:834-836`, `cargofilter_window.tl:848-850`); wird das Maximum gesenkt, sinken die beiden anderen mit (`cargofilter_window.tl:865-869`). Solange das Maximum „---“ ist, wird nichts angepasst.
-- Eine Änderung an einer davon markiert die Linie als angepasst: Die automatische Konfiguration fasst ihre Listen Ladung nicht mehr an (`cargofilter_window.tl:438`, siehe [Lade- und Entladegeschwindigkeit](loading.html)). Die automatische Konfiguration selbst ändert nie den Modus oder die Zeiten, setzt aber jeden Füllstand auf 100 % zurück (`line_util.tl:497-721`, `line_util.tl:513`, `line_util.tl:545`).
+- Ein Klick auf eine Zeit öffnet ein Zahlenfeld: Dort lassen sich Werte über 600 s eingeben (`cargofilter_window.tl:221-226`). Das Feld reicht bis zu einem Standardjahr (`cargofilter_window.tl:221-224`).
+- Die drei Zeiten halten ihre Reihenfolge: Wird das Minimum oder der zusätzliche Aufenthalt über das Maximum gehoben, steigt das Maximum mit (`cargofilter_window.tl:771-773`, `cargofilter_window.tl:785-787`); wird das Maximum gesenkt, sinken die beiden anderen mit (`cargofilter_window.tl:802-807`). Solange das Maximum „---“ ist, wird nichts angepasst.
+- Eine Änderung an einer davon markiert die Linie als angepasst: Die automatische Konfiguration fasst ihre Listen Ladung nicht mehr an (`cargofilter_window.tl:530`, siehe [Lade- und Entladegeschwindigkeit](loading.html)). Die automatische Konfiguration selbst ändert nie den Modus oder die Zeiten, setzt aber jeden Füllstand auf 100 % zurück (`line_util.tl:509-525`, `line_util.tl:956-976`).
 
 ## Füllstand: eine Obergrenze pro Fracht
 
@@ -40,7 +40,7 @@ Der Füllstand ist das Höchste, was das Fahrzeug von dieser Fracht an diesem Ha
 
 - Fracht, die schon an Bord ist, zählt mit: Eine Straßenbahn, die mit 14 Treibstoff ankam, fuhr mit 18 ab, nicht mit 14 + 18.
 - Über der Grenze wird ihretwegen nichts geladen **und nichts entladen**: Ein LKW, der mit 22 Dünger ankam (Grenze 11), fuhr mit 22 ab.
-- **0 %** heißt: diese Fracht hier nicht laden.
+- **1 %** ist der niedrigste Fill Level, in Schritten von 5 %. Um eine Fracht hier nicht mehr zu laden, entferne sie aus der Ladeliste; stand sie auf 0 %, setzt das erneute Hinzufügen 100 % (`cargofilter_window.tl:17`, `cargofilter_window.tl:253-264`, `cargofilter_window.tl:607-614`).
 - In einem Vollladen-Modus gilt die Grenze als voll: Holz-LKW mit 50 % Füllstand warteten etwa 270 s und fuhren mit 8 von 15 ab, nicht mit 15.
 - Es gibt keinen Entlade-Prozentwert. Das Entladen bestimmen die Liste Ladung und „Entladen aller Güter nach Ankunft erzwingen“ ([Lade- und Entladegeschwindigkeit](loading.html)).
 
@@ -51,7 +51,7 @@ Der Füllstand ist das Höchste, was das Fahrzeug von dieser Fracht an diesem Ha
 - **Vollladen einer Güterart**: Das Fahrzeug fährt ab, wenn eine Fracht voll ist. Ein Zug für Holz und Bretter fuhr nach 369–380 s mit 143 und 144 Holz ab; zwei andere Abfahrten nach etwa 30 s mit 57 und 118 Holz sind nicht erklärt.
 - **Max. Haltezeit** beendet das Warten, auch wenn nichts geladen wurde. Ein Gemüsezug mit Vollladen jeder Güterart und 120 s Maximum war entweder in etwa 25 s voll (64 von 64) oder fuhr nach 116–120 s mit 26 oder **0** ab. Mit den standardmäßigen 600 s fuhr er nach 596–600 s mit 26 von 64 ab.
 - **Min. Haltezeit** ist der ganze Halt, Laden inklusive, keine zusätzliche Zeit danach: Mit 60 s hielten Glaszüge jedes Mal 55–61 s, egal was sie luden.
-- **Max. zusätzlicher Aufenthalt**: „Maximum wait time after loading to improve vehicle distribution“ (`cargofilter_window.tl:828`). Das Fahrzeugfenster zeigt „Sicheren Abstand garantieren“, während es auf seine planmäßige Abfahrt wartet (`entity_window_util.tl:2285-2286`), vermutlich also während dieser Wartezeit.
+- **Max. zusätzlicher Aufenthalt**: „Maximum wait time after loading to improve vehicle distribution“ (`cargofilter_window.tl:765`). Das Fahrzeugfenster zeigt „Sicheren Abstand garantieren“, während es auf seine planmäßige Abfahrt wartet (`entity_window_util.tl:2252-2253`), vermutlich also während dieser Wartezeit.
 - **Mehrere Fahrzeuge an einem Halt laden gleichzeitig**, egal wann jedes ankam (im Spiel gesehen). Zwei Holz-LKW, die etwa 90 s nacheinander ankamen, fuhren in derselben Sekunde ab, jeder mit 8. Wie die Fracht zwischen ihnen aufgeteilt wird, wurde nicht gemessen.
 
 ```engine

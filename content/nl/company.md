@@ -4,8 +4,8 @@ summary: Wat je bedrijfsrang verhoogt, wat elke rang vrijspeelt, hoe vergunninge
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | bedrijfsrangen, van Junior tot Tycoon
 fact: ×12,5 | wereldbevolking nodig voor rang 15, vergeleken met de start
 fact: ×0,75 | inkomsten op rang 15 met Inflatie Gemiddeld
@@ -16,7 +16,7 @@ Je bedrijfsrang komt niet van geld of leveringen: hij komt van de **bevolking va
 
 ## Wat de rang verhoogt
 
-- Het spel onthoudt de **wereldbevolking bij de start** van het spel: de inwoners van alle steden (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- Het spel onthoudt de **wereldbevolking bij de start** van het spel: de inwoners van alle steden (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Daarna vergelijkt het de **hoogste** ooit bereikte wereldbevolking met die startwaarde (`company_growth.script.tl:25-27`). De waarde gaat alleen omhoog: krimpende steden kosten je nooit een rang.
 - Rang 1 wordt bereikt bij de startwaarde, rang 15 bij ongeveer **12,5 keer** die waarde (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - Er is geen rang in campagnemissies en in de kaarteditor (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Met **Inflatie** dalen alle inkomsten uit vracht en passagiers gelijkmatig van �
 
 | Inflatie | Inkomsten op rang 15 | Bron |
 |---|---|---|
-| Geen | ×1 (geen verandering) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Geen | ×1 (geen verandering) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Laag | ×0,9 | |
 | Gemiddeld | ×0,75 | |
-| Hoog | ×0,6 | |
-| Zeer hoog | ×0,5 | |
+| Hoog | ×0,675 | |
+| Zeer hoog | ×0,6 | |
 
 - Op Gemiddeld kost elke rang ongeveer 1,8 % van de inkomsten: ×0,96 op rang 3, ×0,875 op rang 8, ×0,75 op rang 15.
+- **Sinds 40464** geeft Hoog ×0,675 en Zeer hoog ×0,6. Eerder aangemaakte spellen houden de oude ×0,6 en ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - Inflatie verhoogt geen enkele kost; kosten volgen het kalenderjaar (zie [Kosten, onderhoud en leningen](costs.html)).
 - Een hogere rang maakt nieuwe subsidieaanbiedingen ook zeldzamer (zie [Subsidies](subsidies.html)).
 
@@ -77,14 +78,14 @@ De meeste voordelen zijn beperkt door **vergunningen**. Een rang geeft vergunnin
 
 - Vergunningen **tellen op** over de rangen: een voordeel dat 1 geeft op rang 3 en 1 op rang 5, staat er vanaf rang 5 2 toe (`company_util.tl:51-56`).
 - Een gebouw geeft zijn vergunning terug wanneer het gesloopt wordt: het spel telt wat er staat (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Prospecties, marketingcampagnes en vergroening verbruiken een vergunning wanneer ze starten (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). Het bouwmenu toont dan **Al gebruikt** of **Cooldown** (`company_util.tl:207-226`).
-- De vergunning voor **Marketing** komt **5 jaar** na elke campagne terug (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Prospecties, marketingcampagnes en vergroening verbruiken een vergunning wanneer ze starten (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). Het bouwmenu toont dan **Al gebruikt** of **Cooldown** (`company_util.tl:207-226`).
+- De vergunning voor **Marketing** komt **5 jaar** na elke campagne terug (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Voordeel | Vergunningen | Bron |
 |---|---|---|
 | Hoofdkwartier | 1 op rang 1 | `hq.res.lua:6` |
 | Marketingcampagne | 1 op rang 4, terug na 5 jaar | `marketing.res.lua:6-7` |
-| Vergroenen van de industrie | 1 op rang 3, 6, 9, 12 en 15 | `industry_greenify_tool.script.tl:101-102` |
+| Vergroenen van de industrie | 1 op rang 3, 2 op rang 6, 3 op rang 9, 4 op rang 12, 5 op rang 15: 15 in totaal | `industry_greenify_tool.script.tl:101-102` |
 | Zuiveringsinstallatie | 15 op rang 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Bezienswaardigheden | elk één: Amfitheater 2, Grote Vuurtoren 5, Wittereigerkasteel 7, Maritiem Museum 9, Slot Neuschwanstein 10, Vrijheidsbeeld 11, Zomerpaleis 13, Opera 14, Houses of Parliament 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Een prospectie zoekt een grondstof bij een stad en sticht er, als ze slaagt, een
 | Vis | 2 | `exploration_fish.res.lua:9-11` |
 | Klei | 3 | `exploration_clay.res.lua:9-11` |
 | Ruwe olie | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Graan, groente | 4, **één gedeelde vergunning** (Industrie) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Graan, groente | 4, **elk** een eigen vergunning (vóór 40464 gedeeld) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Boomstammen | 5 | `exploration_logs.res.lua:9-11` |
 | Steenkool, ijzererts | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Stenen, wol | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Zand | 9 | `exploration_sand.res.lua:9-11` |
 | Rubber | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Elke grondstof heeft **één** vergunning, verbruikt wanneer de prospectie start (`company.script.tl:451-462`).
-- Ze loopt tot **6 maanden**. Eén keer per maand probeert ze de industrie te plaatsen, met een kans die over de 6 maanden stijgt van 20 % tot 60 % (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Een poging mislukt ook wanneer het spel geen plaats voor die industrie bij de stad vindt (`company.script.tl:199-210`).
-- Als de laatste poging mislukt, **komt de vergunning terug** en een melding zegt dat (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Per stad en grondstof kan er maar één prospectie tegelijk lopen (`company.script.tl:442-447`).
+- Elke grondstof heeft **één** vergunning, verbruikt wanneer de prospectie start (`company.script.tl:452-463`).
+- Ze loopt tot **6 maanden**. Eén keer per maand probeert ze de industrie te plaatsen, met een kans die over de 6 maanden stijgt van 20 % tot 60 % (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Een poging mislukt ook wanneer het spel geen plaats voor die industrie bij de stad vindt (`company.script.tl:200-211`).
+- Als de laatste poging mislukt, **komt de vergunning terug** en een melding zegt dat (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Per stad en grondstof kan er maar één prospectie tegelijk lopen (`company.script.tl:443-448`).
 
 ```engine
 Waar de nieuwe industrie mag staan (makeIndustrySpawnProposal bij de stad) beslist de engine: een visprospectie ver van water, of een stad zonder vrij land eromheen, mislukt gewoon en geeft de vergunning terug.

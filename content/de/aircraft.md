@@ -4,8 +4,8 @@ summary: Flugplatz oder Flughafen, welches Flugzeug wo landet, Terminals, die zw
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | Flugzeuggrößen: klein und groß
 fact: 1950 | erster Flughafen und erste Hubschrauber
 fact: 1980 | zweite Landebahn

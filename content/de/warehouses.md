@@ -4,8 +4,8 @@ summary: Universal- oder spezialisierte Module, was jedes Lager fasst, eine Frac
 domain: warehouses
 official: gamemanual:infrastructure:warehouses
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 500 | Einheiten Fracht pro Modul, egal welcher Art
 fact: ×2 | Ladegeschwindigkeit an einem spezialisierten Modul, ×1 an einem Universalmodul
 fact: 150.000 / 300.000 | Preis eines Universal- / spezialisierten Moduls
@@ -18,11 +18,11 @@ Ein Lager ist ein Eingang und eine Reihe von **Modulen**. Es lagert Fracht zwisc
 
 | Modul | Bestand | Fasst | Ladefaktor | Quelle |
 |---|---|---|---|---|
-| **Mehrzwecklager** | alle Universalmodule teilen sich **einen** Bestand | jede Fracht, gemischt | ×1 | `warehouse.script.lua:272-295`, `modules.script.lua:49` |
-| **Flüssiggutlager**, **Schüttgutlager**, **Sperrgutlager**, **Stückgutlager** | **ein Bestand pro Modul** | jeweils eine Frachtart, aus seiner Klasse | ×2 | `warehouse.script.lua:296-314`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
+| **Mehrzwecklager** | alle Universalmodule teilen sich **einen** Bestand | jede Fracht, gemischt | ×1 | `warehouse.script.lua:274-298`, `modules.script.lua:49` |
+| **Flüssiggutlager**, **Schüttgutlager**, **Sperrgutlager**, **Stückgutlager** | **ein Bestand pro Modul** | jeweils eine Frachtart, aus seiner Klasse | ×2 | `warehouse.script.lua:299-319`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
 
 - Jedes Modul fügt **500** Einheiten hinzu (`modules.script.lua:49`, `modules.script.lua:120`). Fünf Universalmodule ergeben einen Bestand von 2.500; fünf Flüssiggutmodule ergeben fünf Bestände von 500.
-- Passagiere werden nie gelagert (`warehouse.script.lua:279`, `warehouse.script.lua:304`).
+- Passagiere werden nie gelagert (`warehouse.script.lua:281`, `warehouse.script.lua:307`).
 - Ein spezialisiertes Modul nimmt jeweils nur eine Frachtart: Für Rohöl und Kraftstoff brauchst du zwei Flüssiggutmodule (offizielles Wiki).
 - Das ×2 eines spezialisierten Moduls multipliziert sich mit dem Bahnsteigfaktor: Ein Schüttgut-Bahnsteig und ein Schüttgutmodul ergeben ×4. Details: [Lade- und Entladegeschwindigkeit](loading.html).
 
@@ -35,17 +35,17 @@ Ein Lager ist ein Eingang und eine Reihe von **Modulen**. Es lagert Fracht zwisc
 
 ## Beschleunigt ein Lager das Entladen?
 
-- **Spezialisiertes Modul**: ja, ×2 für die Fracht, die es nimmt. Der Lade-Tooltip des Fahrzeugs zeigt „Spezialisiertes Lager: +100 %“ (`cargo_react_util.tl:51-54`).
-- **Universalmodul**: nein. Sein Bestand wird mit ×1 angelegt; das vom Modul verlangte ×2 wird ignoriert (`warehouse.script.lua:284`, `warehouse.script.lua:288-289`).
+- **Spezialisiertes Modul**: ja, ×2 für die Fracht, die es nimmt. Der Lade-Tooltip des Fahrzeugs zeigt „Spezialisiertes Lager: +100 %“ (`cargo_react_util.tl:52-55`).
+- **Universalmodul**: nein. Sein Bestand wird mit ×1 angelegt; das vom Modul verlangte ×2 wird ignoriert (`warehouse.script.lua:286`, `warehouse.script.lua:291-292`).
 - Geht ein Teil der Fracht in ein Lager und ein Teil in eine Industrie, bedient das Fahrzeug sie abwechselnd, also ändert sich die Geschwindigkeit während eines Halts (im Spiel gemessen, siehe [Lade- und Entladegeschwindigkeit](loading.html)).
 
 ## Der Bereich Bestände
 
-- Eine Zeile pro Bestand: die Fracht, die er nimmt, die Menge, und beim Darüberfahren die **Durchschnittliche verbleibende Lieferzeit** (`entity_window_util.tl:408-410`).
-- **Eine Frachtart festlegen**: Klicke an einem spezialisierten Modul auf ein Frachtsymbol. Das Spiel baut das Lager neu, mit diesem Modul für diese Fracht reserviert (`entity_window_util.tl:339-367`, `warehouse.script.lua:308`). Entfernen oder Ersetzen des Moduls hebt die Festlegung auf (`warehouse.script.lua:403-405`).
-- **Alle Güter entsorgen**: leert diese Zeile auf einmal (`entity_window_util.tl:423-434`). Die Fracht ist verloren.
-- Beide Knöpfe fehlen nur an einem Lager, das einem anderen Spieler gehört; deine Lager und Lager ohne Besitzer haben sie (`warehouse_eow.script.tl:127-137`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:83-86`).
-- Das Diagramm **Statistiken** zeigt **Eingehend** (entladen) und **Ausgehend** (geladen) pro Jahr (`warehouse_eow.script.tl:159-160`).
+- Eine Zeile pro Bestand: die Fracht, die er nimmt, die Menge, und beim Darüberfahren die **Durchschnittliche verbleibende Lieferzeit** (`entity_window_util.tl:409-411`).
+- **Eine Frachtart festlegen**: Klicke an einem spezialisierten Modul auf ein Frachtsymbol. Das Spiel baut das Lager neu, mit diesem Modul für diese Fracht reserviert (`entity_window_util.tl:340-368`, `warehouse.script.lua:311`). Entfernen oder Ersetzen des Moduls hebt die Festlegung auf (`warehouse.script.lua:411-413`).
+- **Alle Güter entsorgen**: leert diese Zeile auf einmal (`entity_window_util.tl:424-435`). Die Fracht ist verloren.
+- Beide Knöpfe fehlen nur an einem Lager, das einem anderen Spieler gehört; deine Lager und Lager ohne Besitzer haben sie (`warehouse_eow.script.tl:138-148`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:92-95`).
+- Das Diagramm **Statistiken** zeigt **Eingehend** (entladen) und **Ausgehend** (geladen) pro Jahr (`warehouse_eow.script.tl:170-171`).
 
 ## Kosten und Verschmutzung
 
@@ -56,12 +56,12 @@ Ein Lager ist ein Eingang und eine Reihe von **Modulen**. Es lagert Fracht zwisc
 | Lärm | 20 | 20 | `wh_universal.module.lua:33`, `wh_liquid.module.lua:37` |
 | Verschmutzung | 25 | 50 | `wh_universal.module.lua:34`, `wh_liquid.module.lua:38` |
 
-- Das Lager fügt eigene Verschmutzung hinzu: **25**, oder **50**, sobald ein spezialisiertes Modul gebaut ist (`warehouse.script.lua:327`, `warehouse.script.lua:338-345`).
-- Das Baumenü hat einen Eintrag pro Klasse und Epoche (ab 1900, 1940 und 1980) (`warehouses/warehouse.tl:3-5`); spätere Epochen zeigen ×3 und ×9 (`warehouses/warehouse.tl:48`, `warehouses/warehouse.tl:75-76`), und der Lagerunterhalt steigt außerdem mit dem Jahr. Details: [Kosten, Unterhalt und Darlehen](costs.html).
+- Das Lager fügt eigene Verschmutzung hinzu: **25**, oder **50**, sobald ein spezialisiertes Modul gebaut ist (`warehouse.script.lua:331`, `warehouse.script.lua:342-349`).
+- Das Baumenü hat einen Eintrag pro Klasse und Epoche (ab 1900, 1940 und 1980) (`warehouses/warehouse.tl:3-5`); spätere Epochen zeigen ×3 und ×9 (`warehouses/warehouse.tl:49`, `warehouses/warehouse.tl:76-77`), und der Lagerunterhalt steigt außerdem mit dem Jahr. Details: [Kosten, Unterhalt und Darlehen](costs.html).
 - Schüttgut-, Sperrgut- und Stückgutmodule kosten so viel wie Flüssiggutmodule (`wh_bulk.module.lua:22-23`, `wh_flatbed.module.lua:22-23`, `wh_goods.module.lua:18-19`).
 
 ```engine
-Die Skripte geben zwei Emissionsstufen an, die zweite doppelt so hoch wie die erste (`warehouse.script.lua:342-343`); das Lager geht von der ersten zur zweiten über, je voller seine Lager sind, volle Lager = doppelt (`emissions.script.tl:237-249`). Den tatsächlich berechneten Preis der Module bestimmt die Engine.
+Die Skripte geben zwei Emissionsstufen an, die zweite doppelt so hoch wie die erste (`warehouse.script.lua:346-347`); das Lager geht von der ersten zur zweiten über, je voller seine Lager sind, volle Lager = doppelt (`emissions.script.tl:259-271`). Den tatsächlich berechneten Preis der Module bestimmt die Engine.
 ```
 
 ## Was ein Lager nicht tut
@@ -69,7 +69,7 @@ Die Skripte geben zwei Emissionsstufen an, die zweite doppelt so hoch wie die er
 - **Es bringt nichts ein.** Entladen in ein Lager bringt keine Einnahmen; die Einheit wird einmal bezahlt, wenn sie ihren Abnehmer erreicht, für die Luftlinie ab ihrer Quelle (im Spiel gemessen, siehe [Gütereinnahmen und Lieferzeit](income.html)).
 - **Es beliefert keine Städte oder Industrien** in seiner Nähe: Sie nehmen Fracht nur von Fahrzeugen (offizielles Wiki).
 - **Es ist kein Ziel für die automatische Linienkonfiguration**, die nur Erzeuger und Abnehmer sucht; aber ein Halt neben einem Lager, das eine Fracht lagert, lässt diese Fracht von der Liste Ladung, sodass Züge sie dort entladen (siehe [Lade- und Entladegeschwindigkeit](loading.html)).
-- **Es braucht keine Straße.** Der Eingang rastet an einer Straße ein, aber Fracht bewegt sich nur über die Einzugsbereiche von Bahnhöfen (`warehouse.script.lua:386-389`, offizielles Wiki). Das Lagerfenster zeigt seinen Einzugsbereich (`gui/entity_window/warehouse/warehouse.tl:88-96`).
+- **Es braucht keine Straße.** Der Eingang rastet an einer Straße ein, aber Fracht bewegt sich nur über die Einzugsbereiche von Bahnhöfen (`warehouse.script.lua:394-397`, offizielles Wiki). Das Lagerfenster zeigt seinen Einzugsbereich (`gui/entity_window/warehouse/warehouse.tl:88-96`).
 
 ```engine
 Wohin entladene Fracht geht und ob die Lieferfrist einer gelagerten Einheit stoppt, entscheidet die Engine. Kein Skript friert die Frist ein: Laut offiziellem Wiki tun spezialisierte Module das, ein Universalmodul nicht.

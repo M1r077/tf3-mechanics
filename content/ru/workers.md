@@ -4,8 +4,8 @@ summary: Как жители получают работу на предприя
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | работников нужно для бонуса
 fact: 2 года | столько засчитывается прибытие
 fact: ×1,5–2,5 | множитель бонуса, свой у каждого предприятия

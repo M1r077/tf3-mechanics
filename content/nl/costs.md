@@ -4,8 +4,8 @@ summary: Wat de kosteninstellingen veranderen, welke kosten met het kalenderjaar
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-14
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×6 | jaarfactor op het onderhoud van opslagplaatsen, havens en luchthavens tot 2020
 fact: 6 jaar | gebruikskosten: de prijs van een voertuig
 fact: één keer | wordt de rente van een lening over het bedrag berekend, niet elk jaar
@@ -24,27 +24,27 @@ De instelling **Inflatie** verhoogt geen enkele kost: ze verlaagt alleen je inko
 | **Kosten voertuigen**, **Voertuigonderhoud** | 50 % · 75 % · 100 % · 125 % · 150 % | 50 % · 100 % · 125 % · 150 % | `difficulty_util.tl:39`, `difficulty_util.tl:98-101`, `difficulty_util.tl:125-128`, `difficulty_util.tl:153-156`, `difficulty_util.tl:180-183` |
 | **Kosten infrastructuur**, **Onderhoud infrastructuur** | 50 % · 75 % · 100 % · 125 % · 150 % | 50 % · 100 % · 125 % · 150 % | `difficulty_util.tl:98-101`, `difficulty_util.tl:125-128`, `difficulty_util.tl:153-156`, `difficulty_util.tl:180-183` |
 | **Effect voertuigonderhoud** | Geen ×0 · Laag ×0,5 · Gemiddeld ×1 · Hoog ×1,5 · Zeer hoog ×2 | Laag · Gemiddeld · Hoog · Zeer hoog | `difficulty_util.tl:42`, `difficulty_util.tl:103`, `difficulty_util.tl:185` |
-| **Inflatie** | alleen inkomsten, zie [Vrachtinkomsten](income.html) | Laag · Gemiddeld · Hoog · Zeer hoog | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| **Inflatie** | alleen inkomsten, zie [Vrachtinkomsten](income.html) | Laag · Gemiddeld · Hoog · Zeer hoog | `difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720` |
 
-- **Kosten infrastructuur** schaalt de prijs van straten, sporen, bruggen, tunnels, overwegen, gebouwen en modules, en ook terreinwerk (`post_run_util.tl:23-52`, `post_run_util.tl:83-120`, `construction.script.tl:31-35`, `mod.script.tl:224-227`). Het schaalt ook de sloopkosten van gebouwen (`construction.script.tl:39-44`). **Onderhoud infrastructuur** schaalt bij het laden het onderhoud van straten, sporen, bruggen, tunnels, overwegen en modules (`post_run_util.tl:43-45`, `post_run_util.tl:105-112`). Bij gebouwen passen de scripts het alleen toe in het gebouwvenster (`entity_window_util.tl:186`); wat wordt afgeschreven, beslist de engine.
+- **Kosten infrastructuur** schaalt de prijs van straten, sporen, bruggen, tunnels, overwegen, gebouwen en modules, en ook terreinwerk (`post_run_util.tl:23-52`, `post_run_util.tl:83-120`, `construction.script.tl:31-35`, `mod.script.tl:238-241`). Het schaalt ook de sloopkosten van gebouwen (`construction.script.tl:39-44`). **Onderhoud infrastructuur** schaalt bij het laden het onderhoud van straten, sporen, bruggen, tunnels, overwegen en modules (`post_run_util.tl:43-45`, `post_run_util.tl:105-112`). Bij gebouwen passen de scripts het alleen toe in het gebouwvenster (`entity_window_util.tl:187`); wat wordt afgeschreven, beslist de engine.
 - **Kosten voertuigen** en **Voertuigonderhoud** schalen de aankoopprijs en de gebruikskosten van elk voertuig (`post_run_util.tl:54-81`).
-- **Effect voertuigonderhoud** bepaalt hoe sterk een voertuig in slechte staat snelheid, vermogen en comfort verliest en meer geluid, vervuiling en gebruikskosten krijgt (`mod.script.tl:242-246`).
+- **Effect voertuigonderhoud** bepaalt hoe sterk een voertuig in slechte staat snelheid, vermogen en comfort verliest en meer geluid, vervuiling en gebruikskosten krijgt (`mod.script.tl:256-260`).
 
 ## Wat met het kalenderjaar stijgt
 
-- **Onderhoud van gebouwen**: ×1 in 1900, ×1,5 in 1920, ×2,2 in 1940, ×3,2 in 1960, ×4 in 1980, ×5 in 2000, ×6 in 2020 (`mod.script.tl:92-100`). Het gebouwvenster en het bouwmenu passen dit toe op elk gebouw dat het jaar moet volgen, en het bouwmenu markeert elke meta-constructie (in het basisspel: opslagplaatsen, vliegvelden, luchthavens en havens) (`entity_window_util.tl:186-193`, `construction_react_util.tl:1152`, `warehouse.tl:7`, `harbor_modular.tl:24`). Voor opslagplaatsen vermenigvuldigt hij het onderhoud per variant uit de tabel hieronder.
-- **Modules** van zo'n gebouw kosten de prijs van het bouwjaar van het gebouw, hun onderhoud dat van het huidige jaar (`construction.tl:3741-3748`, `construction.tl:4413-4416`).
+- **Onderhoud van gebouwen**: ×1 in 1900, ×1,5 in 1920, ×2,2 in 1940, ×3,2 in 1960, ×4 in 1980, ×5 in 2000, ×6 in 2020 (`mod.script.tl:104-112`). Het gebouwvenster en het bouwmenu passen dit toe op elk gebouw dat het jaar moet volgen, en het bouwmenu markeert elke meta-constructie (in het basisspel: opslagplaatsen, vliegvelden, luchthavens en havens) (`entity_window_util.tl:187-194`, `construction_react_util.tl:1156`, `warehouse.tl:8`, `harbor_modular.tl:24`). Voor opslagplaatsen vermenigvuldigt hij het onderhoud per variant uit de tabel hieronder.
+- **Modules** van zo'n gebouw kosten de prijs van het bouwjaar van het gebouw, hun onderhoud dat van het huidige jaar (`construction.tl:3743-3750`, `construction.tl:4427-4430`).
 - **Tijdperkvarianten**: depots, onderhoudsstations, opslagplaatsen, stations, havens en luchthavens hebben één variant per tijdperk, en elke latere variant kost **×3** (tijdperk B) of **×9** (tijdperk C) van de eerste (`rail_depot.con.lua:7`, `warehouse.tl:48`, `modular_station.con.lua:71`, `harbor_modular.tl:76`, `airport.tl:8`).
 - **Geld van subsidies**: ×1 in 1900 tot ×4 vanaf 2000 (`finances_util.tl:87-90`). **Leningbedragen**: ×0,4 in 1900 tot ×2,4 in 2020 (`loan_util.tl:7-10`).
 - **Inkomsten** hebben helemaal geen jaarfactor (`cargo_income.script.lua:10-13`).
 
 ```engine
-Het onderhoud dat echt wordt afgeschreven, en of straten, sporen en voertuigen ook de jaartabel volgen, bepaalt de engine (getCostMultiplierForYear; de basisconfiguratie zet alleen chargeMaintenanceInterval = 60, `mod.script.tl:105`). De scripts berekenen alleen de waarden die in de vensters en het bouwmenu staan, met de tabel hierboven. Geen enkel script zet de vlag "het jaar volgen" van de andere gebouwen.
+Het onderhoud dat echt wordt afgeschreven, en of straten, sporen en voertuigen ook de jaartabel volgen, bepaalt de engine (getCostMultiplierForYear; de basisconfiguratie zet alleen chargeMaintenanceInterval = 60, `mod.script.tl:117`). De scripts berekenen alleen de waarden die in de vensters en het bouwmenu staan, met de tabel hierboven. Geen enkel script zet de vlag "het jaar volgen" van de andere gebouwen.
 ```
 
 ## Sporen, wegen en gebouwen
 
-Straat- en spoorbestanden geven de prijs en het jaarlijkse onderhoud per meter; het bouwmenu toont ze per kilometer (`construction_react_util.tl:2466`, `construction_react_util.tl:2480-2488`). Bij de meeste typen is het onderhoud **een zesde** van de bouwprijs:
+Straat- en spoorbestanden geven de prijs en het jaarlijkse onderhoud per meter; het bouwmenu toont ze per kilometer (`construction_react_util.tl:2472`, `construction_react_util.tl:2486-2494`). Bij de meeste typen is het onderhoud **een zesde** van de bouwprijs:
 
 | Type | Beschikbaar vanaf | Bouw per km | Onderhoud per km en jaar | Bron |
 |---|---|---|---|---|
@@ -54,10 +54,10 @@ Straat- en spoorbestanden geven de prijs en het jaarlijkse onderhoud per meter; 
 | Kleine oude landweg | start – 1940 | 60.000 | 10.000 | `country_old_small.street_template.lua:4-5`, `country_old_small.street_template.lua:8`, `country_old_small.street_template.lua:58` |
 | Grote nieuwe stadsstraat | 1940 | 540.000 | 90.000 | `town_new_large.street_template.lua:11`, `town_new_large.street_template.lua:91` |
 
-- Een bovenleiding kost **30 %** van de spoorprijs extra; een busbaan 10 %, een tramspoor 20 %, een elektrisch tramspoor 40 % van de straatprijs (`mod.script.tl:24-28`).
-- Terrein ophogen kost 4,5 per m³, verlagen 5,25 per m³, beide × Kosten infrastructuur; een akker weghalen 200.000 (`mod.script.tl:20-22`, `mod.script.tl:33`, `mod.script.tl:226-227`).
+- Een bovenleiding kost **30 %** van de spoorprijs extra; een busbaan 10 %, een tramspoor 20 %, een elektrisch tramspoor 40 % van de straatprijs (`mod.script.tl:36-40`).
+- Terrein ophogen kost 4,5 per m³, verlagen 5,25 per m³, beide × Kosten infrastructuur; een akker weghalen 200.000 (`mod.script.tl:32-34`, `mod.script.tl:45`, `mod.script.tl:240-241`).
 - Een gebouw zonder eigen onderhoud betaalt **een zesde van zijn prijs** per jaar, berekend op de prijs vóór de instelling Kosten infrastructuur (`construction.script.tl:25-27`).
-- De basisconfiguratie zet een sloopvergoeding van 0,75 en een termijn van 60 (`mod.script.tl:30-31`): wat je net hebt gebouwd, levert bij slopen het meeste geld terug. De engine past dit toe.
+- De basisconfiguratie zet een sloopvergoeding van 0,75 en een termijn van 60 (`mod.script.tl:42-43`): wat je net hebt gebouwd, levert bij slopen het meeste geld terug. De engine past dit toe.
 
 Jaarlijks onderhoud volgens de bestanden, voor de eerste variant (vóór 1940) en de latere; opslagplaatsen krijgen daar ook nog de jaarfactor hierboven bovenop:
 
@@ -71,7 +71,7 @@ Jaarlijks onderhoud volgens de bestanden, voor de eerste variant (vóór 1940) e
 | Universele opslagplaats | 25.000 | 75.000 | 225.000 | `warehouse.tl:48-52`, `warehouse.tl:75` |
 | Gespecialiseerde opslagplaats | 50.000 | 150.000 | 450.000 | `warehouse.tl:51`, `warehouse.tl:75` |
 
-Elk van deze gebouwen kost **6 ×** zijn onderhoud om te bouwen (`rail_depot.con.lua:35`, `warehouse.tl:76`): 2,7 M voor een gespecialiseerde opslagplaats van het laatste tijdperk, vóór de jaarfactor.
+Elk van deze gebouwen kost **6 ×** zijn onderhoud om te bouwen (`rail_depot.con.lua:35`, `warehouse.tl:77`): 2,7 M voor een gespecialiseerde opslagplaats van het laatste tijdperk, vóór de jaarfactor.
 
 Voor een opslagplaats is het jaarlijkse onderhoud de waarde uit de tabel **×** de jaarfactor. Voorbeeld: een gespecialiseerde opslagplaats in 1960 gebruikt de variant van 1940 (150.000) × 3,2 = **480.000** per jaar (berekend uit de bestanden, niet gemeten in het spel).
 
@@ -88,7 +88,7 @@ Geen voertuig uit het basisspel heeft een vaste prijs: het spel berekent die uit
 
 Voorbeeld bij 100 %: een bus van 35 km/h voor 48 reizigers kost ongeveer 45.000 per jaar aan gebruik en ongeveer 270.000 om te kopen.
 
-- De staat van een voertuig heeft vijf niveaus (100–80 %, daarna elke 20 %) (`vehicle_store_util.tl:231-234`); bij **20 %** waarschuwt het spel, tot hij weer boven 30 % is (`notifications.script.tl:310-318`).
+- De staat van een voertuig heeft vijf niveaus (100–80 %, daarna elke 20 %) (`vehicle_store_util.tl:243-246`); bij **20 %** waarschuwt het spel, tot hij weer boven 30 % is (`notifications.script.tl:309-317`).
 
 ```engine
 Hoe snel de staat van een voertuig daalt, hoeveel de gebruikskosten daardoor stijgen en of voertuigprijzen met het jaar veranderen, zijn enginewaarden (getMaintenanceRunningCostPenalty en de andere straffen); de scripts schalen ze alleen met Effect voertuigonderhoud.

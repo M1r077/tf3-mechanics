@@ -4,11 +4,11 @@ summary: When a vehicle leaves a stop: the three departure modes, the Fill Level
 domain: stations
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 600 s | default Max. Stop Time of a new stop
 fact: 30 s / 60 s | default Max. Additional Wait, road / rail
-fact: 0–100 % | Fill Level, per cargo, of the vehicle's capacity
+fact: 1–100 % | Fill Level, per cargo, of the vehicle's capacity
 ---
 
 Each stop of a line has its own departure settings, in the stop's "Cargo Filter" window (click the stop in the line window). They decide **how much** the vehicle loads there and **how long** it may wait.
@@ -17,15 +17,15 @@ Each stop of a line has its own departure settings, in the stop's "Cargo Filter"
 
 | Setting | Values | New stop | Source |
 |---|---|---|---|
-| "Load if Available", "Full Load (Any)", "Full Load (All)" | one of three | Load if Available (measured) | `cargofilter_window.tl:798-821` |
-| "Min. Stop Time" | 0–600 s, step 10 | 0 s (measured) | `cargofilter_window.tl:841-845` |
-| "Max. Stop Time" | 0–600 s, or "---" (no limit, slider at the end) | **600 s** (measured) | `cargofilter_window.tl:855-863` |
-| "Max. Additional Wait" | 0–600 s, step 10 | 60 s; 30 s at a road or tram station without rail | `cargofilter_window.tl:827-831`, `line_util.tl:479-487` |
-| "Fill Level", per loaded cargo | 0–100 %, step 1 | 100 % | `cargofilter_window.tl:698-704`, `line_util.tl:473` |
+| "Load if Available", "Full Load (Any)", "Full Load (All)" | one of three | Load if Available (measured) | `cargofilter_window.tl:732-760` |
+| "Min. Stop Time" | 0–600 s, step 10 | 0 s (measured) | `cargofilter_window.tl:777-782` |
+| "Max. Stop Time" | 0–600 s, or "---" (no limit, slider at the end) | **600 s** (measured) | `cargofilter_window.tl:791-800` |
+| "Max. Additional Wait" | 0–600 s, step 10 | 60 s; 30 s at a road or tram station without rail | `cargofilter_window.tl:763-768`, `line_util.tl:491-499` |
+| "Fill Level", per loaded cargo | 1–100 %, step 5 | 100 % | `cargofilter_window.tl:253-264`, `line_util.tl:485` |
 
-- Clicking a time opens a number box: values above 600 s can be typed there (`cargofilter_window.tl:204-208`).
-- The three times keep each other in order: raising the minimum or the additional wait above the maximum raises the maximum too (`cargofilter_window.tl:834-836`, `cargofilter_window.tl:848-850`); lowering the maximum lowers the other two (`cargofilter_window.tl:865-869`). Nothing is adjusted while the maximum is "---".
-- Changing any of them marks the line as custom: the automatic configuration no longer touches its Load lists (`cargofilter_window.tl:438`, see [Loading and unloading speed](loading.html)). The automatic configuration itself never changes the mode or the times, but it resets every Fill Level to 100 % (`line_util.tl:497-721`, `line_util.tl:513`, `line_util.tl:545`).
+- Clicking a time opens a number box: values above 600 s can be typed there (`cargofilter_window.tl:221-226`). The box goes up to one standard year (`cargofilter_window.tl:221-224`).
+- The three times keep each other in order: raising the minimum or the additional wait above the maximum raises the maximum too (`cargofilter_window.tl:771-773`, `cargofilter_window.tl:785-787`); lowering the maximum lowers the other two (`cargofilter_window.tl:802-807`). Nothing is adjusted while the maximum is "---".
+- Changing any of them marks the line as custom: the automatic configuration no longer touches its Load lists (`cargofilter_window.tl:530`, see [Loading and unloading speed](loading.html)). The automatic configuration itself never changes the mode or the times, but it resets every Fill Level to 100 % (`line_util.tl:509-525`, `line_util.tl:956-976`).
 
 ## Fill Level: a cap per cargo
 
@@ -40,7 +40,7 @@ The Fill Level is the most of that cargo the vehicle takes at this stop, as a sh
 
 - Cargo already on board counts: a tram that arrived with 14 fuel left with 18, not 14 + 18.
 - Above the cap nothing is loaded **and nothing is unloaded** because of it: a truck that arrived with 22 fertilizer (cap 11) left with 22.
-- **0 %** means: do not load this cargo here.
+- **1 %** is the lowest Fill Level, in steps of 5 %. To stop loading a cargo here, remove it from the Load list; adding it back sets 100 % if it was at 0 % (`cargofilter_window.tl:17`, `cargofilter_window.tl:253-264`, `cargofilter_window.tl:607-614`).
 - With a Full Load mode, the cap counts as full: timber trucks with a 50 % Fill Level waited about 270 s and left with 8 of 15, not 15.
 - There is no unload percentage. Unloading is decided by the Load list and "Force Unload All Cargo On Arrival" ([Loading and unloading speed](loading.html)).
 
@@ -51,7 +51,7 @@ The Fill Level is the most of that cargo the vehicle takes at this stop, as a sh
 - **Full Load (Any)**: the vehicle leaves when one cargo is full. A timber and planks train left with 143 and 144 logs after 369–380 s; two other departures after about 30 s with 57 and 118 logs are not explained.
 - **Max. Stop Time** ends the wait, even with nothing loaded. A vegetables train in Full Load (All) with a 120 s maximum either filled up (64 of 64) in about 25 s, or left after 116–120 s with 26 or **0**. With the default 600 s it left with 26 of 64 after 596–600 s.
 - **Min. Stop Time** is the whole stop, loading included, not extra time after it: with 60 s, glass trains stopped 55–61 s every time, whatever they loaded.
-- **Max. Additional Wait**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:828`). The vehicle window shows "Ensuring safe distance" while the vehicle waits for its scheduled departure (`entity_window_util.tl:2285-2286`), presumably during this wait.
+- **Max. Additional Wait**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:765`). The vehicle window shows "Ensuring safe distance" while the vehicle waits for its scheduled departure (`entity_window_util.tl:2252-2253`), presumably during this wait.
 - **Several vehicles at one stop load at the same time**, whenever each one arrived (seen in game). Two timber trucks that arrived about 90 s apart left at the same second, each with 8. How the cargo is shared between them was not measured.
 
 ```engine

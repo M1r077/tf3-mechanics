@@ -4,10 +4,10 @@ summary: Lo que cuesta cada monumento en carga, cuándo se desbloquea y qué apo
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | monumentos: 9 en el juego base (rangos 2 al 15), 3 más con los packs DLC (rango 1)
-fact: +20 % / +25 % / -20 % / -25 % | velocidad máxima, contaminación o comodidad para los vehículos de su localidad
+fact: +20 % / +25 % / -60 % / -25 % | velocidad máxima, contaminación o comodidad para los vehículos de su localidad
 fact: ×0 a ×4 | de carga necesaria, con el ajuste Recursos necesarios para los monumentos
 fact: 2-4 años | entre dos ovnis
 ---
@@ -22,11 +22,11 @@ Carga con **Recursos necesarios para los monumentos** ×1 (Normal).
 |---|---|---|---|---|
 | **Anfiteatro** | 2 | 800 piedra | vehículos de carretera: ruido **-25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Gran faro** | 5 | 1.200 piedra, 200 combustible | barcos: velocidad máxima **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **Castillo de Himeji** | 7 | 1.200 piedra, 400 tablones | trenes: contaminación **-20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **Castillo de Himeji** | 7 | 1.200 piedra, 400 tablones | trenes: contaminación **-60 %** (-20 % si se construyó antes de 40464, deducido) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Barco museo** | 9 | 600 troncos, 600 tablones, 200 tejido | barcos: comodidad **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Castillo de Neuschwanstein** | 10 | 1.000 piedra, 600 tablones, 200 tintes | vehículos de carretera: comodidad **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Estatua de la Libertad** | 11 | 800 piedra, 400 acero, 400 lámina de metal | barcos: contaminación **-20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Palacio de Verano** | 13 | 600 piedra, 300 tablones, 300 tintes, 300 muebles | aviones: contaminación **-20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Estatua de la Libertad** | 11 | 800 piedra, 400 acero, 400 lámina de metal | barcos: contaminación **-60 %** (-20 % si se construyó antes de 40464, deducido) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Palacio de Verano** | 13 | 600 piedra, 300 tablones, 300 tintes, 300 muebles | aviones: contaminación **-60 %** (-20 % si se construyó antes de 40464, deducido) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Teatro de ópera** | 14 | 800 piedra, 400 vidrio, 400 lámina de metal, 400 tejido | trenes: comodidad **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Palacio de Westminster** | 15 | 800 piedra, 400 tablones, 400 vidrio, 400 muebles | vehículos de carretera, trenes, barcos y aviones: velocidad máxima **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Carga con **Recursos necesarios para los monumentos** ×1 (Normal).
 
 ## Construir un monumento
 
-- La obra tiene **4 fases**. Avanza a medida que llega la carga: fase 2 con un tercio de toda la carga, fase 3 con dos tercios, terminado al 100 %. Cada carga solo cuenta hasta su propia cantidad, así que la piedra de más no compensa los tablones que faltan (`landmarks.script.tl:34-46`).
-- La bonificación solo funciona cuando el monumento está **terminado** (`landmark_util_serialized.tl:393-395`). Entonces aparece el mensaje «Construcción terminada» (`landmarks.script.tl:49-61`).
-- El ajuste **Recursos necesarios para los monumentos** multiplica toda la carga: Ninguno ×0, Bajo ×0,5, Normal ×1, Alto ×2 o Muy alto ×4. Los niveles son Fácil ×0,5, Normal ×1, Difícil ×2, Muy difícil ×4. Con ×0 un monumento queda terminado en cuanto se coloca (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- La obra tiene **4 fases**. Avanza a medida que llega la carga: fase 2 con un tercio de toda la carga, fase 3 con dos tercios, terminado al 100 %. Cada carga solo cuenta hasta su propia cantidad, así que la piedra de más no compensa los tablones que faltan (`landmarks.script.tl:65-73`).
+- La bonificación solo funciona cuando el monumento está **terminado** (`landmark_util_serialized.tl:393-395`). Entonces aparece el mensaje «Construcción terminada» (`landmarks.script.tl:76-88`).
+- El ajuste **Recursos necesarios para los monumentos** multiplica toda la carga: Ninguno ×0, Bajo ×0,5, Normal ×1, Alto ×2 o Muy alto ×4. Los niveles son Fácil ×0,5, Normal ×1, Difícil ×2, Muy difícil ×4. Con ×0 un monumento queda terminado en cuanto se coloca (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Quién recibe la bonificación
 
-- La bonificación va a la localidad **más cercana al monumento**, y a los vehículos del medio de transporte indicado cuya localidad más cercana es esa (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- Cuando un vehículo entra en la zona de otra localidad, toma las bonificaciones de esa localidad y pierde las anteriores (`landmarks.script.tl:279-299`).
+- La bonificación va a la localidad **más cercana al monumento**, y a los vehículos del medio de transporte indicado cuya localidad más cercana es esa (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- Cuando un vehículo entra en la zona de otra localidad, toma las bonificaciones de esa localidad y pierde las anteriores (`landmarks.script.tl:315-342`).
 - Las bonificaciones de varios monumentos en la misma localidad **se suman**: dos +20 % de velocidad máxima dan +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ Una celebración es la pequeña fiesta que aparece sobre una localidad cuando al
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Nueve monumentos base, uno por rango del 2 al 15, más tres monumentos DLC en el rango 1, cada uno construido con carga entregada en 4 fases, escalada por Recursos necesarios para los monumentos ×0 a ×4. Una vez terminado, cada uno da una bonificación (+20 % o +25 % de velocidad máxima, -20 % de contaminación, -25 % de ruido o +25 % de comodidad) a los vehículos de un medio de transporte en su localidad más cercana; las bonificaciones se suman. Las celebraciones añaden 50 % o 20 % de Reputación; un ovni llega cada 2 a 4 años.
+scripts: Nueve monumentos base, uno por rango del 2 al 15, más tres monumentos DLC en el rango 1, cada uno construido con carga entregada en 4 fases, escalada por Recursos necesarios para los monumentos ×0 a ×4. Una vez terminado, cada uno da una bonificación (+20 % o +25 % de velocidad máxima, -60 % de contaminación, -25 % de ruido o +25 % de comodidad) a los vehículos de un medio de transporte en su localidad más cercana; las bonificaciones se suman. Las celebraciones añaden 50 % o 20 % de Reputación; un ovni llega cada 2 a 4 años.
 result: adds
 ```

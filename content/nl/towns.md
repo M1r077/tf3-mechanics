@@ -4,8 +4,8 @@ summary: Waar de XP van een stad vandaan komt, hoe de zes beoordelingen het groe
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Vrachtvoorraden van gebouwen blijven behouden als een straat wordt opgewaardeerd (officiële release notes).
 fact: 0 % | groei als één beoordeling Zeer slecht is
 fact: ×1,5 | XP voor elk volgend niveau (1.000 voor niveau 2)
@@ -34,15 +34,15 @@ Alle ruwe XP wordt vermenigvuldigd met het **groeitempo** van de stad (`town_gro
 
 ## Het groeitempo
 
-Het groeitempo komt uit twee beoordelingen in het stadsvenster (`town_util.tl:607-633`, `town_util.tl:954-962`):
+Het groeitempo komt uit twee beoordelingen in het stadsvenster (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Plaatselijke autoriteit**: de **laagste** van haar zes beoordelingen, niet het gemiddelde (`town_util.tl:754-784`).
-2. **Bevoorrading**: het gemiddelde van de bevoorradingsniveaus voor reizigers en vracht, naar boven afgerond (`town_util.tl:555-589`).
+1. **Plaatselijke autoriteit**: de **laagste** van haar zes beoordelingen, niet het gemiddelde (`towns.script.tl:82-97`).
+2. **Bevoorrading**: het gemiddelde van de bevoorradingsniveaus voor reizigers en vracht, naar boven afgerond (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Elke beoordeling heeft zes niveaus: een waarde van 0–1 wordt in zesden verdeeld (`town_util.tl:983-985`). **Uitstekend** vraagt 5/6 = 83 % of meer.
+- Elke beoordeling heeft zes niveaus: een waarde van 0–1 wordt in zesden verdeeld (`town_util.tl:901-903`). **Uitstekend** vraagt 5/6 = 83 % of meer.
 - Staat **één** beoordeling op Zeer slecht, dan is de autoriteit Zeer slecht en het groeitempo **0 %**: de stad staat stil, wat je ook bezorgt.
 - 100 % vraagt autoriteit Uitstekend met bevoorrading Zeer goed of beter, of autoriteit Zeer goed met bevoorrading Uitstekend.
 - Je **hoofdkwartier** geeft +5 % aan de stad die er het dichtst bij ligt, meerdere uitbreidingen geven +5 %, sommige minder of niets; de waarde staat in het bestand van elke module (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Deze bonus vermenigvuldigt het tempo, dus bij 0 % doet hij niets.
@@ -55,20 +55,20 @@ Het groeitempo komt uit twee beoordelingen in het stadsvenster (`town_util.tl:60
 
 | Beoordeling | Wat haar verlaagt | Bron |
 |---|---|---|
-| **Reputatie** | terrein bewerken, stadsgebouwen slopen, bomen of rotsen weghalen, mislukte subsidies; elke verbroken hoofdverbinding met een andere stad −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Verkeer** | verstopte straten in de stad | `town_util.tl:445-456` |
-| **Blijdschap** | aandeel ontevreden reizigers (minstens 15 personen aangenomen) | `town_util.tl:479-503` |
-| **Bezorging** | aandeel te late vrachtbezorgingen (zie [Vrachtinkomsten](income.html)) | `town_util.tl:505-519` |
-| **Geluidsoverlast** | geluid in de stad: 65 dB of minder → volle beoordeling, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Vervuiling** | gemiddelde vervuiling per cel van 16 m van het stadsgebied, op de logaritmische schaal van de scripts ("dB", geen geluidsniveau): 60 → vol, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputatie** | terrein bewerken, stadsgebouwen slopen, bomen of rotsen weghalen, mislukte subsidies; elke verbroken hoofdverbinding met een andere stad −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Verkeer** | verstopte straten in de stad; zonder verkeersgegevens sinds 40464 volle score | `town_util.tl:384-396` |
+| **Blijdschap** | aandeel ontevreden reizigers (minstens 15 personen aangenomen) | `town_util.tl:420-444` |
+| **Bezorging** | aandeel te late vrachtbezorgingen (zie [Vrachtinkomsten](income.html)) | `town_util.tl:446-460` |
+| **Geluidsoverlast** | geluid in de stad: 65 dB of minder → volle beoordeling, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Vervuiling** | gemiddelde vervuiling per cel van 16 m van het stadsgebied, op de logaritmische schaal van de scripts ("dB", geen geluidsniveau): 60 → vol, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 De **gevoeligheids**instellingen verschuiven deze grenzen: Reputatie is alleen Uit / Aan, de vijf andere hebben zeven stappen van Uit tot Extreem, met Gemiddeld ×1 (Geluid en Vervuiling gaan bovenaan verder: tot ×3,5 en ×5, tegen ×3 voor de andere); Uit betekent altijd volle beoordeling (`difficulty_util.tl:44-49`).
 
 ## Bevoorrading
 
-- **Reizigers**: lijngebruik van de stad × 2, dus **50 % lijngebruik geeft de volle beoordeling** (`town_util.tl:546-553`).
-- **Vracht**: aanbod ÷ vraag van elk district (woon, commercieel, industrie), al zijn vracht samen; het **beste** district telt, niet het gemiddelde (`town_util.tl:521-543`).
-- Een stad die niets te bevoorraden heeft, telt als volledig bevoorraad. Een stad die van jou geen reizigers en geen vracht krijgt, telt als "geen bezorgingen": groeitempo 0 % (`town_util.tl:565-588`).
+- **Reizigers**: lijngebruik van de stad × 2, dus **50 % lijngebruik geeft de volle beoordeling** (`town_util.tl:487-494`).
+- **Vracht**: aanbod ÷ vraag van elk district (woon, commercieel, industrie), al zijn vracht samen; het **beste** district telt, niet het gemiddelde (`town_util.tl:462-470`).
+- Een stad die niets te bevoorraden heeft, telt als volledig bevoorraad. Een stad die van jou geen reizigers en geen vracht krijgt, telt als "geen bezorgingen": groeitempo 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **Je hebt niet alle inwoners op je lijnen nodig: 50 % lijngebruik geeft al de volle reizigersbeoordeling.**
@@ -98,9 +98,9 @@ De engine berekent het lijngebruik, de verkeerssnelheid, de geluids- en vervuili
 - Het gebouwvenster toont een **Verbruikspercentage**: hoe snel het gebouw zijn vracht verbruikt vergeleken met zijn maximum (`town_building.tl:103-132`).
 - Sinds 40444 maakt het opwaarderen van een straat de voorraden van de gebouwen waaraan het raakt niet meer leeg (officiële release notes: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - XP en betaling komen wanneer een eenheid de voorraad van een gebouw binnenkomt (`town_growth.script.tl:620-642`).
-- Een halte bereikt alleen de gebouwen in haar verzorgingsgebied. Hun voorraden kunnen vol zijn terwijl de stad als geheel nog tekort heeft: dan **blijft** de vracht die niet past **in het voertuig**, tenzij **Alle vracht bij aankomst verplicht lossen** is aangevinkt ("Vracht ook lossen als er geen ruimte is.") (`cargofilter_window.tl:757-763`), wat vernietigt wat niet past (zie [Laad- en lossnelheid](loading.html)).
-- Vracht die aan boord blijft, geeft de melding **Probleem met lossen**: "{vehicle} heeft {cargoCount} stuks vracht niet gelost op de lijn." (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); het typelabel is **Vracht niet gelost** (`cargo_rtc_warning.res.lua:6`).
-- **Vrachtvraag steden** ("Bepaal het maximale aantal vrachtvragen per stad."): 2, 4 of 6, standaard 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). De scripts voegen vrachtbehoeften toe per niveau (zie hierboven) en geven deze waarde door aan de engine.
+- Een halte bereikt alleen de gebouwen in haar verzorgingsgebied. Hun voorraden kunnen vol zijn terwijl de stad als geheel nog tekort heeft: dan **blijft** de vracht die niet past **in het voertuig**, tenzij **Alle vracht bij aankomst verplicht lossen** is aangevinkt ("Vracht ook lossen als er geen ruimte is.") (`cargofilter_window.tl:818-827`), wat vernietigt wat niet past (zie [Laad- en lossnelheid](loading.html)).
+- Vracht die aan boord blijft, geeft de melding **Probleem met lossen**: "{vehicle} heeft {cargoCount} stuks vracht niet gelost op de lijn." (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); het typelabel is **Vracht niet gelost** (`cargo_rtc_warning.res.lua:6`).
+- **Vrachtvraag steden** ("Bepaal het maximale aantal vrachtvragen per stad."): 2, 4 of 6, standaard 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). De scripts voegen vrachtbehoeften toe per niveau (zie hierboven) en geven deze waarde door aan de engine.
 
 ```engine
 Hoe snel een gebouw zijn voorraad verbruikt (consumeFrequency), welk gebouw in een verzorgingsgebied elke eenheid krijgt, wat er gebeurt met vracht die rondgereden wordt en hoe de engine Vrachtvraag steden gebruikt, ligt in de engine.
@@ -109,7 +109,7 @@ Hoe snel een gebouw zijn voorraad verbruikt (consumeFrequency), welk gebouw in e
 ## Kan ik een stad tegenhouden in haar groei?
 
 - In een normaal spel is er **geen instelling** voor een maximale stadsgrootte (`difficulty_util.tl:90-199`).
-- In de **sandboxmodus** heeft het stadsvenster een kaart **Beoogde capaciteit wijk** met **Stedelijke ontwikkeling inschakelen** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Uitgevinkt krijgt de stad geen XP en wordt ze niet van grootte veranderd; het venster toont **Stadsontwikkeling inactief** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- In de **sandboxmodus** heeft het stadsvenster een kaart **Beoogde capaciteit wijk** met **Stedelijke ontwikkeling inschakelen** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Uitgevinkt krijgt de stad geen XP en wordt ze niet van grootte veranderd; het venster toont **Stadsontwikkeling inactief** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Zonder sandbox kan het alleen indirect: een stad groeit alleen door jouw reizigers en vracht, en één beoordeling Zeer slecht houdt haar tegen (zie hierboven).
 
 ## Goed om te weten

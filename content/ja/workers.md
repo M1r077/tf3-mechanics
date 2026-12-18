@@ -4,8 +4,8 @@ summary: 住民がどのように産業で職を得るか、どの労働者が�
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | ブーストに必要な労働者数
 fact: 2 年 | 1 回の到着が数えられる期間
 fact: ×1.5–2.5 | ブースト係数（産業ごとに固定）

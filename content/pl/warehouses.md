@@ -4,8 +4,8 @@ summary: Moduły uniwersalne lub specjalistyczne, co mieści każdy zapas, przyp
 domain: warehouses
 official: gamemanual:infrastructure:warehouses
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 500 | jednostek towaru na moduł, niezależnie od jego typu
 fact: ×2 | szybkość załadunku przy module specjalistycznym, ×1 przy uniwersalnym
 fact: 150 000 / 300 000 | cena modułu uniwersalnego / specjalistycznego
@@ -18,11 +18,11 @@ Magazyn to wejście i zestaw **modułów**. Przechowuje towar między dwiema lin
 
 | Moduł | Zapas | Mieści | Mnożnik załadunku | Źródło |
 |---|---|---|---|---|
-| **Magazyn uniwersalny** | wszystkie moduły uniwersalne dzielą **jeden** zapas | dowolny towar, mieszany | ×1 | `warehouse.script.lua:272-295`, `modules.script.lua:49` |
-| **Magazyn płynów**, **Magazyn towarów sypkich**, **Magazyn towarów niewymiarowych**, **Magazyn produktów** | **jeden zapas na moduł** | jeden rodzaj towaru naraz, ze swojej klasy | ×2 | `warehouse.script.lua:296-314`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
+| **Magazyn uniwersalny** | wszystkie moduły uniwersalne dzielą **jeden** zapas | dowolny towar, mieszany | ×1 | `warehouse.script.lua:274-298`, `modules.script.lua:49` |
+| **Magazyn płynów**, **Magazyn towarów sypkich**, **Magazyn towarów niewymiarowych**, **Magazyn produktów** | **jeden zapas na moduł** | jeden rodzaj towaru naraz, ze swojej klasy | ×2 | `warehouse.script.lua:299-319`, `modules.script.lua:120`, `modules.script.lua:165`, `modules.script.lua:247`, `modules.script.lua:296` |
 
 - Każdy moduł dodaje **500** jednostek (`modules.script.lua:49`, `modules.script.lua:120`). Pięć modułów uniwersalnych tworzy jeden zapas 2 500; pięć modułów płynów tworzy pięć zapasów po 500.
-- Pasażerowie nigdy nie są przechowywani (`warehouse.script.lua:279`, `warehouse.script.lua:304`).
+- Pasażerowie nigdy nie są przechowywani (`warehouse.script.lua:281`, `warehouse.script.lua:307`).
 - Moduł specjalistyczny przyjmuje jeden rodzaj towaru naraz: aby przechowywać ropę naftową i paliwo, potrzebujesz dwóch modułów płynów (oficjalna wiki).
 - ×2 modułu specjalistycznego mnoży się z mnożnikiem peronu: peron do towarów sypkich i moduł towarów sypkich dają ×4. Szczegóły: [Szybkość załadunku i rozładunku](loading.html).
 
@@ -35,17 +35,17 @@ Magazyn to wejście i zestaw **modułów**. Przechowuje towar między dwiema lin
 
 ## Czy magazyn przyspiesza rozładunek?
 
-- **Moduł specjalistyczny**: tak, ×2 dla towaru, który przyjmuje. Podpowiedź załadunku pojazdu pokazuje „Specjalistyczny magazyn: +100 %” (`cargo_react_util.tl:51-54`).
-- **Moduł uniwersalny**: nie. Jego zapas jest tworzony z ×1; ×2, którego żąda moduł, jest pomijane (`warehouse.script.lua:284`, `warehouse.script.lua:288-289`).
+- **Moduł specjalistyczny**: tak, ×2 dla towaru, który przyjmuje. Podpowiedź załadunku pojazdu pokazuje „Specjalistyczny magazyn: +100 %” (`cargo_react_util.tl:52-55`).
+- **Moduł uniwersalny**: nie. Jego zapas jest tworzony z ×1; ×2, którego żąda moduł, jest pomijane (`warehouse.script.lua:286`, `warehouse.script.lua:291-292`).
 - Gdy część towaru trafia do magazynu, a część do zakładu, pojazd obsługuje je po kolei, więc szybkość zmienia się podczas jednego postoju (zmierzone w grze, patrz [Szybkość załadunku i rozładunku](loading.html)).
 
 ## Sekcja Zapasy
 
-- Jeden wiersz na zapas: przyjmowany towar, ilość i po najechaniu kursorem **Średni pozostały czas dostawy** (`entity_window_util.tl:408-410`).
-- **Przypnij rodzaj towaru**: przy module specjalistycznym kliknij ikonę towaru. Gra przebudowuje magazyn z tym modułem zarezerwowanym dla tego towaru (`entity_window_util.tl:339-367`, `warehouse.script.lua:308`). Usunięcie lub zastąpienie modułu kasuje przypięcie (`warehouse.script.lua:403-405`).
-- **Porzuć cały ładunek**: od razu opróżnia ten wiersz (`entity_window_util.tl:423-434`). Towar przepada.
-- Obu przycisków brakuje tylko w magazynie należącym do innego gracza; twoje magazyny i magazyny bez właściciela je mają (`warehouse_eow.script.tl:127-137`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:83-86`).
-- Wykres **Statystyki** pokazuje **Przybywa** (rozładowane) i **Wyjeżdża** (załadowane) na rok (`warehouse_eow.script.tl:159-160`).
+- Jeden wiersz na zapas: przyjmowany towar, ilość i po najechaniu kursorem **Średni pozostały czas dostawy** (`entity_window_util.tl:409-411`).
+- **Przypnij rodzaj towaru**: przy module specjalistycznym kliknij ikonę towaru. Gra przebudowuje magazyn z tym modułem zarezerwowanym dla tego towaru (`entity_window_util.tl:340-368`, `warehouse.script.lua:311`). Usunięcie lub zastąpienie modułu kasuje przypięcie (`warehouse.script.lua:411-413`).
+- **Porzuć cały ładunek**: od razu opróżnia ten wiersz (`entity_window_util.tl:424-435`). Towar przepada.
+- Obu przycisków brakuje tylko w magazynie należącym do innego gracza; twoje magazyny i magazyny bez właściciela je mają (`warehouse_eow.script.tl:138-148`, `gui/entity_window/warehouse/warehouse.tl:38`, `entity_util.tl:92-95`).
+- Wykres **Statystyki** pokazuje **Przybywa** (rozładowane) i **Wyjeżdża** (załadowane) na rok (`warehouse_eow.script.tl:170-171`).
 
 ## Koszty i zanieczyszczenie
 
@@ -56,12 +56,12 @@ Magazyn to wejście i zestaw **modułów**. Przechowuje towar między dwiema lin
 | Hałas | 20 | 20 | `wh_universal.module.lua:33`, `wh_liquid.module.lua:37` |
 | Zanieczyszczenie | 25 | 50 | `wh_universal.module.lua:34`, `wh_liquid.module.lua:38` |
 
-- Magazyn dodaje własne zanieczyszczenie: **25** lub **50**, gdy tylko zostanie zbudowany jeden moduł specjalistyczny (`warehouse.script.lua:327`, `warehouse.script.lua:338-345`).
-- Menu budowy ma jedną pozycję na klasę i epokę (od 1900, 1940 i 1980) (`warehouses/warehouse.tl:3-5`); późniejsze epoki pokazują ×3 i ×9 (`warehouses/warehouse.tl:48`, `warehouses/warehouse.tl:75-76`), a utrzymanie magazynów rośnie też z rokiem. Szczegóły: [Koszty, utrzymanie i kredyty](costs.html).
+- Magazyn dodaje własne zanieczyszczenie: **25** lub **50**, gdy tylko zostanie zbudowany jeden moduł specjalistyczny (`warehouse.script.lua:331`, `warehouse.script.lua:342-349`).
+- Menu budowy ma jedną pozycję na klasę i epokę (od 1900, 1940 i 1980) (`warehouses/warehouse.tl:3-5`); późniejsze epoki pokazują ×3 i ×9 (`warehouses/warehouse.tl:49`, `warehouses/warehouse.tl:76-77`), a utrzymanie magazynów rośnie też z rokiem. Szczegóły: [Koszty, utrzymanie i kredyty](costs.html).
 - Moduły towarów sypkich, towarów niewymiarowych i produktów kosztują tyle samo co moduły płynów (`wh_bulk.module.lua:22-23`, `wh_flatbed.module.lua:22-23`, `wh_goods.module.lua:18-19`).
 
 ```engine
-Skrypty podają dwa poziomy emisji, drugi dwa razy wyższy od pierwszego (`warehouse.script.lua:342-343`); magazyn przechodzi od pierwszego do drugiego w miarę zapełniania zapasów, pełne zapasy = dwa razy (`emissions.script.tl:237-249`). Cenę faktycznie pobieraną za moduły liczy silnik.
+Skrypty podają dwa poziomy emisji, drugi dwa razy wyższy od pierwszego (`warehouse.script.lua:346-347`); magazyn przechodzi od pierwszego do drugiego w miarę zapełniania zapasów, pełne zapasy = dwa razy (`emissions.script.tl:259-271`). Cenę faktycznie pobieraną za moduły liczy silnik.
 ```
 
 ## Czego magazyn nie robi
@@ -69,7 +69,7 @@ Skrypty podają dwa poziomy emisji, drugi dwa razy wyższy od pierwszego (`wareh
 - **Nic nie płaci.** Rozładunek w magazynie nie daje przychodu; towar jest opłacany raz, gdy dotrze do odbiorcy, za odległość w linii prostej od swojego źródła (zmierzone w grze, patrz [Przychód z towarów i czas dostawy](income.html)).
 - **Nie zaopatruje miast ani zakładów** w pobliżu: biorą one towar tylko z pojazdów (oficjalna wiki).
 - **Nie jest celem dla automatycznej konfiguracji linii**, która szuka tylko producentów i odbiorców; ale przystanek obok magazynu, który przechowuje dany towar, zostawia ten towar poza listą Ładunek, więc pociągi go tam rozładowują (patrz [Szybkość załadunku i rozładunku](loading.html)).
-- **Nie potrzebuje drogi.** Wejście przyciąga się do ulicy, ale towar przemieszcza się tylko przez obszary obsługi stacji (`warehouse.script.lua:386-389`, oficjalna wiki). Okno magazynu pokazuje jego obszar obsługi (`gui/entity_window/warehouse/warehouse.tl:88-96`).
+- **Nie potrzebuje drogi.** Wejście przyciąga się do ulicy, ale towar przemieszcza się tylko przez obszary obsługi stacji (`warehouse.script.lua:394-397`, oficjalna wiki). Okno magazynu pokazuje jego obszar obsługi (`gui/entity_window/warehouse/warehouse.tl:88-96`).
 
 ```engine
 Dokąd trafia rozładowany towar i czy licznik czasu dostawy przechowywanego towaru się zatrzymuje, decyduje silnik. Żaden skrypt nie zatrzymuje licznika: oficjalna wiki mówi, że moduły specjalistyczne to robią, a uniwersalny nie.

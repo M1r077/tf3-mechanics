@@ -4,8 +4,8 @@ summary: Qué hace que un vehículo cargue rápido o despacio en una parada: el 
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | sección de andén especializada
 fact: ×0,25 | sección incorrecta o tren demasiado largo
 fact: ×4 | mejor caso: andén y almacén especializados
@@ -31,12 +31,12 @@ Para el juego, un andén no es una fila de módulos: es una **lista de secciones
 |---|---|---|
 | en una sección de su clase (vagones a granel, sección a granel) | **×2** | `modular_station.script.lua:1042` |
 | en una sección universal | ×1 | `modular_station.script.lua:1042` |
-| sin ninguna sección de su clase en el andén | **×0,25** (constante del tooltip de carga; el factor en sí lo aplica el motor) | `cargo_react_util.tl:60` |
-| más allá de la longitud del andén (tren demasiado largo) | **×0,25** (constante del tooltip de carga; el factor en sí lo aplica el motor) | `cargo_react_util.tl:61` |
+| sin ninguna sección de su clase en el andén | **×0,25** (constante del tooltip de carga; el factor en sí lo aplica el motor) | `cargo_react_util.tl:61` |
+| más allá de la longitud del andén (tren demasiado largo) | **×0,25** (constante del tooltip de carga; el factor en sí lo aplica el motor) | `cargo_react_util.tl:62` |
 
-- El factor es una **mezcla según la proporción del tren**: si 3/4 de los vagones coinciden y 1/4 no, el factor es ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:63-70`, el mismo reparto que el juego muestra como "Terminal parcialmente especializada").
+- El factor es una **mezcla según la proporción del tren**: si 3/4 de los vagones coinciden y 1/4 no, el factor es ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:64-71`, el mismo reparto que el juego muestra como "Terminal parcialmente especializada").
 - **Dónde** se detienen los vagones en el andén no importa, solo cuentan las longitudes sumadas (medido en el juego).
-- Carretera: las terminales de camiones especializadas dan ×2 (`modular_terminal.script.lua:2956`); las pequeñas paradas de calle son siempre ×1 (`small_stops.script.lua:19`).
+- Carretera: las terminales de camiones especializadas dan ×2 (`modular_terminal.script.lua:2957`); las pequeñas paradas de calle son siempre ×1 (`small_stops.script.lua:19`).
 - Los andenes de pasajeros son ×1.
 
 ## 3. El factor de las existencias
@@ -45,12 +45,12 @@ Al descargar, cada unidad va a un receptor: un módulo de almacén, una industri
 
 | Receptor | Factor | Fuente |
 |---|---|---|
-| módulo de almacén **especializado** (líquidos, a granel, de plataforma, mercancías) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| almacén **universal** | ×1 | `warehouse.script.lua:272-285` |
+| módulo de almacén **especializado** (líquidos, a granel, de plataforma, mercancías) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| almacén **universal** | ×1 | `warehouse.script.lua:274-288` |
 | industria | ×1 | medido en el juego |
 
 - Todo módulo de almacén pide ×2, pero los módulos universales solo añaden capacidad a **unas existencias universales compartidas**, que se crean con ×1. Solo los módulos especializados tienen existencias propias con ×2.
-- La descripción emergente del juego llama a este factor "Almacén especializado: +100 %" (`cargo_react_util.tl:51-54`).
+- La descripción emergente del juego llama a este factor "Almacén especializado: +100 %" (`cargo_react_util.tl:52-55`).
 - Durante una misma descarga el juego atiende a los receptores **por turnos**, así que la velocidad cambia mientras el tren descarga cuando parte del cargamento va a un almacén y parte a una industria (medido en el juego).
 
 ```engine
@@ -59,8 +59,8 @@ Qué receptor recibe cada unidad, y la multiplicación final, se deciden en el m
 
 ## Lo que muestra el juego
 
-- El indicador de carga aparece como **acelerado** por encima de ×1,5 y como **ralentizado** por debajo de ×0,75 (`cargo_react_util.tl:119-122`).
-- Pasa el ratón por encima: la descripción emergente enumera "Terminal especializada", "Las especializaciones no coinciden", "Terminal demasiado corta" y "Almacén especializado", cada una con su porcentaje (`cargo_react_util.tl:76-99`).
+- El indicador de carga aparece como **acelerado** por encima de ×1,5 y como **ralentizado** por debajo de ×0,75 (`cargo_react_util.tl:120-123`).
+- Pasa el ratón por encima: la descripción emergente enumera "Terminal especializada", "Las especializaciones no coinciden", "Terminal demasiado corta" y "Almacén especializado", cada una con su porcentaje (`cargo_react_util.tl:77-100`).
 
 ## Ejemplo
 
@@ -88,20 +88,18 @@ Cada parada de una línea tiene una lista **Carga**, en la ventana "Filtro de ca
 
 | Opción de "Filtro de cargamento" | Qué hace | Fuente |
 |---|---|---|
-| "Forzar la descarga de todo el cargamento al llegar" | tooltip: "Descargar el cargamento aunque las existencias estén llenas"; el cargamento que no cabe se destruye: el juego indica la estación como destino, y una estación nunca consume cargamento (medido en el juego). Desactivada en una parada nueva. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| "Destruir el cargamento al llegar cuando cambie la configuración" | descarga o destruye el cargamento a bordo cuando en esta parada espera carga para otra configuración de carga del vehículo; cuál de las dos cosas pasa lo decide el motor | `cargofilter_window.tl:767` |
-| "Sustituir por cargamento nuevo si hay disponibilidad" | destruye el cargamento que volvió a la parada donde se cargó, cuando espera cargamento más nuevo del mismo tipo | `cargofilter_window.tl:778` |
-
-- Con la primera opción desactivada, el icono del cargamento muestra "≤" y la descripción emergente "Descargar si no se ha alcanzado el límite de existencias" (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| "Forzar la descarga de todo el cargamento al llegar" | tooltip: "Descargar el cargamento aunque las existencias estén llenas"; el cargamento que no cabe se destruye: el juego indica la estación como destino, y una estación nunca consume cargamento (medido en el juego). Desactivada en una parada nueva. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| "Destruir el cargamento al llegar cuando cambie la configuración" | descarga o destruye el cargamento a bordo cuando en esta parada espera carga para otra configuración de carga del vehículo; cuál de las dos cosas pasa lo decide el motor | `cargofilter_window.tl:830` |
+| "Sustituir por cargamento nuevo si hay disponibilidad" | destruye el cargamento que volvió a la parada donde se cargó, cuando espera cargamento más nuevo del mismo tipo | `cargofilter_window.tl:841` |
 
 ## Varios cargamentos en una línea
 
-- La lista **Carga** de una parada es un sí/no por tipo de cargamento, **sin orden**: el jugador no puede decidir qué cargamento se carga primero. Los iconos solo se dibujan en el orden de cargamentos del juego (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- La lista **Carga** de una parada es un sí/no por tipo de cargamento, **sin orden**: el jugador no puede decidir qué cargamento se carga primero. Los iconos solo se dibujan en el orden de cargamentos del juego (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - Un vagón o camión que admite varios cargamentos tiene, por compartimento, varias **configuraciones de carga**; la capacidad del compartimento es la mayor de ellas, no su suma (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). Por eso lleva solo una de ellas a la vez.
-- Los vehículos nuevos tienen activada la elección automática de configuración en cada compartimento (`vehicle_react_util.tl:339`), y el juego no tiene ninguna ventana para elegir a mano el cargamento de un vehículo.
-- Pasajeros y cargamento pueden compartir una línea: los scripts nunca rechazan cargamento en una parada porque también admita pasajeros (`line_util.tl:1383-1388`). El cargamento solo se quita de una parada cuya terminal no puede cargar ni descargar cargamento (`line_util.tl:556-561`).
+- Los vehículos nuevos tienen activada la elección automática de configuración en cada compartimento (`vehicle_react_util.tl:340`), y el juego no tiene ninguna ventana para elegir a mano el cargamento de un vehículo.
+- Pasajeros y cargamento pueden compartir una línea: los scripts nunca rechazan cargamento en una parada porque también admita pasajeros (`line_util.tl:1639-1644`). El cargamento solo se quita de una parada cuya terminal no puede cargar ni descargar cargamento (`line_util.tl:633-659`).
 - Con varios cargamentos, **Capacidad máxima (cualquiera)** y **Capacidad máxima (todo)** se comportan de forma distinta: ver [Ajustes de salida: capacidad máxima, nivel de llenado y tiempos de parada](departure.html).
-- Cuando la configuración no encaja, la línea muestra **Algunas configuraciones de tipos de carga de esta línea entran en conflicto**, por ejemplo "Ningún vehículo de la línea puede transportar parte del cargamento configurado para su carga." (`line_warning.script.tl:10-36`).
+- Cuando la configuración no encaja, el juego muestra una notificación **Line Issue**, por ejemplo "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (ningún vehículo de la línea puede transportar ese cargamento) (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 El orden en que se cargan varios cargamentos, cómo se reparten unas existencias compartidas entre los vehículos que esperan y cómo elige un vehículo su configuración de carga lo decide el motor.
@@ -109,12 +107,12 @@ El orden en que se cargan varios cargamentos, cómo se reparten unas existencias
 
 ## La configuración automática
 
-Mientras nadie haya guardado un cambio en la ventana "Filtro de cargamento" de una parada, lo que la desactiva para siempre en esa línea (`line_util.tl:497-500`, `cargofilter_window.tl:438`), el juego rellena él mismo las listas Carga cada vez que se crea la línea, se añade o quita una parada, se reordenan las paradas o se añade un punto de paso (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Mover una parada a otra estación o andén, y quitar o mover un punto de paso, no la ejecutan (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+Mientras nadie haya guardado un cambio en la ventana "Filtro de cargamento" de una parada, lo que la desactiva para siempre en esa línea (`line_util.tl:956-959`, `cargofilter_window.tl:530`), el juego rellena él mismo las listas Carga cada vez que se crea la línea, se añade o quita una parada, se reordenan las paradas o se añade un punto de paso (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Mover una parada a otra estación o andén, y quitar o mover un punto de paso, no la ejecutan (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- Empieza de nuevo con listas vacías, con pasajeros en las estaciones de pasajeros (`line_util.tl:544-590`).
-- Busca productores y consumidores solo entre industrias y edificios de la ciudad: los almacenes no cuentan (`cargo_util.tl:518-526`).
-- Pone un cargamento en la lista Carga de una parada cuando hace falta más adelante y nada en la parada lo acepta. Un almacén cuenta como si aceptara todo lo que almacena (`line_util.tl:678-695`): en una parada junto a un almacén que guarda ese cargamento, el cargamento queda fuera de la lista y el tren lo descarga allí.
-- En cuanto se cambia un filtro a mano, la línea queda marcada como personalizada (`cargofilter_window.tl:438`) y la configuración automática ya no la toca nunca, ni siquiera cuando después se añaden paradas (`line_util.tl:498`).
+- Empieza de nuevo con listas vacías. Los pasajeros solo se mantienen si al menos 2 paradas aceptan pasajeros y la línea une de verdad a personas: una parada con área de captación, o viviendas en un lado y lugares de trabajo en otro (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Productores y consumidores son las industrias y los edificios urbanos. Un almacén solo entra donde falta uno: es la **fuente** de un cargamento que un consumidor de la línea necesita pero que nada en la línea produce, y el **destino** de un cargamento producido en la línea que nada en la línea consume (`line_util.tl:753-786`). Cuando un módulo especializado no tiene huecos libres para ambos, sale primero el cargamento de refuerzo y luego el destino (`line_util.tl:842-865`).
+- Una parada carga un cargamento cuando otra parada de la línea lo acepta, y el cargamento sigue en la lista de carga de las paradas siguientes hasta la primera que lo acepta, así que no se descarga por el camino (`line_util.tl:893-911`, `line_util.tl:926-954`). Un almacén en el trayecto ya no atrapa el cargamento destinado a una industria más adelante. Si nada encaja, cada parada carga lo que produce (`line_util.tl:913-924`).
+- En cuanto se cambia un filtro a mano, la línea queda marcada como personalizada (`cargofilter_window.tl:530`) y la configuración automática ya no la toca nunca, ni siquiera cuando después se añaden paradas (`line_util.tl:957`).
 
 ```engine
 Los scripts solo escriben las listas Carga; la descarga en sí la hace el motor. La regla anterior (lo que no está en la lista se descarga en cualquier existencia que lo acepte) se observó en el juego con [Platform Details](https://mod.io/g/transportfever3/m/platform-details), noviembre de 2026.

@@ -4,8 +4,8 @@ summary: 单跑道机场还是双跑道机场，哪种飞机在哪里降落，�
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | 飞机尺寸：小型与大型
 fact: 1950 | 第一个双跑道机场，也是第一批直升机
 fact: 1980 | 第二条跑道

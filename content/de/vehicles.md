@@ -4,8 +4,8 @@ summary: Was die Fahrzeugwerte bedeuten, wie Zustand und Alter funktionieren, wa
 domain: vehicles
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 5 | Zustandsstufen, von Sehr schlecht bis Sehr gut, je 20 %
 fact: 20 % | Zustand, der die Warnung Fahrzeugzustand auslöst
 fact: 6 × | die jährlichen Grund-Betriebskosten: der Preis eines Fahrzeugs
@@ -17,7 +17,7 @@ Jedes Fahrzeug hat feste Werte (Geschwindigkeit, Kapazität, Ladegeschwindigkeit
 ## Die Werte im Fahrzeugkatalog
 
 - Der Katalog zeigt jeden Wert als Balken. Der Balken nutzt eine feste Skala je Verkehrsträger, die sich mit dem Jahr ändert (zum Beispiel Ladegeschwindigkeit von Schiffen: 10 bis 45 ab 2003). Er vergleicht das Fahrzeug nicht mit anderen Fahrzeugen (`vehicle_util.tl:210-245`, `vehicle_util.tl:259-268`).
-- Bei einem Zug zeigt der Katalog die **höchste** Ladegeschwindigkeit aller seiner Teile (`vehicle_store_util.tl:333`).
+- Bei einem Zug zeigt der Katalog die **höchste** Ladegeschwindigkeit aller seiner Teile (`vehicle_store_util.tl:348`).
 - Ein Fahrzeug, dessen Datei keine Ladegeschwindigkeit, keinen Lärm, keine Verschmutzung oder keinen Komfort festlegt, erhält einen aus seinen anderen Werten berechneten Wert (Jahr, Geschwindigkeit, Leistung, Gewicht, Größe) (`model_metadata_util.lua:395-417`, `vehicle_metadata_util.lua:233-256`). Die berechnete Ladegeschwindigkeit wird auf 0,5 gerundet und ist nie kleiner als 1 (`vehicle_metadata_util.lua:267-269`).
 
 ## Welches Fahrzeug lädt am schnellsten?
@@ -50,14 +50,14 @@ Wie Ladegeschwindigkeit des Fahrzeugs, Ladefaktor der Fracht sowie Bahnsteig- un
 | bis 20 % | **Sehr schlecht** | `vehicle_util.tl:159-172` |
 
 - Der Zustand eines Zuges ist der **Durchschnitt** aller seiner Wagen und Lokomotiven (`vehicle_util.tl:285-295`).
-- Ein abgenutztes Fahrzeug verliert Höchstgeschwindigkeit, Leistung und Komfort und gewinnt Lärm, Verschmutzung und Betriebskosten (`vehicle_store_util.tl:236-258`). Wie viel und ab welchem Zustand, sind Werte der Engine. Das Fahrzeugfenster listet diese Abzüge unter **Zustand**.
-- Wie stark diese Abzüge sind, legt **Fahrzeugwartungseffekt** fest (Keine, Niedrig, Mittel, Hoch, Sehr hoch); bei Keine hat der Zustand keine Wirkung (`difficulty_util.tl:42`, `mod.script.tl:242-246`, `vehicle_store_util.tl:166-168`, `vehicle_store_util.tl:216-228`). Details: [Kosten, Unterhalt und Darlehen](costs.html).
-- Bei einem Zug mit Lokomotive ist der rote Teil des **Komfort**-Balkens nicht nur Verschleiß. Der Komfort des Zuges ist der niedrigste Komfort der Teile mit Sitzplätzen, der Komfort nach Verschleiß aber der Durchschnitt **aller** Teile, und die Lokomotive zählt als 0. 1 Lokomotive und 2 Wagen zeigen daher höchstens 2/3 des Komforts, auch neu. Das zeigt sich nur, wenn die Zustandsstrafen aktiv sind (Einstellung oben) (`vehicle_store_util.tl:299-307`, `vehicle_store_util.tl:369-371`, `vehicle_eow.script.tl:459-460`).
-- Bei **20 %** oder weniger erhältst du die Warnung **Fahrzeugzustand**. Sie bleibt, bis das Fahrzeug wieder über **30 %** liegt (`notifications.script.tl:310-318`).
-- Ein geklontes Fahrzeug ist ein Neukauf: Zustand 100 %, neues Kaufdatum (`manager_window.tl:8744-8748`).
+- Ein abgenutztes Fahrzeug verliert Höchstgeschwindigkeit, Leistung und Komfort und gewinnt Lärm, Verschmutzung und Betriebskosten (`vehicle_store_util.tl:248-270`). Wie viel und ab welchem Zustand, sind Werte der Engine. Das Fahrzeugfenster listet diese Abzüge unter **Zustand**.
+- Wie stark diese Abzüge sind, legt **Fahrzeugwartungseffekt** fest (Keine, Niedrig, Mittel, Hoch, Sehr hoch); bei Keine hat der Zustand keine Wirkung (`difficulty_util.tl:42`, `mod.script.tl:256-260`, `vehicle_store_util.tl:178-180`, `vehicle_store_util.tl:228-240`). Details: [Kosten, Unterhalt und Darlehen](costs.html).
+- Bei einem Zug nutzt der **Komfort**-Balken nach Verschleiß den niedrigsten Komfort der Teile mit Sitzplätzen, wie bei einem neuen Zug; die Lok senkt ihn nicht. Vor 40464 zählte die Lok in einem Durchschnitt als 0, sodass 1 Lok und 2 Wagen höchstens 2/3 des Komforts zeigten (`vehicle_store_util.tl:311-322`, `vehicle_eow.script.tl:459-460`).
+- Bei **20 %** oder weniger erhältst du die Warnung **Fahrzeugzustand**. Sie bleibt, bis das Fahrzeug wieder über **30 %** liegt (`notifications.script.tl:309-317`).
+- Ein geklontes Fahrzeug ist ein Neukauf: Zustand 100 %, neues Kaufdatum (`manager_window.tl:8776-8780`).
 
 ```engine
-Wie schnell der Zustand sinkt, wie viel ein Besuch in einer Wartungsstation wiederherstellt und wie groß jeder Abzug ist (getMaintenanceTopSpeedPenalty und die anderen), sind Engine-Werte. Jedes Fahrzeugmodell kann außerdem pro Stufe einen eigenen Abzug der Höchstgeschwindigkeit festlegen (`vehicle_store_util.tl:250-253`).
+Wie schnell der Zustand sinkt, wie viel ein Besuch in einer Wartungsstation wiederherstellt und wie groß jeder Abzug ist (getMaintenanceTopSpeedPenalty und die anderen), sind Engine-Werte. Jedes Fahrzeugmodell kann außerdem pro Stufe einen eigenen Abzug der Höchstgeschwindigkeit festlegen (`vehicle_store_util.tl:262-265`).
 ```
 
 ## Depots und Wartungsstationen
@@ -66,17 +66,17 @@ Fahrzeuge werden von einem nahen Depot oder einer nahen Wartungsstation gewartet
 
 | Gebäude | Wartungspool | Radius | Abgestellte Fahrzeuge | Source |
 |---|---|---|---|---|
-| Zugdepot | 6 | 800 m | 5 | `rail_depot.script.lua:341-349` |
-| Zug-Wartungsstation | 12 | 800 m | – | `rail_maint_station.script.lua:151-157` |
+| Zugdepot | 6 | 800 m | 5 | `rail_depot.script.lua:545-553` |
+| Zug-Wartungsstation | 12 | 800 m | – | `rail_maint_station.script.lua:221-227` |
 | Straßendepot, Straßenbahndepot | 12 | 400 m | 10 / 8 | `road_depot.script.lua:189-198`, `tram_depot.script.lua:217-226` |
-| Straßen-Wartungsstation | 16 | 600 m | – | `road_maint_station.script.lua:234-240` |
-| Schiffsdepot | 8 | 1000 m | 5 | `water_depot.script.lua:370-379` |
-| Schiffs-Wartungsstation | 12 | 1400 m | – | `water_maint_station.script.lua:256-262` |
-| Hangar eines Flugfelds oder Flughafens | 16 | 550 m | 5 | `af_hangar.module.lua:272-280`, `ap_hangar.module.lua:455-463` |
+| Straßen-Wartungsstation | 16 | 600 m | – | `road_maint_station.script.lua:362-368` |
+| Schiffsdepot | 8 | 1000 m | 5 | `water_depot.script.lua:563-572` |
+| Schiffs-Wartungsstation | 12 | 1400 m | – | `water_maint_station.script.lua:431-437` |
+| Hangar eines Flugfelds oder Flughafens | 16 | 550 m | 5 | `af_hangar.module.lua:468-476`, `ap_hangar.module.lua:455-463` |
 | Heliport | 4 | 800 m | 5 | `heliport.script.lua:300-309` |
 
-- Das Gebäudefenster zeigt „belegt / Pool“ (zum Beispiel 14 / 12) und die Liste der bedienten Fahrzeuge mit ihrem Zustand (`entity_window_util.tl:2010-2039`, `maintenance_station_eow.script.tl:188-215`).
-- Ein vollerer Pool macht das Gebäude lauter und schmutziger: Die Emissionen steigen mit dem belegten Anteil des Pools (`emissions.script.tl:223-234`).
+- Das Gebäudefenster zeigt „belegt / Pool“ (zum Beispiel 14 / 12) und die Liste der bedienten Fahrzeuge mit ihrem Zustand (`entity_window_util.tl:1985-2014`, `maintenance_station_eow.script.tl:188-215`).
+- Ein vollerer Pool macht das Gebäude lauter und schmutziger: Die Emissionen steigen mit dem belegten Anteil des Pools (`emissions.script.tl:245-256`).
 - Eine Zug-Wartungsstation bedient doppelt so viele Züge wie ein Zugdepot: 12 gegen 6.
 - Wartungsstationen können keine Fahrzeuge kaufen oder abstellen, haben aber oft einen größeren Radius als das Depot: 600 m gegen 400 m auf der Straße, 1400 m gegen 1000 m bei Schiffen. Straßenbahnen werden vom Straßenbahndepot und von der Straßen-Wartungsstation gewartet; das Straßendepot wartet keine Straßenbahnen (`tram_depot.script.lua:209`, `tram_depot.script.lua:226`).
 - Das offizielle Wiki empfiehlt Wegpunkte, um Fahrzeuge an einem Wartungsgebäude vorbeizuschicken.
@@ -89,7 +89,7 @@ Welcher Station ein Fahrzeug zugeordnet wird, was passiert, wenn mehr Fahrzeuge 
 
 - Fahrzeuge des Grundspiels haben keinen festen Preis: Die Betriebskosten ergeben sich aus Geschwindigkeit und Kapazität, und der Preis beträgt das **6-Fache** der jährlichen Grund-Betriebskosten, vor den Einstellungen Fahrzeugkosten und Fahrzeugwartung (`model_metadata_util.lua:548-549`). Genau 6 Jahre Betriebskosten sind es nur, wenn beide Einstellungen gleich sind. Vollständige Formel: [Kosten, Unterhalt und Darlehen](costs.html).
 - **Fahrzeugkosten** skaliert die Preise von 50 % bis 150 % (`post_run_util.tl:54-81`), und **Fahrzeugwartung** skaliert die Betriebskosten genauso. Im Spiel gemessen an den 921 Fahrzeugen eines Spielstands, geladen mit 75 %, 100 % und 125 %: Die Betriebskosten folgen dem Regler (Median ×0,75 und ×1,25; Fahrzeuge, deren Zustand sich zwischen den Ladevorgängen änderte, weichen etwas ab).
-- Ein Fahrzeug in schlechtem Zustand zahlt zusätzlich zum Grundwert höhere Betriebskosten (`vehicle_store_util.tl:256-259`).
+- Ein Fahrzeug in schlechtem Zustand zahlt zusätzlich zum Grundwert höhere Betriebskosten (`vehicle_store_util.tl:268-271`).
 
 ## Alter und Lebensdauer
 
@@ -105,7 +105,7 @@ Was das Erreichen der Lebensdauer ändert (zum Beispiel schnellerer Zustandsverl
 1. **Der Zustand bleibt niedrig**, obwohl eine Wartungsstation in der Nähe ist: Das Fahrzeug verliert Geschwindigkeit und zahlt höhere Betriebskosten. Prüfe zuerst den Pool der Station: Er ist vielleicht voll.
 2. **Lebensdauer erreicht** im Tooltip von Alter: Das Modell hat seine geplante Lebensdauer überschritten.
 3. **Es gibt ein besseres Modell**: Schnellere oder größere Fahrzeuge kosten mehr im Betrieb, transportieren aber mehr (der Preis folgt Geschwindigkeit × Kapazität).
-4. Nutze **Fahrzeuge ersetzen** im Linienmanager. Es öffnet den Katalog mit einem Vergleich zum aktuellen Fahrzeug (`vehicle_store_window.tl:4997-5032`, `vehicle_store_window.tl:2678`).
+4. Nutze **Fahrzeuge ersetzen** im Linienmanager. Es öffnet den Katalog mit einem Vergleich zum aktuellen Fahrzeug (`vehicle_store_window.tl:5123-5158`, `vehicle_store_window.tl:2680`).
 
 ```tip scripts
 **Fahrzeuge bleiben neben einem Depot in schlechtem Zustand? Öffne sein Fenster und prüfe „belegt / Pool“.** Ein Zugdepot bedient 6 Züge, eine Zug-Wartungsstation 12. Was die Engine mit Fahrzeugen über dem Pool macht, steht nicht in den Skripten; ein zweites Gebäude ist die sichere Lösung.

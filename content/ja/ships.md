@@ -4,8 +4,8 @@ summary: 小型船と大型船、どの港がどの船を受け入れるか、�
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | 船のサイズ：小型と大型
 fact: 1, 2, 4 | 港 1 つあたりのターミナル数
 fact: 27 | 基本ゲームの船舶数

@@ -4,8 +4,8 @@ summary: 会社のランクを上げるもの、各ランクで解放される�
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | 会社のランク、ジュニアからタイクーンまで
 fact: ×12.5 | ランク 15 に必要な世界人口（開始時との比較）
 fact: ×0.75 | インフレ「普通」でのランク 15 の収入
@@ -16,7 +16,7 @@ fact: 0 | 人口が減っても失うランク
 
 ## ランクを上げるもの
 
-- ゲームは**開始時の世界人口**、つまりすべての町の住民数を記憶する（`company.script.tl:392-396`、`company_util.tl:365-371`）。
+- ゲームは**開始時の世界人口**、つまりすべての町の住民数を記憶する（`company.script.tl:393-397`、`company_util.tl:365-371`）。
 - そして、これまでに達した**最大**の世界人口をその開始値と比べる（`company_growth.script.tl:25-27`）。この値は上がるだけなので、町が縮んでもランクを失うことはない。
 - ランク 1 は開始値で、ランク 15 はその約 **12.5 倍**で到達する（`company_progression_util.tl:6-14`、`company_progression_util.tl:95-120`、`town_growth_function.tl:13-20`）。
 - キャンペーンのミッションとマップエディターにはランクがない（`company_growth.script.tl:74-79`）。
@@ -61,13 +61,14 @@ fact: 0 | 人口が減っても失うランク
 
 | インフレ | ランク 15 の収入 | ソース |
 |---|---|---|
-| なし | ×1（変化なし） | `difficulty_util.tl:50`、`mod.script.tl:695-698` |
+| なし | ×1（変化なし） | `difficulty_util.tl:50`、`mod.script.tl:713-720` |
 | 低い | ×0.9 | |
 | 普通 | ×0.75 | |
-| 高い | ×0.6 | |
-| とても高い | ×0.5 | |
+| 高い | ×0.675 | |
+| とても高い | ×0.6 | |
 
 - 「普通」では、ランクごとに収入の約 1.8 % を失う。ランク 3 で ×0.96、ランク 8 で ×0.875、ランク 15 で ×0.75。
+- **40464 以降**、高は ×0.675、非常に高は ×0.6。それ以前に作成したゲームは従来の ×0.6 と ×0.5 のまま (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`)。
 - インフレはどのコストも上げない。コストは暦の年に従う（[コスト、維持費とローン](costs.html)を参照）。
 - ランクが高いと、新しい助成金の提案も少なくなる（[助成金](subsidies.html)を参照）。
 
@@ -77,14 +78,14 @@ fact: 0 | 人口が減っても失うランク
 
 - 許可はランクを通じて**加算される**。ランク 3 で 1、ランク 5 で 1 を与える特典は、ランク 5 から 2 つ使える（`company_util.tl:51-56`）。
 - 建物は解体すると許可を返す。ゲームは立っているものを数える（`company_util.tl:143-163`、`company_util.tl:203-206`）。
-- 資源調査、マーケティングキャンペーン、緑化は開始時に許可を使い切る（`company.script.tl:416-423`、`company.script.tl:459-462`、`company.script.tl:496-500`）。そのあと建設メニューには**使用済**または**クールダウン**が表示される（`company_util.tl:207-226`）。
-- **マーケティング**の許可は、各キャンペーンの **5 年**後に戻る（`marketing.res.lua:6-7`、`company.script.tl:66-94`）。
+- 資源調査、マーケティングキャンペーン、緑化は開始時に許可を使い切る（`company.script.tl:417-424`、`company.script.tl:460-463`、`company.script.tl:495-499`）。そのあと建設メニューには**使用済**または**クールダウン**が表示される（`company_util.tl:207-226`）。
+- **マーケティング**の許可は、各キャンペーンの **5 年**後に戻る（`marketing.res.lua:6-7`、`company.script.tl:67-95`）。
 
 | 特典 | 許可 | ソース |
 |---|---|---|
 | 本社 | ランク 1 で 1 | `hq.res.lua:6` |
 | マーケティングキャンペーン | ランク 4 で 1、5 年後に戻る | `marketing.res.lua:6-7` |
-| 産業の緑化 | ランク 3、6、9、12、15 で 1 | `industry_greenify_tool.script.tl:101-102` |
+| 産業の緑化 | ランク 3 で 1、6 で 2、9 で 3、12 で 4、15 で 5（合計 15） | `industry_greenify_tool.script.tl:101-102` |
 | 清掃工場 | ランク 10 で 15 | `pollution_cleanup_facility.con.lua:106-108` |
 | ランドマーク | 各 1 つ：アンフィテアトルム 2、大灯台 5、白鷺城 7、海事博物館 9、ノイシュヴァンシュタイン城 10、自由の女神像 11、頤和園 13、オペラハウス 14、国会議事堂 15 | `arena.con.lua:39`、`lighthouse.con.lua:48`、`white_heron_castle.con.lua:47`、`ship_museum.con.lua:55`、`neuschwanstein.con.lua:55`、`statue_of_liberty.con.lua:57`、`summer_palace.con.lua:63`、`opera_house.con.lua:63`、`westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ fact: 0 | 人口が減っても失うランク
 | 魚 | 2 | `exploration_fish.res.lua:9-11` |
 | 粘土 | 3 | `exploration_clay.res.lua:9-11` |
 | 原油 | 4 | `exploration_crude_oil.res.lua:9-11` |
-| 穀物、野菜 | 4、**共通の許可 1 つ**（産業） | `exploration_grain.res.lua:9`、`exploration_vegetables.res.lua:9`、`permit_key_farm.res.lua:6` |
+| 穀物、野菜 | 4、それぞれに許可 1 つ（40464 より前は共有） | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | 木材 | 5 | `exploration_logs.res.lua:9-11` |
 | 石炭、鉄鉱石 | 6 | `exploration_coal.res.lua:9-11`、`exploration_iron_ore.res.lua:9-11` |
 | 石、綿 | 8 | `exploration_stone.res.lua:9-11`、`exploration_wool.res.lua:9-11` |
 | 砂 | 9 | `exploration_sand.res.lua:9-11` |
 | ゴム | 12 | `exploration_rubber.res.lua:9-11` |
 
-- 各資源の許可は **1 つ**で、資源調査の開始時に使う（`company.script.tl:451-462`）。
-- 期間は最長 **6 か月**。月に 1 回産業の配置を試み、確率は 6 か月で 20 % から 60 % に上がる（`company_util.tl:14-17`、`company.script.tl:299-307`、`company.script.tl:130-142`）。
-- ゲームが町の近くにその産業の場所を見つけられないときも、試行は失敗する（`company.script.tl:199-210`）。
-- 最後の試行が失敗すると、**許可が戻り**、通知でそう知らされる（`company.script.tl:106-126`、`company.script.tl:170-181`）。
-- 町と資源の組み合わせごとに、同時に実行できる資源調査は 1 つだけ（`company.script.tl:442-447`）。
+- 各資源の許可は **1 つ**で、資源調査の開始時に使う（`company.script.tl:452-463`）。
+- 期間は最長 **6 か月**。月に 1 回産業の配置を試み、確率は 6 か月で 20 % から 60 % に上がる（`company_util.tl:14-17`、`company.script.tl:300-308`、`company.script.tl:131-143`）。
+- ゲームが町の近くにその産業の場所を見つけられないときも、試行は失敗する（`company.script.tl:200-211`）。
+- 最後の試行が失敗すると、**許可が戻り**、通知でそう知らされる（`company.script.tl:107-127`、`company.script.tl:171-182`）。
+- 町と資源の組み合わせごとに、同時に実行できる資源調査は 1 つだけ（`company.script.tl:443-448`）。
 
 ```engine
 新しい産業が立てる場所（町の近くの makeIndustrySpawnProposal）はエンジンが決める。水から遠い魚の資源調査や、周りに空き地がない町では、単に失敗して許可が戻る。

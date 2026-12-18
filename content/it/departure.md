@@ -4,11 +4,11 @@ summary: Quando un veicolo lascia una fermata: le tre modalità di partenza, il 
 domain: stations
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 600 s | Tempo arresto massimo predefinito di una nuova fermata
 fact: 30 s / 60 s | Attesa aggiuntiva massima predefinita, strada / ferrovia
-fact: 0–100 % | Riempi livello, per carico, della capacità del veicolo
+fact: 1–100 % | Riempi livello, per carico, della capacità del veicolo
 ---
 
 Ogni fermata di una linea ha le sue impostazioni di partenza, nella finestra "Filtro carico" della fermata (clicca la fermata nella finestra della linea). Decidono **quanto** carica lì il veicolo e **quanto a lungo** può aspettare.
@@ -17,15 +17,15 @@ Ogni fermata di una linea ha le sue impostazioni di partenza, nella finestra "Fi
 
 | Impostazione | Valori | Nuova fermata | Fonte |
 |---|---|---|---|
-| "Carica se disponibile", "Carico completo (qualsiasi)", "Carico completo (tutto)" | una delle tre | Carica se disponibile (misurato) | `cargofilter_window.tl:798-821` |
-| "Tempo arresto minimo" | 0–600 s, passo 10 | 0 s (misurato) | `cargofilter_window.tl:841-845` |
-| "Tempo arresto massimo" | 0–600 s, oppure "---" (nessun limite, cursore in fondo) | **600 s** (misurato) | `cargofilter_window.tl:855-863` |
-| "Attesa aggiuntiva massima" | 0–600 s, passo 10 | 60 s; 30 s a una stazione stradale o del tram senza ferrovia | `cargofilter_window.tl:827-831`, `line_util.tl:479-487` |
-| "Riempi livello", per ogni carico caricato | 0–100 %, passo 1 | 100 % | `cargofilter_window.tl:698-704`, `line_util.tl:473` |
+| "Carica se disponibile", "Carico completo (qualsiasi)", "Carico completo (tutto)" | una delle tre | Carica se disponibile (misurato) | `cargofilter_window.tl:732-760` |
+| "Tempo arresto minimo" | 0–600 s, passo 10 | 0 s (misurato) | `cargofilter_window.tl:777-782` |
+| "Tempo arresto massimo" | 0–600 s, oppure "---" (nessun limite, cursore in fondo) | **600 s** (misurato) | `cargofilter_window.tl:791-800` |
+| "Attesa aggiuntiva massima" | 0–600 s, passo 10 | 60 s; 30 s a una stazione stradale o del tram senza ferrovia | `cargofilter_window.tl:763-768`, `line_util.tl:491-499` |
+| "Riempi livello", per ogni carico caricato | 1–100 %, passo 5 | 100 % | `cargofilter_window.tl:253-264`, `line_util.tl:485` |
 
-- Cliccando un tempo si apre un campo numerico: lì si possono digitare valori oltre 600 s (`cargofilter_window.tl:204-208`).
-- I tre tempi restano in ordine tra loro: alzare il minimo o l'attesa aggiuntiva sopra il massimo alza anche il massimo (`cargofilter_window.tl:834-836`, `cargofilter_window.tl:848-850`); abbassare il massimo abbassa gli altri due (`cargofilter_window.tl:865-869`). Non si regola nulla finché il massimo è "---".
-- Cambiarne uno qualsiasi segna la linea come personalizzata: la configurazione automatica non tocca più le sue liste Carico (`cargofilter_window.tl:438`, vedi [Velocità di carico e scarico](loading.html)). La configurazione automatica non cambia mai la modalità né i tempi, ma riporta ogni Riempi livello al 100 % (`line_util.tl:497-721`, `line_util.tl:513`, `line_util.tl:545`).
+- Cliccando un tempo si apre un campo numerico: lì si possono digitare valori oltre 600 s (`cargofilter_window.tl:221-226`). La casella arriva fino a un anno standard (`cargofilter_window.tl:221-224`).
+- I tre tempi restano in ordine tra loro: alzare il minimo o l'attesa aggiuntiva sopra il massimo alza anche il massimo (`cargofilter_window.tl:771-773`, `cargofilter_window.tl:785-787`); abbassare il massimo abbassa gli altri due (`cargofilter_window.tl:802-807`). Non si regola nulla finché il massimo è "---".
+- Cambiarne uno qualsiasi segna la linea come personalizzata: la configurazione automatica non tocca più le sue liste Carico (`cargofilter_window.tl:530`, vedi [Velocità di carico e scarico](loading.html)). La configurazione automatica non cambia mai la modalità né i tempi, ma riporta ogni Riempi livello al 100 % (`line_util.tl:509-525`, `line_util.tl:956-976`).
 
 ## Riempi livello: un limite per carico
 
@@ -40,7 +40,7 @@ Riempi livello è la quantità massima di quel carico che il veicolo prende a qu
 
 - Il carico già a bordo conta: un tram arrivato con 14 di carburante è partito con 18, non 14 + 18.
 - Sopra il limite non viene caricato niente **e non viene scaricato niente** a causa sua: un camion arrivato con 22 di fertilizzanti (limite 11) è partito con 22.
-- **0 %** significa: non caricare questo carico qui.
+- **1 %** è il Fill Level più basso, a passi di 5 %. Per non caricare più una merce qui, toglila dalla lista di carico; se era a 0 %, aggiungerla di nuovo la porta a 100 % (`cargofilter_window.tl:17`, `cargofilter_window.tl:253-264`, `cargofilter_window.tl:607-614`).
 - Con una modalità di carico completo, il limite conta come pieno: camion di tronchi con Riempi livello al 50 % hanno aspettato circa 270 s e sono partiti con 8 su 15, non 15.
 - Non esiste una percentuale di scarico. Lo scarico dipende dalla lista Carico e da "Forza scarico di tutte le merci all'arrivo" ([Velocità di carico e scarico](loading.html)).
 
@@ -51,7 +51,7 @@ Riempi livello è la quantità massima di quel carico che il veicolo prende a qu
 - **Carico completo (qualsiasi)**: il veicolo parte quando un carico è pieno. Un treno per tronchi e assi è partito con 143 e 144 tronchi dopo 369–380 s; altre due partenze dopo circa 30 s con 57 e 118 tronchi non sono spiegate.
 - **Tempo arresto massimo** termina l'attesa, anche senza niente caricato. Un treno di verdure in Carico completo (tutto) con un massimo di 120 s si è riempito (64 su 64) in circa 25 s, oppure è partito dopo 116–120 s con 26 o **0**. Con i 600 s predefiniti è partito con 26 su 64 dopo 596–600 s.
 - **Tempo arresto minimo** è l'intera sosta, carico compreso, non tempo extra dopo di esso: con 60 s, i treni del vetro si sono fermati 55–61 s ogni volta, qualunque cosa caricassero.
-- **Attesa aggiuntiva massima**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:828`). La finestra del veicolo mostra "Mantenimento distanza di sicurezza" mentre aspetta la partenza programmata (`entity_window_util.tl:2285-2286`), presumibilmente durante questa attesa.
+- **Attesa aggiuntiva massima**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:765`). La finestra del veicolo mostra "Mantenimento distanza di sicurezza" mentre aspetta la partenza programmata (`entity_window_util.tl:2252-2253`), presumibilmente durante questa attesa.
 - **Più veicoli a una stessa fermata caricano contemporaneamente**, indipendentemente da quando è arrivato ciascuno (visto in gioco). Due camion di tronchi arrivati a circa 90 s di distanza sono partiti nello stesso secondo, ciascuno con 8. Come il carico venga diviso tra loro non è stato misurato.
 
 ```engine

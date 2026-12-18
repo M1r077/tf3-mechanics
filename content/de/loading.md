@@ -4,8 +4,8 @@ summary: Was ein Fahrzeug an einem Halt schnell oder langsam laden lässt: das F
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | spezialisierter Bahnsteigabschnitt
 fact: ×0,25 | falscher Abschnitt oder Zug zu lang
 fact: ×4 | bestenfalls: Bahnsteig und Lager spezialisiert
@@ -31,12 +31,12 @@ Für das Spiel ist ein Bahnsteig keine Reihe von Modulen, sondern eine **Liste v
 |---|---|---|
 | auf einem Abschnitt ihrer Klasse (Schüttgutwagen, Schüttgut-Abschnitt) | **×2** | `modular_station.script.lua:1042` |
 | auf einem Universalabschnitt | ×1 | `modular_station.script.lua:1042` |
-| ohne Abschnitt ihrer Klasse am Bahnsteig | **×0,25** (Konstante des Lade-Tooltips; den Faktor selbst wendet die Engine an) | `cargo_react_util.tl:60` |
-| jenseits der Bahnsteiglänge (Zug zu lang) | **×0,25** (Konstante des Lade-Tooltips; den Faktor selbst wendet die Engine an) | `cargo_react_util.tl:61` |
+| ohne Abschnitt ihrer Klasse am Bahnsteig | **×0,25** (Konstante des Lade-Tooltips; den Faktor selbst wendet die Engine an) | `cargo_react_util.tl:61` |
+| jenseits der Bahnsteiglänge (Zug zu lang) | **×0,25** (Konstante des Lade-Tooltips; den Faktor selbst wendet die Engine an) | `cargo_react_util.tl:62` |
 
-- Der Faktor ist eine **Mischung nach Anteil am Zug**: passen 3/4 der Wagen und 1/4 nicht, ist der Faktor ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:63-70`, dieselbe Aufteilung, die das Spiel als „Teilweise spezialisiertes Terminal“ zeigt).
+- Der Faktor ist eine **Mischung nach Anteil am Zug**: passen 3/4 der Wagen und 1/4 nicht, ist der Faktor ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:64-71`, dieselbe Aufteilung, die das Spiel als „Teilweise spezialisiertes Terminal“ zeigt).
 - **Wo** die Wagen am Bahnsteig stehen, zählt nicht, nur die addierten Längen (im Spiel gemessen).
-- Straße: spezialisierte LKW-Terminals geben ×2 (`modular_terminal.script.lua:2956`); die kleinen Straßenhaltestellen sind immer ×1 (`small_stops.script.lua:19`).
+- Straße: spezialisierte LKW-Terminals geben ×2 (`modular_terminal.script.lua:2957`); die kleinen Straßenhaltestellen sind immer ×1 (`small_stops.script.lua:19`).
 - Personenbahnsteige sind ×1.
 
 ## 3. Der Lagerfaktor
@@ -45,12 +45,12 @@ Beim Entladen geht jede Einheit an einen Empfänger: ein Lagermodul, eine Indust
 
 | Empfänger | Faktor | Quelle |
 |---|---|---|
-| **spezialisiertes** Lagermodul (Flüssig, Schüttgut, Flachwagen, Stückgut) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| **Universal**lager | ×1 | `warehouse.script.lua:272-285` |
+| **spezialisiertes** Lagermodul (Flüssig, Schüttgut, Flachwagen, Stückgut) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| **Universal**lager | ×1 | `warehouse.script.lua:274-288` |
 | Industrie | ×1 | im Spiel gemessen |
 
 - Jedes Lagermodul verlangt ×2, aber Universalmodule fügen nur Kapazität zu **einem gemeinsamen Universallager** hinzu, das mit ×1 angelegt wird. Nur spezialisierte Module haben ein eigenes Lager mit ×2.
-- Der Tooltip des Spiels nennt diesen Faktor „Spezialisiertes Lager: +100 %“ (`cargo_react_util.tl:51-54`).
+- Der Tooltip des Spiels nennt diesen Faktor „Spezialisiertes Lager: +100 %“ (`cargo_react_util.tl:52-55`).
 - Während eines Entladevorgangs bedient das Spiel die Empfänger **abwechselnd**: die Geschwindigkeit ändert sich beim Entladen, wenn ein Teil der Fracht in ein Lager und ein Teil in eine Industrie geht (im Spiel gemessen).
 
 ```engine
@@ -59,8 +59,8 @@ Welcher Empfänger jede Einheit bekommt und die endgültige Multiplikation gesch
 
 ## Was das Spiel zeigt
 
-- Die Ladeanzeige wird über ×1,5 als **beschleunigt** und unter ×0,75 als **verlangsamt** dargestellt (`cargo_react_util.tl:119-122`).
-- Fahr mit der Maus darüber: der Tooltip listet „Spezialisiertes Terminal“, „Spezialisierungen stimmen nicht überein“, „Terminal zu kurz“ und „Spezialisiertes Lager“, jeweils mit Prozentwert (`cargo_react_util.tl:76-99`).
+- Die Ladeanzeige wird über ×1,5 als **beschleunigt** und unter ×0,75 als **verlangsamt** dargestellt (`cargo_react_util.tl:120-123`).
+- Fahr mit der Maus darüber: der Tooltip listet „Spezialisiertes Terminal“, „Spezialisierungen stimmen nicht überein“, „Terminal zu kurz“ und „Spezialisiertes Lager“, jeweils mit Prozentwert (`cargo_react_util.tl:77-100`).
 
 ## Beispiel
 
@@ -88,20 +88,18 @@ Jeder Halt einer Linie hat eine Liste **Ladung**, im Fenster „Güterfilter“ 
 
 | Option im „Güterfilter“ | Wirkung | Quelle |
 |---|---|---|
-| „Entladen aller Güter nach Ankunft erzwingen“ | Tooltip: „Güter auch bei vollen Beständen entladen“; die Güter, die nicht hineinpassen, werden vernichtet: Das Spiel nennt den Bahnhof als Ziel, und ein Bahnhof verbraucht nie Fracht (im Spiel gemessen). Bei einem neuen Halt aus. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| „Bei Konfigurationsänderung Güter nach Ankunft zerstören“ | entlädt oder zerstört die Fracht an Bord, wenn an diesem Halt Fracht für eine andere Ladekonfiguration des Fahrzeugs wartet; was davon geschieht, entscheidet die Engine | `cargofilter_window.tl:767` |
-| „Durch neuere Güter ersetzen, falls verfügbar“ | zerstört Fracht, die zu dem Halt zurückgekommen ist, an dem sie geladen wurde, wenn neuere Fracht derselben Art wartet | `cargofilter_window.tl:778` |
-
-- Ist die erste Option aus, zeigt das Frachtsymbol „≤“ und der Tooltip „Entladen nur, wenn Lagerkapazität vorhanden“ (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| „Entladen aller Güter nach Ankunft erzwingen“ | Tooltip: „Güter auch bei vollen Beständen entladen“; die Güter, die nicht hineinpassen, werden vernichtet: Das Spiel nennt den Bahnhof als Ziel, und ein Bahnhof verbraucht nie Fracht (im Spiel gemessen). Bei einem neuen Halt aus. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| „Bei Konfigurationsänderung Güter nach Ankunft zerstören“ | entlädt oder zerstört die Fracht an Bord, wenn an diesem Halt Fracht für eine andere Ladekonfiguration des Fahrzeugs wartet; was davon geschieht, entscheidet die Engine | `cargofilter_window.tl:830` |
+| „Durch neuere Güter ersetzen, falls verfügbar“ | zerstört Fracht, die zu dem Halt zurückgekommen ist, an dem sie geladen wurde, wenn neuere Fracht derselben Art wartet | `cargofilter_window.tl:841` |
 
 ## Mehrere Frachten auf einer Linie
 
-- Die Liste **Ladung** eines Halts ist ein Ja/Nein pro Güterart, **ohne Reihenfolge**: Der Spieler kann nicht festlegen, welche Fracht zuerst geladen wird. Die Symbole werden einfach in der Güterreihenfolge des Spiels gezeichnet (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- Die Liste **Ladung** eines Halts ist ein Ja/Nein pro Güterart, **ohne Reihenfolge**: Der Spieler kann nicht festlegen, welche Fracht zuerst geladen wird. Die Symbole werden einfach in der Güterreihenfolge des Spiels gezeichnet (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - Ein Wagen oder Lkw, der mehrere Frachten aufnimmt, hat pro Abteil mehrere **Ladekonfigurationen**; die Kapazität des Abteils ist die größte davon, nicht ihre Summe (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). Er transportiert also jeweils nur eine davon.
-- Bei neuen Fahrzeugen ist die automatische Wahl der Konfiguration für jedes Abteil eingeschaltet (`vehicle_react_util.tl:339`), und das Spiel hat kein Fenster, um die Fracht eines Fahrzeugs von Hand zu wählen.
-- Passagiere und Fracht können sich eine Linie teilen: Die Skripte lehnen Fracht an einem Halt nie ab, weil er auch Passagiere aufnimmt (`line_util.tl:1383-1388`). Fracht wird nur an einem Halt gestrichen, dessen Terminal keine Fracht laden oder entladen kann (`line_util.tl:556-561`).
+- Bei neuen Fahrzeugen ist die automatische Wahl der Konfiguration für jedes Abteil eingeschaltet (`vehicle_react_util.tl:340`), und das Spiel hat kein Fenster, um die Fracht eines Fahrzeugs von Hand zu wählen.
+- Passagiere und Fracht können sich eine Linie teilen: Die Skripte lehnen Fracht an einem Halt nie ab, weil er auch Passagiere aufnimmt (`line_util.tl:1639-1644`). Fracht wird nur an einem Halt gestrichen, dessen Terminal keine Fracht laden oder entladen kann (`line_util.tl:633-659`).
 - Bei mehreren Frachten verhalten sich **Vollladen einer Güterart** und **Vollladen jeder Güterart** unterschiedlich: siehe [Abfahrtseinstellungen: Vollladen, Füllstand und Haltezeiten](departure.html).
-- Passt die Konfiguration nicht, zeigt die Linie **Einige Gütertyp-Konfigurationen dieser Linie stehen in Konflikt**, zum Beispiel "Ein konfigurierter Gütertyp der Linie kann von keinem Fahrzeug transportiert werden." (`line_warning.script.tl:10-36`).
+- Passt die Konfiguration nicht, zeigt das Spiel eine Benachrichtigung **Line Issue**, zum Beispiel "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (kein Fahrzeug der Linie kann diese Fracht befördern) (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 In welcher Reihenfolge mehrere Frachten geladen werden, wie ein gemeinsamer Bestand auf wartende Fahrzeuge aufgeteilt wird und wie ein Fahrzeug seine Ladekonfiguration wählt, entscheidet die Engine.
@@ -109,12 +107,12 @@ In welcher Reihenfolge mehrere Frachten geladen werden, wie ein gemeinsamer Best
 
 ## Die automatische Konfiguration
 
-Solange niemand eine Änderung im Fenster „Güterfilter“ eines Halts gespeichert hat, was sie auf dieser Linie für immer abschaltet (`line_util.tl:497-500`, `cargofilter_window.tl:438`), füllt das Spiel die Listen Ladung selbst, jedes Mal wenn die Linie erstellt, ein Halt hinzugefügt oder entfernt, die Halte umsortiert oder ein Wegpunkt hinzugefügt wird (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Einen Halt an einen anderen Bahnhof oder Bahnsteig zu verschieben sowie einen Wegpunkt zu entfernen oder zu verschieben, startet sie nicht (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+Solange niemand eine Änderung im Fenster „Güterfilter“ eines Halts gespeichert hat, was sie auf dieser Linie für immer abschaltet (`line_util.tl:956-959`, `cargofilter_window.tl:530`), füllt das Spiel die Listen Ladung selbst, jedes Mal wenn die Linie erstellt, ein Halt hinzugefügt oder entfernt, die Halte umsortiert oder ein Wegpunkt hinzugefügt wird (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Einen Halt an einen anderen Bahnhof oder Bahnsteig zu verschieben sowie einen Wegpunkt zu entfernen oder zu verschieben, startet sie nicht (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- Sie beginnt wieder mit leeren Listen, mit Passagieren an Personenbahnhöfen (`line_util.tl:544-590`).
-- Sie sucht Erzeuger und Abnehmer nur unter Industrien und Stadtgebäuden: Lager zählen nicht (`cargo_util.tl:518-526`).
-- Sie setzt eine Fracht auf die Liste Ladung eines Halts, wenn die Fracht weiter hinten gebraucht wird und am Halt nichts sie annimmt. Ein Lager zählt so, als nehme es alles an, was es lagert (`line_util.tl:678-695`): An einem Halt neben einem Lager, das die Fracht lagert, bleibt sie von der Liste, und der Zug entlädt sie dort.
-- Sobald ein Filter von Hand geändert wurde, ist die Linie als angepasst markiert (`cargofilter_window.tl:438`), und die automatische Konfiguration fasst sie nie wieder an, auch nicht, wenn später Halte hinzukommen (`line_util.tl:498`).
+- Sie beginnt wieder mit leeren Listen. Passagiere bleiben nur, wenn mindestens 2 Halte Passagiere nehmen und die Linie wirklich Menschen verbindet: ein Halt mit Einzugsgebiet, oder Wohnungen auf der einen und Arbeitsplätze auf der anderen Seite (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Erzeuger und Abnehmer sind Industrien und Stadtgebäude. Ein Lager kommt nur dort hinzu, wo einer fehlt: Es ist die **Quelle** einer Fracht, die ein Abnehmer der Linie braucht, die aber nichts auf der Linie herstellt, und das **Ziel** einer auf der Linie hergestellten Fracht, die nichts auf der Linie verbraucht (`line_util.tl:753-786`). Hat ein spezialisiertes Modul zu wenig freie Plätze für beides, fällt zuerst die Bonusfracht weg, dann das Ziel (`line_util.tl:842-865`).
+- Ein Halt lädt eine Fracht, wenn ein anderer Halt der Linie sie nimmt, und die Fracht bleibt in der Ladeliste der folgenden Halte bis zum ersten Halt, der sie nimmt; sie wird also unterwegs nicht entladen (`line_util.tl:893-911`, `line_util.tl:926-954`). Ein Lager auf dem Weg fängt deshalb keine Fracht mehr ab, die für eine Industrie weiter hinten bestimmt ist. Passt gar nichts, lädt jeder Halt, was er herstellt (`line_util.tl:913-924`).
+- Sobald ein Filter von Hand geändert wurde, ist die Linie als angepasst markiert (`cargofilter_window.tl:530`), und die automatische Konfiguration fasst sie nie wieder an, auch nicht, wenn später Halte hinzukommen (`line_util.tl:957`).
 
 ```engine
 Die Skripte schreiben nur die Listen Ladung; das Entladen selbst macht die Engine. Die Regel oben (was nicht auf der Liste steht, wird in jeden Bestand entladen, der es annimmt) wurde im Spiel mit [Platform Details](https://mod.io/g/transportfever3/m/platform-details) beobachtet, November 2026.

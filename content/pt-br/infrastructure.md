@@ -4,8 +4,8 @@ summary: Velocidade, preço e manutenção de cada tipo de trilho e de rua, quan
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | trilhos simples, padrão e de alta velocidade
 fact: ×9 | preço e manutenção dos trilhos de alta velocidade comparados com os trilhos simples
 fact: +30% | no preço de um trilho com catenária
@@ -22,8 +22,8 @@ Cada tipo de rua e de trilho tem uma velocidade máxima, um preço por metro e u
 | Trilhos Padrão | 1930 | 160 km/h | 180.000 | 30.000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Trilhos de Alta Velocidade | 1980 | 350 km/h | 540.000 | 90.000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- A **catenária** custa **30%** a mais que o trilho (`mod.script.tl:24-25`). Ela está disponível a partir de 1921 nos trilhos simples e desde o início de cada tipo mais novo (`simple_catenary.street_template.lua:4`). Nos arquivos, ela não custa nada a mais por ano: a variante elétrica tem a mesma manutenção (`simple_catenary.street_template.lua:34`).
-- Os três tipos permitem a mesma inclinação e as mesmas curvas: **8,5%** ao construir (o controle Inclinação vai até esse valor), no máximo 13% para a forma do trilho, e um raio de curva de 55 m ao construir, 40 m no mínimo (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- A **catenária** custa **30%** a mais que o trilho (`mod.script.tl:36-37`). Ela está disponível a partir de 1921 nos trilhos simples e desde o início de cada tipo mais novo (`simple_catenary.street_template.lua:4`). Nos arquivos, ela não custa nada a mais por ano: a variante elétrica tem a mesma manutenção (`simple_catenary.street_template.lua:34`).
+- Os três tipos permitem a mesma inclinação e as mesmas curvas: **8,5%** ao construir (o controle Inclinação vai até esse valor), no máximo 13% para a forma do trilho, e um raio de curva de 55 m ao construir, 40 m no mínimo (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - A poluição do próprio trilho cresce com o tipo: 2, 4 e 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ Os trilhos de alta velocidade custam 9 vezes os trilhos simples, na construção
 | Rodovia com Duas Faixas | desde 1940 | 120 km/h | 360.000 | 60.000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Rodovia com Três Faixas | desde 1940 | 120 km/h | 540.000 | 90.000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Trilhos de Bonde (antigos) | até 1910 | 40 km/h | 36.000 | 6.000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Trilhos de Bonde (modernos) | desde 1925 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Trilhos de Bonde (modernos) | desde 1940 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - A **mudança de 1940** deixa as ruas urbanas 10 km/h mais rápidas, mas **três vezes** mais caras, na construção e todo ano: uma rua pequena passa de 60.000 para 180.000 por km.
 - As variantes média e grande das vias rurais custam 2 e 3 vezes a pequena, com a mesma velocidade (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Acréscimos a uma rua: uma **faixa de ônibus** +10%, um **trilho de bonde** +20%, um **trilho de bonde elétrico** +40% do preço da rua (`mod.script.tl:24-28`).
+- Acréscimos a uma rua: uma **faixa de ônibus** +10%, um **trilho de bonde** +20%, um **trilho de bonde elétrico** +40% do preço da rua (`mod.script.tl:36-40`).
 - Em geral o jogador não é dono das ruas, nem das que ele mesmo construiu; as ferramentas de rua podem mudar o dono de uma rua (wiki oficial). Quem paga a manutenção de uma rua é decidido pelo motor.
 
 ## Vielas e barreiras de som
@@ -66,7 +66,7 @@ Os trilhos de alta velocidade custam 9 vezes os trilhos simples, na construção
 | Ferramenta de Barreira de Som | -65% | sem mudança | sem mudança | ruas e trilhos, não em túneis | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - As duas custam 100 e 10 por ano nos seus arquivos, como uma rua por metro (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- Os tipos de rua "com árvores" e "com barreiras" do menu de construção são as mesmas ruas já com essas decorações (`town_new_medium_trees.street_template.lua:12-14`). O menu de construção soma os efeitos delas (`construction_react_util.tl:2119-2142`).
+- Os tipos de rua "com árvores" e "com barreiras" do menu de construção são as mesmas ruas já com essas decorações (`town_new_medium_trees.street_template.lua:12-14`). O menu de construção soma os efeitos delas (`construction_react_util.tl:2125-2148`).
 - Por isso uma rua com árvores fica **um quarto mais lenta**: uma rua média moderna com árvores permite cerca de 38 km/h em vez de 50.
 
 ```tip scripts

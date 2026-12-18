@@ -4,8 +4,8 @@ summary: Velocità, prezzo e manutenzione di ogni tipo di binario e di strada, q
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | binario semplice, standard e ad alta velocità
 fact: ×9 | prezzo e manutenzione del binario ad alta velocità rispetto a quello semplice
 fact: +30% | prezzo della catenaria su un binario
@@ -22,8 +22,8 @@ Ogni tipo di strada e di binario ha una velocità massima, un prezzo al metro e 
 | Binari standard | 1930 | 160 km/h | 180.000 | 30.000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Binari ad alta velocità | 1980 | 350 km/h | 540.000 | 90.000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- La **catenaria** costa il **30%** in più del binario (`mod.script.tl:24-25`). È disponibile dal 1921 sul binario semplice e dall'inizio di ogni tipo più recente (`simple_catenary.street_template.lua:4`). Nei file non costa nulla in più all'anno: la variante elettrica ha la stessa manutenzione (`simple_catenary.street_template.lua:34`).
-- I tre tipi permettono la stessa pendenza e le stesse curve: **8,5%** quando costruisci (il cursore Inclina arriva fin lì), al massimo 13% per la forma del binario, e un raggio di curva di 55 m quando costruisci, almeno 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- La **catenaria** costa il **30%** in più del binario (`mod.script.tl:36-37`). È disponibile dal 1921 sul binario semplice e dall'inizio di ogni tipo più recente (`simple_catenary.street_template.lua:4`). Nei file non costa nulla in più all'anno: la variante elettrica ha la stessa manutenzione (`simple_catenary.street_template.lua:34`).
+- I tre tipi permettono la stessa pendenza e le stesse curve: **8,5%** quando costruisci (il cursore Inclina arriva fin lì), al massimo 13% per la forma del binario, e un raggio di curva di 55 m quando costruisci, almeno 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - L'inquinamento del binario stesso cresce con il tipo: 2, 4 e 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ Il binario ad alta velocità costa 9 volte quello semplice, in costruzione e ogn
 | Autostrada a due corsie | dal 1940 | 120 km/h | 360.000 | 60.000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Autostrada a tre corsie | dal 1940 | 120 km/h | 540.000 | 90.000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Binari da tram (vecchi) | fino al 1910 | 40 km/h | 36.000 | 6.000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Binari da tram (nuovi) | dal 1925 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Binari da tram (nuovi) | dal 1940 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - Il **cambio del 1940** rende le strade cittadine 10 km/h più veloci ma **tre volte** più care, in costruzione e ogni anno: una strada piccola passa da 60.000 a 180.000 per km.
 - Le varianti media e grande delle strade extraurbane costano 2 e 3 volte quella piccola, alla stessa velocità (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Aggiunte a una strada: una **corsia per autobus** +10%, un **binario del tram** +20%, un **binario del tram elettrico** +40% del prezzo della strada (`mod.script.tl:24-28`).
+- Aggiunte a una strada: una **corsia per autobus** +10%, un **binario del tram** +20%, un **binario del tram elettrico** +40% del prezzo della strada (`mod.script.tl:36-40`).
 - Di solito il giocatore non possiede le strade, nemmeno quelle che ha costruito; gli strumenti stradali possono cambiare il proprietario di una strada (wiki ufficiale). Chi paga la manutenzione di una strada lo decide il motore.
 
 ## Viali alberati e barriere antirumore
@@ -66,7 +66,7 @@ Il binario ad alta velocità costa 9 volte quello semplice, in costruzione e ogn
 | Strumento barriera antirumore | -65% | nessun cambiamento | nessun cambiamento | strade e binari, non in galleria | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Entrambi costano 100 e 10 all'anno nei loro file, come una strada al metro (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- I tipi di strada «con alberi» e «con barriere» del menu di costruzione sono le stesse strade con queste decorazioni già applicate (`town_new_medium_trees.street_template.lua:12-14`). Il menu di costruzione somma i loro effetti (`construction_react_util.tl:2119-2142`).
+- I tipi di strada «con alberi» e «con barriere» del menu di costruzione sono le stesse strade con queste decorazioni già applicate (`town_new_medium_trees.street_template.lua:12-14`). Il menu di costruzione somma i loro effetti (`construction_react_util.tl:2125-2148`).
 - Quindi una strada con alberi è **più lenta di un quarto**: una strada media nuova con alberi permette circa 38 km/h invece di 50.
 
 ```tip scripts

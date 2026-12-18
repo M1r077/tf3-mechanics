@@ -4,8 +4,8 @@ summary: Qué cambian los ajustes de costes, qué costes crecen con el año del 
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-14
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×6 | factor de año sobre la conservación de almacenes, puertos y aeropuertos en 2020
 fact: 6 años | de gastos de mantenimiento: el precio de un vehículo
 fact: una vez | el interés de un préstamo se aplica al importe, no cada año
@@ -24,27 +24,27 @@ El ajuste **Inflación** no sube ningún coste: solo baja tus ingresos a medida 
 | **Gastos de vehículos**, **Mantenimiento de vehículos** | 50 % · 75 % · 100 % · 125 % · 150 % | 50 % · 100 % · 125 % · 150 % | `difficulty_util.tl:39`, `difficulty_util.tl:98-101`, `difficulty_util.tl:125-128`, `difficulty_util.tl:153-156`, `difficulty_util.tl:180-183` |
 | **Gastos de infraestructura**, **Conservación de infraestructura** | 50 % · 75 % · 100 % · 125 % · 150 % | 50 % · 100 % · 125 % · 150 % | `difficulty_util.tl:98-101`, `difficulty_util.tl:125-128`, `difficulty_util.tl:153-156`, `difficulty_util.tl:180-183` |
 | **Efecto del mantenimiento de vehículos** | Ninguno ×0 · Bajo ×0,5 · Medio ×1 · Alto ×1,5 · Muy alto ×2 | Bajo · Medio · Alto · Muy alto | `difficulty_util.tl:42`, `difficulty_util.tl:103`, `difficulty_util.tl:185` |
-| **Inflación** | solo ingresos, ver [Ingresos por cargamento](income.html) | Baja · Normal · Alta · Muy alta | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| **Inflación** | solo ingresos, ver [Ingresos por cargamento](income.html) | Baja · Normal · Alta · Muy alta | `difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720` |
 
-- **Gastos de infraestructura** escala el precio de calles, vías, puentes, túneles, cruces, edificios y módulos, y también de los trabajos de terreno (`post_run_util.tl:23-52`, `post_run_util.tl:83-120`, `construction.script.tl:31-35`, `mod.script.tl:224-227`). También escala el coste de demolición de los edificios (`construction.script.tl:39-44`). **Conservación de infraestructura** escala al cargar la conservación de calles, vías, puentes, túneles, cruces y módulos (`post_run_util.tl:43-45`, `post_run_util.tl:105-112`). En los edificios, los scripts solo la aplican en la ventana del edificio (`entity_window_util.tl:186`); lo que se cobra lo decide el motor.
+- **Gastos de infraestructura** escala el precio de calles, vías, puentes, túneles, cruces, edificios y módulos, y también de los trabajos de terreno (`post_run_util.tl:23-52`, `post_run_util.tl:83-120`, `construction.script.tl:31-35`, `mod.script.tl:238-241`). También escala el coste de demolición de los edificios (`construction.script.tl:39-44`). **Conservación de infraestructura** escala al cargar la conservación de calles, vías, puentes, túneles, cruces y módulos (`post_run_util.tl:43-45`, `post_run_util.tl:105-112`). En los edificios, los scripts solo la aplican en la ventana del edificio (`entity_window_util.tl:187`); lo que se cobra lo decide el motor.
 - **Gastos de vehículos** y **Mantenimiento de vehículos** escalan el precio de compra y los gastos de mantenimiento de cada vehículo (`post_run_util.tl:54-81`).
-- **Efecto del mantenimiento de vehículos** fija cuánto pierde un vehículo en mal estado en velocidad, potencia y comodidad, y cuánto gana en ruido, contaminación y gastos de mantenimiento (`mod.script.tl:242-246`).
+- **Efecto del mantenimiento de vehículos** fija cuánto pierde un vehículo en mal estado en velocidad, potencia y comodidad, y cuánto gana en ruido, contaminación y gastos de mantenimiento (`mod.script.tl:256-260`).
 
 ## Qué crece con el año del calendario
 
-- **Conservación de edificios**: ×1 en 1900, ×1,5 en 1920, ×2,2 en 1940, ×3,2 en 1960, ×4 en 1980, ×5 en 2000, ×6 en 2020 (`mod.script.tl:92-100`). La ventana del edificio y el menú de construcción lo aplican a cada edificio marcado para seguir el año, y el menú de construcción marca todas las metaconstrucciones (en el juego base: almacenes, aeródromos, aeropuertos y puertos) (`entity_window_util.tl:186-193`, `construction_react_util.tl:1152`, `warehouse.tl:7`, `harbor_modular.tl:24`). En los almacenes multiplica la conservación de cada variante de la tabla de abajo.
-- Los **módulos** añadidos a un edificio así se cobran según el año en que se construyó el edificio, y su conservación según el año actual (`construction.tl:3741-3748`, `construction.tl:4413-4416`).
+- **Conservación de edificios**: ×1 en 1900, ×1,5 en 1920, ×2,2 en 1940, ×3,2 en 1960, ×4 en 1980, ×5 en 2000, ×6 en 2020 (`mod.script.tl:104-112`). La ventana del edificio y el menú de construcción lo aplican a cada edificio marcado para seguir el año, y el menú de construcción marca todas las metaconstrucciones (en el juego base: almacenes, aeródromos, aeropuertos y puertos) (`entity_window_util.tl:187-194`, `construction_react_util.tl:1156`, `warehouse.tl:8`, `harbor_modular.tl:24`). En los almacenes multiplica la conservación de cada variante de la tabla de abajo.
+- Los **módulos** añadidos a un edificio así se cobran según el año en que se construyó el edificio, y su conservación según el año actual (`construction.tl:3743-3750`, `construction.tl:4427-4430`).
 - **Variantes por época**: depósitos, edificios de mantenimiento, almacenes, estaciones, puertos y aeropuertos tienen una variante por época, y cada variante posterior cuesta **×3** (época B) o **×9** (época C) de la primera (`rail_depot.con.lua:7`, `warehouse.tl:48`, `modular_station.con.lua:71`, `harbor_modular.tl:76`, `airport.tl:8`).
 - **Dinero de las subvenciones**: ×1 en 1900 hasta ×4 desde 2000 (`finances_util.tl:87-90`). **Importe de los préstamos**: ×0,4 en 1900 hasta ×2,4 en 2020 (`loan_util.tl:7-10`).
 - Los **ingresos** no tienen ningún factor de año (`cargo_income.script.lua:10-13`).
 
 ```engine
-La conservación que se cobra de verdad, y si calles, vías y vehículos también siguen la tabla de años, lo decide el motor (getCostMultiplierForYear; la configuración base solo fija chargeMaintenanceInterval = 60, `mod.script.tl:105`). Los scripts solo calculan los valores que se muestran en las ventanas y en el menú de construcción, con la tabla de arriba. Ningún script activa la marca «seguir el año» de los demás edificios.
+La conservación que se cobra de verdad, y si calles, vías y vehículos también siguen la tabla de años, lo decide el motor (getCostMultiplierForYear; la configuración base solo fija chargeMaintenanceInterval = 60, `mod.script.tl:117`). Los scripts solo calculan los valores que se muestran en las ventanas y en el menú de construcción, con la tabla de arriba. Ningún script activa la marca «seguir el año» de los demás edificios.
 ```
 
 ## Vías, carreteras y edificios
 
-Los archivos de calles y vías dan el precio y la conservación anual por metro; el menú de construcción los muestra por kilómetro (`construction_react_util.tl:2466`, `construction_react_util.tl:2480-2488`). En la mayoría de los tipos, la conservación es **un sexto** del precio de construcción:
+Los archivos de calles y vías dan el precio y la conservación anual por metro; el menú de construcción los muestra por kilómetro (`construction_react_util.tl:2472`, `construction_react_util.tl:2486-2494`). En la mayoría de los tipos, la conservación es **un sexto** del precio de construcción:
 
 | Tipo | Disponible desde | Construcción por km | Conservación por km y año | Fuente |
 |---|---|---|---|---|
@@ -54,10 +54,10 @@ Los archivos de calles y vías dan el precio y la conservación anual por metro;
 | Carretera rural antigua pequeña | inicio – 1940 | 60.000 | 10.000 | `country_old_small.street_template.lua:4-5`, `country_old_small.street_template.lua:8`, `country_old_small.street_template.lua:58` |
 | Calle urbana moderna grande | 1940 | 540.000 | 90.000 | `town_new_large.street_template.lua:11`, `town_new_large.street_template.lua:91` |
 
-- La catenaria suma un **30 %** del precio de la vía; un carril bus, un 10 %; una vía de tranvía, un 20 %; una vía de tranvía eléctrico, un 40 % del precio de la calle (`mod.script.tl:24-28`).
-- Subir el terreno cuesta 4,5 por m³, bajarlo 5,25 por m³, ambos × Gastos de infraestructura; y quitar un campo 200.000 (`mod.script.tl:20-22`, `mod.script.tl:33`, `mod.script.tl:226-227`).
+- La catenaria suma un **30 %** del precio de la vía; un carril bus, un 10 %; una vía de tranvía, un 20 %; una vía de tranvía eléctrico, un 40 % del precio de la calle (`mod.script.tl:36-40`).
+- Subir el terreno cuesta 4,5 por m³, bajarlo 5,25 por m³, ambos × Gastos de infraestructura; y quitar un campo 200.000 (`mod.script.tl:32-34`, `mod.script.tl:45`, `mod.script.tl:240-241`).
 - Un edificio que no fija conservación paga **un sexto de su precio** al año, calculado sobre el precio antes del ajuste Gastos de infraestructura (`construction.script.tl:25-27`).
-- La configuración base fija un factor de reembolso al demoler de 0,75 y un tiempo de reembolso de 60 (`mod.script.tl:30-31`): si demueles lo que acabas de construir, recuperas la mayor parte del dinero. Lo aplica el motor.
+- La configuración base fija un factor de reembolso al demoler de 0,75 y un tiempo de reembolso de 60 (`mod.script.tl:42-43`): si demueles lo que acabas de construir, recuperas la mayor parte del dinero. Lo aplica el motor.
 
 Conservación anual escrita en los archivos, para la primera variante (antes de 1940) y las siguientes; los almacenes reciben además el factor de año de arriba:
 
@@ -71,7 +71,7 @@ Conservación anual escrita en los archivos, para la primera variante (antes de 
 | Almacén universal | 25.000 | 75.000 | 225.000 | `warehouse.tl:48-52`, `warehouse.tl:75` |
 | Almacén especializado | 50.000 | 150.000 | 450.000 | `warehouse.tl:51`, `warehouse.tl:75` |
 
-Construir cada uno de estos edificios cuesta **6 ×** su conservación (`rail_depot.con.lua:35`, `warehouse.tl:76`): 2,7 M para un almacén especializado de la última época, antes del factor de año.
+Construir cada uno de estos edificios cuesta **6 ×** su conservación (`rail_depot.con.lua:35`, `warehouse.tl:77`): 2,7 M para un almacén especializado de la última época, antes del factor de año.
 
 En un almacén, la conservación anual es el valor de la tabla **×** el factor de año. Ejemplo: un almacén especializado en 1960 usa la variante de 1940 (150.000) × 3,2 = **480.000** al año (calculado a partir de los archivos, no medido en el juego).
 
@@ -88,7 +88,7 @@ Ningún vehículo del juego base tiene un precio fijo: el juego lo calcula a par
 
 Ejemplo al 100 %: un autobús de 35 km/h para 48 pasajeros gasta unos 45.000 al año y cuesta unos 270.000.
 
-- El estado de un vehículo tiene cinco niveles (100–80 %, y luego cada 20 %) (`vehicle_store_util.tl:231-234`); al **20 %** el juego avisa hasta que vuelve a superar el 30 % (`notifications.script.tl:310-318`).
+- El estado de un vehículo tiene cinco niveles (100–80 %, y luego cada 20 %) (`vehicle_store_util.tl:243-246`); al **20 %** el juego avisa hasta que vuelve a superar el 30 % (`notifications.script.tl:309-317`).
 
 ```engine
 La rapidez con que baja el estado de un vehículo, cuánto suben con ello los gastos de mantenimiento y si los precios de los vehículos cambian con el año son valores del motor (getMaintenanceRunningCostPenalty y las demás penalizaciones); los scripts solo los escalan con el Efecto del mantenimiento de vehículos.

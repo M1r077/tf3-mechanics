@@ -4,10 +4,10 @@ summary: 每个地标需要多少货物、何时解锁、对所在城镇载具�
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | 个地标：基础游戏 9 个（等级 2 到 15），DLC 包再加 3 个（等级 1）
-fact: +20 % / +25 % / -20 % / -25 % | 所在城镇载具的最高速度、污染或舒适度
+fact: +20 % / +25 % / -60 % / -25 % | 所在城镇载具的最高速度、污染或舒适度
 fact: ×0 到 ×4 | 地标所需资源 设置下所需货物的倍率
 fact: 2–4 年 | 两次 UFO 之间的间隔
 ---
@@ -22,11 +22,11 @@ fact: 2–4 年 | 两次 UFO 之间的间隔
 |---|---|---|---|---|
 | **圆形剧场** | 2 | 800 石料 | 道路载具：噪音 **-25 %** | `arena.con.lua:10`，`arena.con.lua:20-26`，`arena.con.lua:39` |
 | **大灯塔** | 5 | 1,200 石料，200 燃料 | 船舶：最高速度 **+20 %** | `lighthouse.con.lua:10`，`lighthouse.con.lua:14`，`lighthouse.con.lua:29`，`lighthouse.con.lua:48` |
-| **姬路城** | 7 | 1,200 石料，400 厚木板 | 列车：污染 **-20 %** | `white_heron_castle.con.lua:10`，`white_heron_castle.con.lua:14`，`white_heron_castle.con.lua:28`，`white_heron_castle.con.lua:47` |
+| **姬路城** | 7 | 1,200 石料，400 厚木板 | 列车：污染 **-60 %** （40464 之前建成则为 -20 %，推断） | `white_heron_castle.con.lua:10`，`white_heron_castle.con.lua:14`，`white_heron_castle.con.lua:28`，`white_heron_castle.con.lua:47` |
 | **船舶博物馆** | 9 | 600 木材，600 厚木板，200 纤维 | 船舶：舒适度 **+25 %** | `ship_museum.con.lua:10-18`，`ship_museum.con.lua:36`，`ship_museum.con.lua:55` |
 | **新天鹅堡** | 10 | 1,000 石料，600 厚木板，200 染料 | 道路载具：舒适度 **+25 %** | `neuschwanstein.con.lua:10-18`，`neuschwanstein.con.lua:36`，`neuschwanstein.con.lua:55` |
-| **自由女神像** | 11 | 800 石料，400 钢，400 金属薄板 | 船舶：污染 **-20 %** | `statue_of_liberty.con.lua:10-18`，`statue_of_liberty.con.lua:38`，`statue_of_liberty.con.lua:57` |
-| **颐和园** | 13 | 600 石料，300 厚木板，300 染料，300 家具 | 飞机：污染 **-20 %** | `summer_palace.con.lua:10-22`，`summer_palace.con.lua:44`，`summer_palace.con.lua:63` |
+| **自由女神像** | 11 | 800 石料，400 钢，400 金属薄板 | 船舶：污染 **-60 %** （40464 之前建成则为 -20 %，推断） | `statue_of_liberty.con.lua:10-18`，`statue_of_liberty.con.lua:38`，`statue_of_liberty.con.lua:57` |
+| **颐和园** | 13 | 600 石料，300 厚木板，300 染料，300 家具 | 飞机：污染 **-60 %** （40464 之前建成则为 -20 %，推断） | `summer_palace.con.lua:10-22`，`summer_palace.con.lua:44`，`summer_palace.con.lua:63` |
 | **歌剧院** | 14 | 800 石料，400 玻璃，400 金属薄板，400 纤维 | 列车：舒适度 **+25 %** | `opera_house.con.lua:10-22`，`opera_house.con.lua:44`，`opera_house.con.lua:63` |
 | **议会大厦** | 15 | 800 石料，400 厚木板，400 玻璃，400 家具 | 道路载具、列车、船舶和飞机：最高速度 **+20 %** | `westminster.con.lua:10-22`，`westminster.con.lua:45`，`westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ fact: 2–4 年 | 两次 UFO 之间的间隔
 
 ## 建造地标
 
-- 工地有 **4 个阶段**。随着货物到达而推进：全部货物的三分之一时进入阶段 2，三分之二时进入阶段 3，100 % 时完成。每种货物只计到它自己的数量，所以多余的石料不能弥补缺少的厚木板（`landmarks.script.tl:34-46`）。
-- 加成只在地标**完成**后才生效（`landmark_util_serialized.tl:393-395`）。此时会出现“建设已完成”消息（`landmarks.script.tl:49-61`）。
-- **地标所需资源** 设置会给所有货物乘上倍率：无 ×0、低 ×0.5、正常 ×1、高 ×2 或 非常高 ×4。预设为简单 ×0.5、正常 ×1、困难 ×2、极难 ×4。在 ×0 时，地标一放置就完成（`difficulty_util.tl:40`，`difficulty_util.tl:107`，`difficulty_util.tl:135`，`difficulty_util.tl:162`，`difficulty_util.tl:189`，`landmarks.script.tl:38`，`landmarks.script.tl:46`）。
+- 工地有 **4 个阶段**。随着货物到达而推进：全部货物的三分之一时进入阶段 2，三分之二时进入阶段 3，100 % 时完成。每种货物只计到它自己的数量，所以多余的石料不能弥补缺少的厚木板（`landmarks.script.tl:65-73`）。
+- 加成只在地标**完成**后才生效（`landmark_util_serialized.tl:393-395`）。此时会出现“建设已完成”消息（`landmarks.script.tl:76-88`）。
+- **地标所需资源** 设置会给所有货物乘上倍率：无 ×0、低 ×0.5、正常 ×1、高 ×2 或 非常高 ×4。预设为简单 ×0.5、正常 ×1、困难 ×2、极难 ×4。在 ×0 时，地标一放置就完成（`difficulty_util.tl:40`，`difficulty_util.tl:107`，`difficulty_util.tl:135`，`difficulty_util.tl:162`，`difficulty_util.tl:189`，`landmarks.script.tl:65`，`landmarks.script.tl:73`）。
 
 ## 谁获得加成
 
-- 加成给予**离地标最近的城镇**，以及最近城镇就是该城镇的、所列运输方式的载具（`landmark_util.tl:6-47`，`landmarks.script.tl:208-236`）。
-- 载具驶入另一城镇的区域时，会获得那个城镇的加成并失去原来的加成（`landmarks.script.tl:279-299`）。
+- 加成给予**离地标最近的城镇**，以及最近城镇就是该城镇的、所列运输方式的载具（`landmark_util.tl:6-47`，`landmarks.script.tl:244-272`）。
+- 载具驶入另一城镇的区域时，会获得那个城镇的加成并失去原来的加成（`landmarks.script.tl:315-342`）。
 - 同一城镇中多个地标的加成会**叠加**：两个 +20 % 最高速度得到 +40 %（`landmark_util.tl:46`，`vehicle_modifier.script.tl:3-16`）。
 
 ```engine
@@ -89,6 +89,6 @@ fact: 2–4 年 | 两次 UFO 之间的间隔
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: 九个基础地标，等级 2 到 15 每级最多一个，另有三个 DLC 地标位于等级 1，都用运送的货物分 4 个阶段建成，并按 地标所需资源 ×0 到 ×4 缩放。完成后，每个地标为其最近城镇中一种运输方式的载具提供一项加成（+20 % 或 +25 % 最高速度、-20 % 污染、-25 % 噪音或 +25 % 舒适度）；加成可叠加。庆祝活动增加 50 % 或 20 % 声誉；UFO 每 2 到 4 年出现一次。
+scripts: 九个基础地标，等级 2 到 15 每级最多一个，另有三个 DLC 地标位于等级 1，都用运送的货物分 4 个阶段建成，并按 地标所需资源 ×0 到 ×4 缩放。完成后，每个地标为其最近城镇中一种运输方式的载具提供一项加成（+20 % 或 +25 % 最高速度、-60 % 污染、-25 % 噪音或 +25 % 舒适度）；加成可叠加。庆祝活动增加 50 % 或 20 % 声誉；UFO 每 2 到 4 年出现一次。
 result: adds
 ```

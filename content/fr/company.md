@@ -4,8 +4,8 @@ summary: Ce qui fait monter le rang de ton entreprise, ce que chaque rang déblo
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | rangs d'entreprise, de Junior à Magnat
 fact: ×12,5 | de population mondiale nécessaire pour le rang 15, par rapport au départ
 fact: ×0,75 | de revenus au rang 15 avec l'Inflation Normale
@@ -16,7 +16,7 @@ Le rang de ton entreprise ne vient ni de l'argent ni des livraisons : il vient d
 
 ## Ce qui fait monter le rang
 
-- Le jeu retient la **population mondiale au départ** de la partie : les habitants de toutes les villes (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- Le jeu retient la **population mondiale au départ** de la partie : les habitants de toutes les villes (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Il compare ensuite la population mondiale **la plus haute** jamais atteinte avec cette valeur de départ (`company_growth.script.tl:25-27`). La valeur ne fait que monter : des villes qui rétrécissent ne te coûtent jamais un rang.
 - Le rang 1 est atteint à la valeur de départ, le rang 15 à environ **12,5 fois** celle-ci (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - Il n'y a pas de rang dans les missions de campagne ni dans l'éditeur de cartes (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Avec l'**Inflation**, tous les revenus du fret et des passagers baissent réguli
 
 | Inflation | Revenus au rang 15 | Source |
 |---|---|---|
-| Aucune | ×1 (aucun changement) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Aucune | ×1 (aucun changement) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Faible | ×0,9 | |
 | Normale | ×0,75 | |
-| Élevée | ×0,6 | |
-| Très élevée | ×0,5 | |
+| Élevée | ×0,675 | |
+| Très élevée | ×0,6 | |
 
 - En Normale, chaque rang coûte environ 1,8 % des revenus : ×0,96 au rang 3, ×0,875 au rang 8, ×0,75 au rang 15.
+- **Depuis la 40464**, Élevée donne ×0,675 et Très élevée ×0,6. Les parties créées avant gardent les anciens ×0,6 et ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - L'Inflation n'augmente aucun coût ; les coûts suivent l'année du calendrier (voir [Coûts, entretien et emprunts](costs.html)).
 - Un rang plus élevé rend aussi les nouvelles offres de contrats plus rares (voir [Contrats](subsidies.html)).
 
@@ -77,14 +78,14 @@ La plupart des avantages sont limités par des **permis**. Un rang donne des per
 
 - Les permis **s'additionnent** au fil des rangs : un avantage qui en donne 1 au rang 3 et 1 au rang 5 en permet 2 à partir du rang 5 (`company_util.tl:51-56`).
 - Un bâtiment rend son permis quand il est démoli : le jeu compte ce qui est debout (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Les prospections, les campagnes marketing et le verdissement consomment un permis au démarrage (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). Le menu de construction affiche alors **Déjà utilisé** ou **Temps de recharge** (`company_util.tl:207-226`).
-- Le permis **Marketing** revient **5 ans** après chaque campagne (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Les prospections, les campagnes marketing et le verdissement consomment un permis au démarrage (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). Le menu de construction affiche alors **Déjà utilisé** ou **Temps de recharge** (`company_util.tl:207-226`).
+- Le permis **Marketing** revient **5 ans** après chaque campagne (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Avantage | Permis | Source |
 |---|---|---|
 | Siège social | 1 au rang 1 | `hq.res.lua:6` |
 | Campagne marketing | 1 au rang 4, revient après 5 ans | `marketing.res.lua:6-7` |
-| Verdissement de l’industrie | 1 aux rangs 3, 6, 9, 12 et 15 | `industry_greenify_tool.script.tl:101-102` |
+| Verdissement de l’industrie | 1 au rang 3, 2 au rang 6, 3 au rang 9, 4 au rang 12, 5 au rang 15 : 15 au total | `industry_greenify_tool.script.tl:101-102` |
 | Station de dépollution | 15 au rang 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Monuments | un chacun : Amphithéâtre 2, Grand Phare 5, Château du Héron blanc 7, Bateau musée 9, Château de Neuschwanstein 10, Statue de la Liberté 11, Palais d’Été 13, Opéra 14, Chambres du Parlement 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Une prospection cherche une ressource près d'une ville et, si elle réussit, y 
 | Poisson | 2 | `exploration_fish.res.lua:9-11` |
 | Argile | 3 | `exploration_clay.res.lua:9-11` |
 | Pétrole brut | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Céréales, légumes | 4, **un seul permis partagé** (Industrie) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Céréales, légumes | 4, un permis **chacun** (partagé avant la 40464) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Bois | 5 | `exploration_logs.res.lua:9-11` |
 | Charbon, minerai de fer | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Pierre, laine | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Sable | 9 | `exploration_sand.res.lua:9-11` |
 | Caoutchouc | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Chaque ressource a **un** permis, consommé au démarrage de la prospection (`company.script.tl:451-462`).
-- Elle dure jusqu'à **6 mois**. Une fois par mois, elle essaie de placer l'industrie, avec une chance qui monte de 20 % à 60 % sur les 6 mois (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Un essai échoue aussi quand le jeu ne trouve pas de place pour cette industrie près de la ville (`company.script.tl:199-210`).
-- Si le dernier essai échoue, **le permis revient** et une notification le signale (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Une seule prospection par ville et par ressource peut tourner à la fois (`company.script.tl:442-447`).
+- Chaque ressource a **un** permis, consommé au démarrage de la prospection (`company.script.tl:452-463`).
+- Elle dure jusqu'à **6 mois**. Une fois par mois, elle essaie de placer l'industrie, avec une chance qui monte de 20 % à 60 % sur les 6 mois (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Un essai échoue aussi quand le jeu ne trouve pas de place pour cette industrie près de la ville (`company.script.tl:200-211`).
+- Si le dernier essai échoue, **le permis revient** et une notification le signale (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Une seule prospection par ville et par ressource peut tourner à la fois (`company.script.tl:443-448`).
 
 ```engine
 L'endroit où la nouvelle industrie peut se placer (makeIndustrySpawnProposal près de la ville) est décidé par le moteur : une prospection de poisson loin de l'eau, ou une ville sans terrain libre autour, échoue simplement et rend le permis.

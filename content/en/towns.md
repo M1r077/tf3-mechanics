@@ -4,8 +4,8 @@ summary: Where a town's XP comes from, how the six ratings set its growth rate, 
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Building cargo stocks are kept when a street is upgraded (official release notes).
 fact: 0 % | growth when one rating is Very Poor
 fact: ×1.5 | XP for each next level (1,000 for level 2)
@@ -34,15 +34,15 @@ Every raw XP is multiplied by the town's **growth rate** (`town_growth.script.tl
 
 ## The growth rate
 
-The growth rate comes from two ratings of the town window (`town_util.tl:607-633`, `town_util.tl:954-962`):
+The growth rate comes from two ratings of the town window (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Town Authority**: the **lowest** of its six ratings, not the average (`town_util.tl:754-784`).
-2. **Supplies**: the passenger and cargo supply levels averaged, rounded up (`town_util.tl:555-589`).
+1. **Town Authority**: the **lowest** of its six ratings, not the average (`towns.script.tl:82-97`).
+2. **Supplies**: the passenger and cargo supply levels averaged, rounded up (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Each rating has six levels: a value of 0–1 is cut into sixths (`town_util.tl:983-985`). **Excellent** needs 5/6 = 83 % or more.
+- Each rating has six levels: a value of 0–1 is cut into sixths (`town_util.tl:901-903`). **Excellent** needs 5/6 = 83 % or more.
 - With **one** rating at Very Poor, the authority is Very Poor and the growth rate is **0 %**: the town stops, whatever you deliver.
 - 100 % needs Excellent authority with Very Good supplies or better, or Very Good authority with Excellent supplies.
 - Your **headquarters** adds +5 % to the town closest to it, several extensions add +5 %, some less or nothing; the value is in each module file (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). This bonus multiplies the rate, so it does nothing at 0 %.
@@ -55,20 +55,20 @@ The growth rate comes from two ratings of the town window (`town_util.tl:607-633
 
 | Rating | What lowers it | Source |
 |---|---|---|
-| **Reputation** | landscaping, demolishing town buildings, removing trees or rocks, failed subsidies; each cut main connection to another town −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Traffic** | congested streets in the town | `town_util.tl:445-456` |
-| **Happiness** | share of unhappy travellers (at least 15 people assumed) | `town_util.tl:479-503` |
-| **Delivery** | share of late cargo deliveries (see [Cargo income](income.html)) | `town_util.tl:505-519` |
-| **Noise** | town noise: 65 dB or less → full rating, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Pollution** | average pollution per 16 m cell of the town area, on the scripts' log scale ("dB", not a sound level): 60 → full, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputation** | landscaping, demolishing town buildings, removing trees or rocks, failed subsidies; each cut main connection to another town −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Traffic** | congested streets in the town; no traffic data counts as full since 40464 | `town_util.tl:384-396` |
+| **Happiness** | share of unhappy travellers (at least 15 people assumed) | `town_util.tl:420-444` |
+| **Delivery** | share of late cargo deliveries (see [Cargo income](income.html)) | `town_util.tl:446-460` |
+| **Noise** | town noise: 65 dB or less → full rating, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Pollution** | average pollution per 16 m cell of the town area, on the scripts' log scale ("dB", not a sound level): 60 → full, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 The **sensitivity** settings move these limits: Reputation is only Off / On, the five others have seven steps from Off to Extreme, Normal being ×1 (Noise and Pollution go further at the top: up to ×3.5 and ×5, against ×3 for the others); Off means always full rating (`difficulty_util.tl:44-49`).
 
 ## Supplies
 
-- **Passengers**: line usage of the town × 2, so **50 % line usage gives the full rating** (`town_util.tl:546-553`).
-- **Cargo**: supply ÷ demand of each district (residential, commercial, industrial), all its cargos together; the **best** district counts, not the average (`town_util.tl:521-543`).
-- A town with nothing to supply counts as full supplies. A town that gets neither passengers nor cargo from you counts as "no deliveries": growth rate 0 % (`town_util.tl:565-588`).
+- **Passengers**: line usage of the town × 2, so **50 % line usage gives the full rating** (`town_util.tl:487-494`).
+- **Cargo**: supply ÷ demand of each district (residential, commercial, industrial), all its cargos together; the **best** district counts, not the average (`town_util.tl:462-470`).
+- A town with nothing to supply counts as full supplies. A town that gets neither passengers nor cargo from you counts as "no deliveries": growth rate 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **You don't need every resident on your lines: 50 % line usage already gives the full passenger rating.**
@@ -98,9 +98,9 @@ The engine computes line usage, the traffic speed, the noise and pollution maps 
 - The building window shows a **Consumption Rating**: how fast the building uses its cargo compared with its maximum (`town_building.tl:103-132`).
 - Since 40444 a street upgrade no longer empties the stocks of the buildings it touches (official release notes: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - XP and payment come when a unit enters a building's stock (`town_growth.script.tl:620-642`).
-- A stop only reaches the buildings in its catchment area. Their stocks can be full while the town as a whole is still short: then the cargo that does not fit **stays on the vehicle**, unless **Force Unload All Cargo On Arrival** is ticked ("Unload cargo even if stocks are full.") (`cargofilter_window.tl:757-763`), which destroys what does not fit (see [Loading and unloading speed](loading.html)).
-- Cargo left on board raises the notification **Cargo Unload Problem**: "{cargoCount} cargo of {vehicle} was not unloaded on line." (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); its type label is **Cargo Not Unloaded** (`cargo_rtc_warning.res.lua:6`).
-- **Town Cargo Demands** ("Choose the maximum number of cargo demands per town."): 2, 4 or 6, default 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). The scripts add demands by level (above) and pass this value to the engine.
+- A stop only reaches the buildings in its catchment area. Their stocks can be full while the town as a whole is still short: then the cargo that does not fit **stays on the vehicle**, unless **Force Unload All Cargo On Arrival** is ticked ("Unload cargo even if stocks are full.") (`cargofilter_window.tl:818-827`), which destroys what does not fit (see [Loading and unloading speed](loading.html)).
+- Cargo left on board raises the notification **Cargo Unload Problem**: "{cargoCount} cargo of {vehicle} was not unloaded on line." (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); its type label is **Cargo Not Unloaded** (`cargo_rtc_warning.res.lua:6`).
+- **Town Cargo Demands** ("Choose the maximum number of cargo demands per town."): 2, 4 or 6, default 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). The scripts add demands by level (above) and pass this value to the engine.
 
 ```engine
 How fast a building consumes its stock (consumeFrequency), which building in a catchment gets each unit, what happens to cargo that is carried around, and how the engine uses Town Cargo Demands are engine-side.
@@ -109,7 +109,7 @@ How fast a building consumes its stock (consumeFrequency), which building in a c
 ## Can I stop a town from growing?
 
 - In a normal game there is **no setting** for a maximum town size (`difficulty_util.tl:90-199`).
-- In **sandbox mode**, the town window has a **Target District Capacities** card with **Enable Town Development** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Unticked, the town gets no XP and is not resized; the window shows **Town Development Inactive** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- In **sandbox mode**, the town window has a **Target District Capacities** card with **Enable Town Development** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Unticked, the town gets no XP and is not resized; the window shows **Town Development Inactive** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Without sandbox, the only ways are indirect: a town only grows from your passengers and cargo, and one Very Poor rating stops it (above).
 
 ## Good to know

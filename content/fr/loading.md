@@ -4,8 +4,8 @@ summary: Ce qui fait qu'un véhicule charge vite ou lentement à un arrêt : le 
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | section de quai spécialisée
 fact: ×0,25 | mauvaise section ou train trop long
 fact: ×4 | au mieux : quai et entrepôt spécialisés
@@ -31,12 +31,12 @@ Pour le jeu, un quai n'est pas une rangée de modules : c'est une **liste de sec
 |---|---|---|
 | sur une section de leur classe (wagons vrac, section vrac) | **×2** | `modular_station.script.lua:1042` |
 | sur une section universelle | ×1 | `modular_station.script.lua:1042` |
-| sans aucune section de leur classe sur le quai | **×0,25** (constante de l'infobulle de chargement ; le facteur lui-même est appliqué par le moteur) | `cargo_react_util.tl:60` |
-| au-delà de la longueur du quai (train trop long) | **×0,25** (constante de l'infobulle de chargement ; le facteur lui-même est appliqué par le moteur) | `cargo_react_util.tl:61` |
+| sans aucune section de leur classe sur le quai | **×0,25** (constante de l'infobulle de chargement ; le facteur lui-même est appliqué par le moteur) | `cargo_react_util.tl:61` |
+| au-delà de la longueur du quai (train trop long) | **×0,25** (constante de l'infobulle de chargement ; le facteur lui-même est appliqué par le moteur) | `cargo_react_util.tl:62` |
 
-- Le facteur est un **mélange selon la part du train** : si 3/4 des wagons correspondent et 1/4 non, le facteur vaut ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:63-70`, le même découpage que le jeu affiche comme « Terminal partiellement spécialisé »).
+- Le facteur est un **mélange selon la part du train** : si 3/4 des wagons correspondent et 1/4 non, le facteur vaut ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:64-71`, le même découpage que le jeu affiche comme « Terminal partiellement spécialisé »).
 - **L'endroit** où les wagons s'arrêtent sur le quai ne compte pas, seules les longueurs additionnées comptent (mesuré en jeu).
-- Route : les terminaux de camions spécialisés donnent ×2 (`modular_terminal.script.lua:2956`) ; les petits arrêts de rue sont toujours à ×1 (`small_stops.script.lua:19`).
+- Route : les terminaux de camions spécialisés donnent ×2 (`modular_terminal.script.lua:2957`) ; les petits arrêts de rue sont toujours à ×1 (`small_stops.script.lua:19`).
 - Les quais de passagers sont à ×1.
 
 ## 3. Le facteur du stock
@@ -45,12 +45,12 @@ Au déchargement, chaque unité va à un destinataire : un module d'entrepôt, u
 
 | Destinataire | Facteur | Source |
 |---|---|---|
-| module d'entrepôt **spécialisé** (liquide, vrac, plateau, marchandises) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| entrepôt **universel** | ×1 | `warehouse.script.lua:272-285` |
+| module d'entrepôt **spécialisé** (liquide, vrac, plateau, marchandises) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| entrepôt **universel** | ×1 | `warehouse.script.lua:274-288` |
 | industrie | ×1 | mesuré en jeu |
 
 - Chaque module d'entrepôt demande ×2, mais les modules universels ne font qu'ajouter de la capacité à **un stock universel commun**, créé à ×1. Seuls les modules spécialisés ont leur propre stock à ×2.
-- L'info-bulle du jeu appelle ce facteur « Entrepôt spécialisé : +100 % » (`cargo_react_util.tl:51-54`).
+- L'info-bulle du jeu appelle ce facteur « Entrepôt spécialisé : +100 % » (`cargo_react_util.tl:52-55`).
 - Pendant un même déchargement, le jeu sert les destinataires **à tour de rôle** : la vitesse change pendant que le train décharge quand une partie du fret va à un entrepôt et une partie à une industrie (mesuré en jeu).
 
 ```engine
@@ -59,8 +59,8 @@ Le choix du destinataire de chaque unité et la multiplication finale se font da
 
 ## Ce que le jeu affiche
 
-- L'indicateur de chargement est dessiné **accéléré** au-dessus de ×1,5 et **ralenti** en dessous de ×0,75 (`cargo_react_util.tl:119-122`).
-- Survole-le : l'info-bulle liste « Terminal spécialisé », « Spécialisations incompatibles », « Terminal trop court » et « Entrepôt spécialisé », chacun avec son pourcentage (`cargo_react_util.tl:76-99`).
+- L'indicateur de chargement est dessiné **accéléré** au-dessus de ×1,5 et **ralenti** en dessous de ×0,75 (`cargo_react_util.tl:120-123`).
+- Survole-le : l'info-bulle liste « Terminal spécialisé », « Spécialisations incompatibles », « Terminal trop court » et « Entrepôt spécialisé », chacun avec son pourcentage (`cargo_react_util.tl:77-100`).
 
 ## Exemple
 
@@ -88,20 +88,18 @@ Chaque arrêt d'une ligne a une liste **Charge**, dans la fenêtre « Filtre de 
 
 | Option de « Filtre de fret » | Effet | Source |
 |---|---|---|
-| « Forcer le déchargement de tout le fret à l’arrivée » | infobulle : « Décharger le fret même si les stocks sont pleins » ; le fret qui ne rentre pas est détruit : le jeu indique la gare comme destination, et une gare ne consomme jamais de fret (mesuré en jeu). Désactivée pour un nouvel arrêt. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| « Détruire le fret à l’arrivée lorsque la configuration change » | décharge ou détruit le fret à bord quand du fret pour une autre configuration de chargement du véhicule attend à cet arrêt ; c'est le moteur qui choisit entre les deux | `cargofilter_window.tl:767` |
-| « Remplacer par un fret plus récent si disponible » | détruit le fret revenu à l'arrêt où il a été chargé, quand du fret plus récent du même type attend | `cargofilter_window.tl:778` |
-
-- Quand la première option est désactivée, l'icône du fret affiche « ≤ » et l'info-bulle « Décharger uniquement si les stocks ont de la capacité » (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| « Forcer le déchargement de tout le fret à l’arrivée » | infobulle : « Décharger le fret même si les stocks sont pleins » ; le fret qui ne rentre pas est détruit : le jeu indique la gare comme destination, et une gare ne consomme jamais de fret (mesuré en jeu). Désactivée pour un nouvel arrêt. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| « Détruire le fret à l’arrivée lorsque la configuration change » | décharge ou détruit le fret à bord quand du fret pour une autre configuration de chargement du véhicule attend à cet arrêt ; c'est le moteur qui choisit entre les deux | `cargofilter_window.tl:830` |
+| « Remplacer par un fret plus récent si disponible » | détruit le fret revenu à l'arrêt où il a été chargé, quand du fret plus récent du même type attend | `cargofilter_window.tl:841` |
 
 ## Plusieurs frets sur une ligne
 
-- La liste **Charge** d'un arrêt est un oui/non par type de fret, **sans ordre** : le joueur ne peut pas choisir quel fret est chargé en premier. Les icônes sont simplement dessinées dans l'ordre des frets du jeu (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- La liste **Charge** d'un arrêt est un oui/non par type de fret, **sans ordre** : le joueur ne peut pas choisir quel fret est chargé en premier. Les icônes sont simplement dessinées dans l'ordre des frets du jeu (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - Un wagon ou un camion qui prend plusieurs frets a, par compartiment, plusieurs **configurations de chargement** ; la capacité du compartiment est la plus grande d'entre elles, pas leur somme (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). Il en transporte donc une seule à la fois.
-- Les nouveaux véhicules ont le choix automatique de la configuration activé pour chaque compartiment (`vehicle_react_util.tl:339`), et le jeu n'a aucune fenêtre pour choisir à la main le fret d'un véhicule.
-- Passagers et fret peuvent partager une ligne : les scripts ne refusent jamais du fret à un arrêt parce qu'il prend aussi des passagers (`line_util.tl:1383-1388`). Le fret n'est retiré que d'un arrêt dont le terminal ne peut ni charger ni décharger de fret (`line_util.tl:556-561`).
+- Les nouveaux véhicules ont le choix automatique de la configuration activé pour chaque compartiment (`vehicle_react_util.tl:340`), et le jeu n'a aucune fenêtre pour choisir à la main le fret d'un véhicule.
+- Passagers et fret peuvent partager une ligne : les scripts ne refusent jamais du fret à un arrêt parce qu'il prend aussi des passagers (`line_util.tl:1639-1644`). Le fret n'est retiré que d'un arrêt dont le terminal ne peut ni charger ni décharger de fret (`line_util.tl:633-659`).
 - Avec plusieurs frets, **Chargement complet (n’importe lequel)** et **Chargement complet (tout)** se comportent différemment : voir [Réglages de départ : chargement complet, niveau de remplissage et temps d'arrêt](departure.html).
-- Quand la configuration ne convient pas, la ligne affiche **Certaines configurations de types de fret de cette ligne sont en conflit**, par exemple « Aucun véhicule de la ligne ne peut transporter certains des types de fret configurés pour le chargement. » (`line_warning.script.tl:10-36`).
+- Quand la configuration ne va pas, le jeu affiche une notification **Line Issue**, par exemple "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (aucun véhicule de la ligne ne peut transporter ce fret) (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 L'ordre dans lequel plusieurs frets sont chargés, la façon dont un stock partagé est réparti entre les véhicules qui attendent, et la façon dont un véhicule choisit sa configuration de chargement sont décidés par le moteur.
@@ -109,12 +107,12 @@ L'ordre dans lequel plusieurs frets sont chargés, la façon dont un stock parta
 
 ## La configuration automatique
 
-Tant que personne n'a enregistré de modification dans la fenêtre « Filtre de fret » d'un arrêt, ce qui la désactive pour de bon sur cette ligne (`line_util.tl:497-500`, `cargofilter_window.tl:438`), le jeu remplit lui-même les listes Charge à chaque création de la ligne, à chaque arrêt ajouté ou retiré, à chaque changement d'ordre des arrêts et à chaque point de passage ajouté (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Déplacer un arrêt vers une autre gare ou un autre quai, et retirer ou déplacer un point de passage, ne la relancent pas (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+Tant que personne n'a enregistré de modification dans la fenêtre « Filtre de fret » d'un arrêt, ce qui la désactive pour de bon sur cette ligne (`line_util.tl:956-959`, `cargofilter_window.tl:530`), le jeu remplit lui-même les listes Charge à chaque création de la ligne, à chaque arrêt ajouté ou retiré, à chaque changement d'ordre des arrêts et à chaque point de passage ajouté (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Déplacer un arrêt vers une autre gare ou un autre quai, et retirer ou déplacer un point de passage, ne la relancent pas (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- Elle repart de listes vides, avec les passagers aux gares voyageurs (`line_util.tl:544-590`).
-- Elle cherche producteurs et clients parmi les industries et les bâtiments de ville seulement : les entrepôts ne comptent pas (`cargo_util.tl:518-526`).
-- Elle met un fret dans la liste Charge d'un arrêt quand ce fret sert plus loin et que rien ne le prend à cet arrêt. Un entrepôt compte comme prenant tout ce qu'il stocke (`line_util.tl:678-695`) : à un arrêt à côté d'un entrepôt qui stocke ce fret, le fret reste hors de la liste, et le train l'y décharge.
-- Dès qu'un filtre a été modifié à la main, la ligne est marquée comme personnalisée (`cargofilter_window.tl:438`) et la configuration automatique ne la touche plus, même quand on ajoute des arrêts ensuite (`line_util.tl:498`).
+- Elle repart de listes vides. Les passagers ne sont gardés que si au moins 2 arrêts prennent des passagers et que la ligne relie vraiment des gens : un arrêt avec une zone de chalandise, ou des logements d'un côté et des lieux de travail de l'autre (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Les producteurs et les consommateurs sont les industries et les bâtiments de ville. Un entrepôt n'entre en jeu que là où il en manque un : il est la **source** d'un fret dont un consommateur de la ligne a besoin mais que rien sur la ligne ne produit, et le **dépôt** d'un fret produit sur la ligne que rien sur la ligne ne consomme (`line_util.tl:753-786`). Quand un module spécialisé n'a pas assez d'emplacements libres pour les deux, le fret de bonus sort d'abord, puis le dépôt (`line_util.tl:842-865`).
+- Un arrêt charge un fret quand un autre arrêt de la ligne le prend, et le fret reste dans la liste de chargement des arrêts suivants jusqu'au premier arrêt qui le prend : il n'est donc pas déchargé en route (`line_util.tl:893-911`, `line_util.tl:926-954`). Un entrepôt sur le trajet n'attrape donc plus le fret destiné à une industrie plus loin. Si rien ne correspond, chaque arrêt charge ce qu'il produit (`line_util.tl:913-924`).
+- Dès qu'un filtre a été modifié à la main, la ligne est marquée comme personnalisée (`cargofilter_window.tl:530`) et la configuration automatique ne la touche plus, même quand on ajoute des arrêts ensuite (`line_util.tl:957`).
 
 ```engine
 Les scripts ne font qu'écrire les listes Charge ; le déchargement lui-même est fait par le moteur. La règle ci-dessus (ce qui n'est pas dans la liste est déchargé dans tout stock qui le prend) a été observée en jeu avec [Platform Details](https://mod.io/g/transportfever3/m/platform-details), novembre 2026.

@@ -4,8 +4,8 @@ summary: What makes a vehicle load fast or slow at a stop: the vehicle, the plat
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | specialised platform section
 fact: ×0.25 | wrong section or train too long
 fact: ×4 | best case: specialised platform and warehouse
@@ -31,12 +31,12 @@ A platform is not a row of modules for the game: it is a **list of sections, one
 |---|---|---|
 | on a section of their class (bulk wagons, bulk section) | **×2** | `modular_station.script.lua:1042` |
 | on a universal section | ×1 | `modular_station.script.lua:1042` |
-| with no section of their class on the platform | **×0.25** (constant of the loading tooltip; the factor itself is applied by the engine) | `cargo_react_util.tl:60` |
-| beyond the platform length (train too long) | **×0.25** (constant of the loading tooltip; the factor itself is applied by the engine) | `cargo_react_util.tl:61` |
+| with no section of their class on the platform | **×0.25** (constant of the loading tooltip; the factor itself is applied by the engine) | `cargo_react_util.tl:61` |
+| beyond the platform length (train too long) | **×0.25** (constant of the loading tooltip; the factor itself is applied by the engine) | `cargo_react_util.tl:62` |
 
-- The factor is a **mix by share of the train**: if 3/4 of the wagons match and 1/4 do not, the factor is ¾ × 2 + ¼ × 0.25 ≈ ×1.56 (`cargo_react_util.tl:63-70`, the same split the game shows as "Partially Specialized Terminal").
+- The factor is a **mix by share of the train**: if 3/4 of the wagons match and 1/4 do not, the factor is ¾ × 2 + ¼ × 0.25 ≈ ×1.56 (`cargo_react_util.tl:64-71`, the same split the game shows as "Partially Specialized Terminal").
 - **Where** the wagons stand on the platform does not matter, only the summed lengths do (measured in game).
-- Road: specialised truck terminals give ×2 (`modular_terminal.script.lua:2956`); the small street stops are always ×1 (`small_stops.script.lua:19`).
+- Road: specialised truck terminals give ×2 (`modular_terminal.script.lua:2957`); the small street stops are always ×1 (`small_stops.script.lua:19`).
 - Passenger platforms are ×1.
 
 ## 3. The stock factor
@@ -45,12 +45,12 @@ When cargo is unloaded, each unit goes to a receiver: a warehouse module, an ind
 
 | Receiver | Factor | Source |
 |---|---|---|
-| **specialised** warehouse module (liquid, bulk, flatbed, goods) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| **universal** warehouse | ×1 | `warehouse.script.lua:272-285` |
+| **specialised** warehouse module (liquid, bulk, flatbed, goods) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| **universal** warehouse | ×1 | `warehouse.script.lua:274-288` |
 | industry | ×1 | measured in game |
 
 - Every warehouse module asks for ×2, but universal modules only add capacity to **one shared universal stock**, which is created with ×1. Only specialised modules get their own stock with ×2.
-- The game's tooltip calls this factor "Specialized Warehouse: +100 %" (`cargo_react_util.tl:51-54`).
+- The game's tooltip calls this factor "Specialized Warehouse: +100 %" (`cargo_react_util.tl:52-55`).
 - During one unloading the game serves the receivers **in turn**, so the speed changes while the train unloads when part of the cargo goes to a warehouse and part to an industry (measured in game).
 
 ```engine
@@ -59,8 +59,8 @@ Which receiver gets each unit, and the final multiplication, happen in the engin
 
 ## What the game shows
 
-- The loading indicator is drawn as **boosted** above ×1.5 and as **slowed** below ×0.75 (`cargo_react_util.tl:119-122`).
-- Hover it: the tooltip lists "Specialized Terminal", "Specializations Don't Match", "Terminal Too Short" and "Specialized Warehouse", each with its percentage (`cargo_react_util.tl:76-99`).
+- The loading indicator is drawn as **boosted** above ×1.5 and as **slowed** below ×0.75 (`cargo_react_util.tl:120-123`).
+- Hover it: the tooltip lists "Specialized Terminal", "Specializations Don't Match", "Terminal Too Short" and "Specialized Warehouse", each with its percentage (`cargo_react_util.tl:77-100`).
 
 ## Example
 
@@ -88,20 +88,18 @@ Each stop of a line has a **Load** list, in the stop's "Cargo Filter" window. At
 
 | Option in "Cargo Filter" | What it does | Source |
 |---|---|---|
-| "Force Unload All Cargo On Arrival" | tooltip: "Unload cargo even if stocks are full"; the cargo that does not fit is destroyed: the game gives the station as its destination, and a station never consumes cargo (measured in game). Off for a new stop. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| "Destroy Cargo On Arrival When Config Changes" | unloads or destroys the cargo on board when cargo for another load configuration of the vehicle is waiting at this stop; which of the two is up to the engine | `cargofilter_window.tl:767` |
-| "Replace with Newer Cargo if Available" | destroys cargo that came back to the stop where it was loaded, when newer cargo of the same type is waiting | `cargofilter_window.tl:778` |
-
-- With the first option off, the cargo icon shows "≤" and the tooltip "Unload Only if Stocks Have Capacity" (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| "Force Unload All Cargo On Arrival" | tooltip: "Unload cargo even if stocks are full"; the cargo that does not fit is destroyed: the game gives the station as its destination, and a station never consumes cargo (measured in game). Off for a new stop. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| "Destroy Cargo On Arrival When Config Changes" | unloads or destroys the cargo on board when cargo for another load configuration of the vehicle is waiting at this stop; which of the two is up to the engine | `cargofilter_window.tl:830` |
+| "Replace with Newer Cargo if Available" | destroys cargo that came back to the stop where it was loaded, when newer cargo of the same type is waiting | `cargofilter_window.tl:841` |
 
 ## Several cargos on one line
 
-- A stop's Load list is a yes/no per cargo type, with **no order**: the player cannot set which cargo loads first. The icons are just drawn in the game's cargo order (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- A stop's Load list is a yes/no per cargo type, with **no order**: the player cannot set which cargo loads first. The icons are just drawn in the game's cargo order (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - A wagon or truck that takes several cargos has, per compartment, several **load configurations**; the compartment's capacity is the largest of them, not their sum (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). So it carries one of them at a time.
-- New vehicles have the automatic choice of configuration switched on for every compartment (`vehicle_react_util.tl:339`), and the game has no window to choose the cargo of a vehicle by hand.
-- Passengers and freight can share a line: the scripts never refuse freight at a stop because it also takes passengers (`line_util.tl:1383-1388`). Freight is only dropped from a stop whose terminal cannot load or unload cargo (`line_util.tl:556-561`).
+- New vehicles have the automatic choice of configuration switched on for every compartment (`vehicle_react_util.tl:340`), and the game has no window to choose the cargo of a vehicle by hand.
+- Passengers and freight can share a line: the scripts never refuse freight at a stop because it also takes passengers (`line_util.tl:1639-1644`). Freight is only dropped from a stop whose terminal cannot load or unload cargo (`line_util.tl:633-659`).
 - With several cargos, **Full Load (Any)** and **Full Load (All)** behave differently: see [Departure settings: full load, Fill Level and stop times](departure.html).
-- When the configuration does not fit, the line shows **Some Cargo Type Configurations of This Line Are Clashing**, for example "No vehicle on the line can transport some of the cargo configured to be loaded." (`line_warning.script.tl:10-36`).
+- When the configuration does not fit, the game shows a **Line Issue** notification, for example "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 In which order several cargos are loaded, how a shared stock is split between waiting vehicles, and how a vehicle picks its load configuration are decided by the engine.
@@ -109,12 +107,12 @@ In which order several cargos are loaded, how a shared stock is split between wa
 
 ## The automatic configuration
 
-As long as nobody has saved a change in a stop's "Cargo Filter" window, which switches it off for good on that line (`line_util.tl:497-500`, `cargofilter_window.tl:438`), the game fills the Load lists itself each time the line is created, a stop is added or removed, the stops are reordered, or a waypoint is added (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Moving a stop to another station or platform, and removing or moving a waypoint, do not run it (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+As long as nobody has saved a change in a stop's "Cargo Filter" window, which switches it off for good on that line (`line_util.tl:956-959`, `cargofilter_window.tl:530`), the game fills the Load lists itself each time the line is created, a stop is added or removed, the stops are reordered, or a waypoint is added (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Moving a stop to another station or platform, and removing or moving a waypoint, do not run it (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- It starts again from empty lists, with passengers at passenger stations (`line_util.tl:544-590`).
-- It looks for producers and consumers among industries and town buildings only: warehouses do not count (`cargo_util.tl:518-526`).
-- It puts a cargo in a stop's Load list when the cargo is needed further on and nothing at the stop takes it. A warehouse counts as taking everything it stores (`line_util.tl:678-695`): at a stop next to a warehouse that stores the cargo, the cargo is left out of the list, and the train unloads it there.
-- Once a filter has been changed by hand, the line is marked as custom (`cargofilter_window.tl:438`) and the automatic configuration never touches it again, even when stops are added later (`line_util.tl:498`).
+- It starts again from empty lists. Passengers are kept only when at least 2 stops take passengers and the line really links people: a stop with a catchment area, or homes on one side and workplaces on another (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Producers and consumers are industries and town buildings. A warehouse joins in only where one is missing: it is the **source** of a cargo that a consumer on the line needs but nothing on the line makes, and the **sink** of a cargo made on the line that nothing on the line consumes (`line_util.tl:753-786`). When a specialised module has too few free slots for both, the booster cargo goes out first, then the sink (`line_util.tl:842-865`).
+- A stop loads a cargo when another stop of the line takes it, and the cargo stays in the Load list of the next stops until the first stop that takes it, so it is not unloaded on the way (`line_util.tl:893-911`, `line_util.tl:926-954`). A warehouse on the way therefore no longer catches cargo meant for an industry further on. If nothing matches at all, every stop loads what it makes (`line_util.tl:913-924`).
+- Once a filter has been changed by hand, the line is marked as custom (`cargofilter_window.tl:530`) and the automatic configuration never touches it again, even when stops are added later (`line_util.tl:957`).
 
 ```engine
 The scripts only write the Load lists; the unloading itself is done by the engine. The rule above (what is not in the list is unloaded into any stock that takes it) was observed in game with [Platform Details](https://mod.io/g/transportfever3/m/platform-details), November 2026.

@@ -4,8 +4,8 @@ summary: I quattro tipi di contratto, che cosa li completa davvero, che cosa ott
 domain: subsidies
 official: gamemanual:management:subsidies
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Collegamento urbano: la linea che riceve il ×2 viene fissata al completamento del contratto; un passeggero conta solo dopo l'accettazione dell'offerta; qualsiasi linea diretta con un veicolo passeggeri blocca l'offerta.
 fact: 4 | tipi di contratto in una partita libera
 fact: 5 | contratti accettati al massimo contemporaneamente
@@ -25,16 +25,16 @@ Una commessa (chiamata subvention nei file del gioco) è un contratto: un'indust
 
 | Contratto | Obiettivo | Che cosa lo completa | Fonte |
 |---|---|---|---|
-| **Fornitura industriale** | un'industria che non ha mai prodotto nulla e che ha bisogno di una merce già prodotta da qualche parte sulla mappa (`deliver_cargo.script.tl:163`) | il numero richiesto di consegne a essa, **di una qualsiasi delle sue merci in entrata** | `deliver_cargo.script.tl:60-67`, `deliver_cargo.script.tl:236-240`, `deliver_cargo.script.tl:463-472` |
-| **Fornitura urbana** | una merce che la cittadina richiede e non riceve affatto | il numero richiesto di unità **di quella merce** consegnate agli edifici della cittadina | `deliver_cargo_town.script.tl:559-574` |
-| **Collegamento urbano** | due cittadine | **un solo** passeggero che inizia un viaggio tra le due cittadine su una linea che ferma in entrambe | `deliver_passengers.script.tl:252-274`, `subvention_util.tl:561-592` |
-| **Trasporto di forza lavoro** | un'industria che spedisce o riceve già merci, non ancora potenziata | il suo potenziamento dei lavoratori diventa attivo (metà dei suoi posti di lavoro) | `deliver_workers.script.tl:121-131`, `deliver_workers.script.tl:152-156` |
+| **Fornitura industriale** | un'industria che non ha mai prodotto nulla e che ha bisogno di una merce già prodotta da qualche parte sulla mappa (`deliver_cargo.script.tl:163`) | il numero richiesto di consegne a essa, **di una qualsiasi delle sue merci in entrata** | `deliver_cargo.script.tl:60-67`, `deliver_cargo.script.tl:241-245`, `deliver_cargo.script.tl:480-487` |
+| **Fornitura urbana** | una merce che la cittadina richiede e non riceve affatto | il numero richiesto di unità **di quella merce** consegnate agli edifici della cittadina | `deliver_cargo_town.script.tl:557-577` |
+| **Collegamento urbano** | due cittadine | **un solo** passeggero che inizia un viaggio tra le due cittadine su una linea che ferma in entrambe | `deliver_passengers.script.tl:260-287`, `subvention_util.tl:570-601` |
+| **Trasporto di forza lavoro** | un'industria che spedisce o riceve già merci, non ancora potenziata | il suo potenziamento dei lavoratori diventa attivo (metà dei suoi posti di lavoro) | `deliver_workers.script.tl:121-131`, `deliver_workers.script.tl:157-161` |
 
 - Ogni nuova offerta sceglie uno dei tipi che possono comparire in quel momento, con la stessa probabilità (`subventions.script.tl:147-169`).
-- **Fornitura industriale** e **Fornitura urbana** contano le consegne, non i viaggi: ogni unità pagata che arriva all'obiettivo aggiunge 1. I trasbordi sono ammessi (`deliver_cargo.script.tl:463-472`).
+- **Fornitura industriale** e **Fornitura urbana** contano le consegne, non i viaggi: ogni unità pagata che arriva all'obiettivo aggiunge 1. I trasbordi sono ammessi (`deliver_cargo.script.tl:480-487`).
 - **Collegamento urbano** non richiede un numero di passeggeri: il primo passeggero che sale sulla tua linea tra le due cittadine lo completa. "Diretto" significa che quel tratto si fa su un'unica linea che serve entrambe le cittadine. Nessuna offerta compare se una linea carica già passeggeri in entrambe le cittadine e ha un veicolo che può trasportarli (`deliver_passengers.script.tl:76-85`).
-- Le cittadine vicine sono molto più probabili: il peso di una coppia è (peso della distanza)^7 × 100 più la **media** dei valori delle due cittadine, ciascuno di almeno 1, che il motore legge alla posizione della cittadina dalla sua griglia delle infrastrutture del giocatore (`deliver_passengers.script.tl:159`, `deliver_passengers.script.tl:183`, `deliver_passengers.script.tl:188`). Il peso della distanza è 1 a 1 km e scende in modo uniforme fino a 0,01 a 20 km (`deliver_passengers.script.tl:157-159`, `deliver_passengers.script.tl:175-191`). La parte della distanza vale quindi circa 19 a 5 km, circa 1 a 10 km e quasi zero oltre circa 15 km, dove restano solo i valori delle cittadine.
-- **Fornitura urbana** preferisce merci già prodotte da qualche parte sulla mappa: 16 volte più probabili delle altre (`deliver_cargo_town.script.tl:283-286`).
+- Le cittadine vicine sono molto più probabili: il peso di una coppia è (peso della distanza)^7 × 100 più la **media** dei valori delle due cittadine, ciascuno di almeno 1, che il motore legge alla posizione della cittadina dalla sua griglia delle infrastrutture del giocatore (`deliver_passengers.script.tl:167`, `deliver_passengers.script.tl:191`, `deliver_passengers.script.tl:196`). Il peso della distanza è 1 a 1 km e scende in modo uniforme fino a 0,01 a 20 km (`deliver_passengers.script.tl:165-167`, `deliver_passengers.script.tl:183-199`). La parte della distanza vale quindi circa 19 a 5 km, circa 1 a 10 km e quasi zero oltre circa 15 km, dove restano solo i valori delle cittadine.
+- **Fornitura urbana** preferisce merci già prodotte da qualche parte sulla mappa: 16 volte più probabili delle altre (`deliver_cargo_town.script.tl:288-291`).
 - La quantità da consegnare dipende dall'impostazione **Rischio commesse**:
 
 | Rischio commesse | Fornitura industriale | Fornitura urbana (al massimo la domanda della cittadina) | Fonte |
@@ -48,11 +48,11 @@ Una commessa (chiamata subvention nei file del gioco) è un contratto: un'indust
 
 La scheda **Collegamento urbano** chiede: "Crea un collegamento diretto tra {fromTownName} e {toTownName} per trasportare i passeggeri da una cittadina all'altra." (`deliver_passengers.script.tl:14`).
 
-- **Una linea con una fermata in ogni cittadina.** Il gioco scorre le fermate della linea e prende la cittadina di ognuna; la linea conta quando almeno una fermata si trova in ciascuna delle due cittadine. Le altre fermate, il loro ordine e il tipo di veicolo (autobus, tram, treno, nave, aereo) non contano (`subvention_util.tl:561-592`).
-- **Un solo passeggero lo completa**: il primo passeggero, dopo che hai accettato l'offerta, che viaggia su quella linea da una fermata di una cittadina a una fermata dell'altra, in entrambe le direzioni (`deliver_passengers.script.tl:252-274`, `deliver_passengers.script.tl:207-215`). Il controllo guarda solo questo viaggio, quindi cambiare linea prima o dopo non dovrebbe contare.
-- **La cittadina di una fermata** è la cittadina della prima stazione del suo gruppo di stazioni (`town_util.tl:1844-1873`). A quale cittadina appartiene una stazione lo decide il motore.
+- **Una linea con una fermata in ogni cittadina.** Il gioco scorre le fermate della linea e prende la cittadina di ognuna; la linea conta quando almeno una fermata si trova in ciascuna delle due cittadine. Le altre fermate, il loro ordine e il tipo di veicolo (autobus, tram, treno, nave, aereo) non contano (`subvention_util.tl:570-601`).
+- **Un solo passeggero lo completa**: il primo passeggero, dopo che hai accettato l'offerta, che viaggia su quella linea da una fermata di una cittadina a una fermata dell'altra, in entrambe le direzioni (`deliver_passengers.script.tl:260-287`, `deliver_passengers.script.tl:215-223`). Il controllo guarda solo questo viaggio, quindi cambiare linea prima o dopo non dovrebbe contare.
+- **La cittadina di una fermata** è la cittadina della prima stazione del suo gruppo di stazioni (`town_util.tl:1762-1791`). A quale cittadina appartiene una stazione lo decide il motore.
 - **Nessuna offerta** quando una linea qualsiasi ha già in ogni cittadina una fermata che carica passeggeri e un veicolo che trasporta passeggeri; ogni linea di questo tipo viene controllata (`deliver_passengers.script.tl:76-85`). Una linea solo merci tra di esse non blocca l'offerta.
-- Il contratto finisce come **Commessa revocata** quando una delle due cittadine, o la linea che l'ha completato, cambia in un modo che il gioco conta come una nuova versione (`deliver_passengers.script.tl:229-237`).
+- Il contratto finisce come **Commessa revocata** quando una delle due cittadine, o la linea che l'ha completato, cambia in un modo che il gioco conta come una nuova versione (`deliver_passengers.script.tl:237-245`).
 
 ```engine
 A quale cittadina appartiene una stazione (stationSystem.getTown), quando esattamente un passeggero "inizia a usare" una linea (OnStartedLineUsage) e quali modifiche di una linea contano come una nuova versione è deciso dal motore. Non è stato testato se una modifica della linea dopo l'adempimento faccia terminare l'effetto Entrate x2.
@@ -73,18 +73,18 @@ Ogni contratto tiene tre elenchi, mostrati sulla sua scheda come **In accettazio
 - Il denaro cresce con l'**anno del calendario**, non con l'impostazione Inflazione: ×1 nel 1900, in aumento uniforme fino a ×4 nel 2000 e dopo, arrotondato per eccesso a 10.000 (`finances_util.tl:87-90`). Viene registrato come **Commesse** nelle finanze (`subvention_util.tl:126-135`).
 - **Fornitura urbana** può avere un pagamento in denaro al completamento e una multa in denaro solo se il tuo conto bancario è sotto i 100 M quando l'offerta viene creata; al di sopra, solo 1 offerta su 10 può ancora, le altre danno esperienza alla cittadina e tolgono reputazione. L'anticipo non cambia (`deliver_cargo_town.script.tl:200-235`).
 - L'**esperienza della cittadina** è una quota del suo livello attuale: dal 20% al 100% dell'XP tra il suo livello e il successivo (`deliver_cargo_town.script.tl:222`, `town_growth.script.tl:605-608`). Per **Collegamento urbano** viene moltiplicata per il fattore di distanza, da 0,3 a 1 km fino a 3,0 a 20 km: cittadine lontane possono guadagnare più livelli (`deliver_passengers.script.tl:101-103`, `deliver_passengers.script.tl:123-125`).
-- La **reputazione** persa dopo un fallimento compare nella valutazione Reputazione della cittadina come **Commessa non completata** (`towns.script.tl:310-331`). La reputazione ottenuta all'accettazione elimina solo penalità esistenti, non può superare il massimo (`town_util.tl:1644-1647`).
+- La **reputazione** persa dopo un fallimento compare nella valutazione Reputazione della cittadina come **Commessa non completata** (`towns.script.tl:405-429`). La reputazione ottenuta all'accettazione elimina solo penalità esistenti, non può superare il massimo (`town_util.tl:1562-1565`). Dalla 40464, una cittadina con lo sviluppo disattivato (sandbox **Attiva sviluppo cittadina**, o una missione) non perde né guadagna reputazione in questo modo (`towns.script.tl:416`).
 
 ## L'effetto Entrate x2
 
 - Dura **60 mesi** (5 anni) dopo l'adempimento del contratto (`subvention_util.tl:286`, `subvention_util.tl:292`).
-- **Fornitura industriale**: le consegne a quell'industria, sulle linee che l'hanno rifornita durante il contratto (`deliver_cargo.script.tl:456-462`).
-- **Fornitura urbana**: le consegne a qualsiasi edificio di quella cittadina, **qualsiasi merce**, sulle linee che hanno consegnato la merce del contratto (`deliver_cargo_town.script.tl:547-558`).
-- **Collegamento urbano**: i passeggeri tra le due cittadine, su **una** sola linea diretta: la linea che ha completato il contratto. Non cambia più dopo il completamento, anche con più linee dirette (`deliver_passengers.script.tl:252-299`).
+- **Fornitura industriale**: le consegne a quell'industria, sulle linee che l'hanno rifornita durante il contratto (`deliver_cargo.script.tl:471-479`).
+- **Fornitura urbana**: le consegne a qualsiasi edificio di quella cittadina, **qualsiasi merce**, sulle linee che hanno consegnato la merce del contratto (`deliver_cargo_town.script.tl:557-567`).
+- **Collegamento urbano**: i passeggeri tra le due cittadine, su **una** sola linea diretta: la linea che ha completato il contratto. Non cambia più dopo il completamento, anche con più linee dirette (`deliver_passengers.script.tl:260-312`).
 - La scheda nomina le linee: "2x Income for {duration} on All Supplying Lines" per Fornitura industriale e Fornitura urbana (`deliver_cargo.script.tl:40-41`, `deliver_cargo_town.script.tl:44-45`), "2x Income for {duration} on First Established Connection" per Collegamento urbano (`deliver_passengers.script.tl:48-51`).
-- **Trasporto di forza lavoro** non ha effetto sulle entrate (`deliver_workers.script.tl:189-190`).
+- **Trasporto di forza lavoro** non ha effetto sulle entrate (`deliver_workers.script.tl:194-195`).
 - Per Fornitura industriale e Fornitura urbana, una linea che ha iniziato a consegnare solo dopo l'adempimento del contratto non ottiene nulla: l'elenco delle linee viene riempito solo durante il contratto.
-- Due contratti non raddoppiano mai due volte lo stesso pagamento: quando ne corrispondono diversi, viene usata solo l'ultima risposta (`subventions.script.tl:570-583`).
+- Due contratti non raddoppiano mai due volte lo stesso pagamento: quando ne corrispondono diversi, viene usata solo l'ultima risposta (`subventions.script.tl:569-582`).
 
 ```tip scripts
 **Vuoi il reddito doppio di Fornitura industriale o Fornitura urbana su più linee? Falle consegnare tutte prima che il contratto sia adempiuto.** Una linea aggiunta dopo non ottiene nulla. Collegamento urbano raddoppia una sola linea, quella che l'ha completato: fai trasportare il primo passeggero dalla linea che vuoi raddoppiata.
@@ -117,13 +117,13 @@ Quanto dura un mese di gioco, e quindi la durata reale delle scadenze, è stabil
 
 ## Ogni quanto arrivano nuove offerte
 
-- **Disponibilità commesse**: Raramente, Occasionalmente (predefinito), Frequentemente, Regolarmente danno una nuova offerta ogni 12, 6, 3 o 1 mesi; **Mai** disattiva le commesse (`subvention_util.tl:13-38`, `mod.script.tl:248-249`).
+- **Disponibilità commesse**: Raramente, Occasionalmente (predefinito), Frequentemente, Regolarmente danno una nuova offerta ogni 12, 6, 3 o 1 mesi; **Mai** disattiva le commesse (`subvention_util.tl:13-38`, `mod.script.tl:262-263`).
 - L'intervallo cresce con il **grado dell'azienda**: ×1 al grado 1 fino a ×2 al grado 15 (`subvention_util.tl:19-22`).
-- **Rifiutare** un'offerta dimezza l'intervallo successivo; accettare o una nuova offerta lo ripristina (`subventions.script.tl:429`, `subventions.script.tl:395`, `subventions.script.tl:118`).
+- **Rifiutare** un'offerta dimezza l'intervallo successivo; accettare o una nuova offerta lo ripristina (`subventions.script.tl:428`, `subventions.script.tl:394`, `subventions.script.tl:118`).
 - Nessuna nuova offerta finché **5 contratti** sono accettati e in corso (`subventions.script.tl:23`, `subventions.script.tl:256-262`). La prima offerta arriva dopo mezzo mese (`subventions.script.tl:25`).
 - Lo stesso obiettivo (industria, cittadina e merce, coppia di cittadine) viene offerto **una sola volta per partita**, anche dopo un contratto mancato o fallito (`subventions.script.tl:107-113`, `subventions.script.tl:186`).
 - Livelli di difficoltà predefiniti, disponibilità / rischio (`difficulty_util.tl:104-105`, `difficulty_util.tl:132-133`, `difficulty_util.tl:159-160`, `difficulty_util.tl:186-187`): Facile Frequentemente / Nessuno, Normale Occasionalmente / Sostenibile, Difficile Raramente / Rischioso, **Molto difficile Mai**: nessuna commessa.
-- Il controllo della valutazione che consentirebbe commesse solo nelle cittadine valutate Ottima esiste, ma è disattivato (`town_util.tl:1574-1580`, `deliver_cargo_town.script.tl:278-281`).
+- Il controllo della valutazione che consentirebbe commesse solo nelle cittadine valutate Ottima esiste, ma è disattivato (`town_util.tl:1492-1498`, `deliver_cargo_town.script.tl:283-286`).
 
 ## Da sapere
 

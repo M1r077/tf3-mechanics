@@ -4,8 +4,8 @@ summary: 通用或專用模組、每個庫存存放什麼、固定貨物類型�
 domain: warehouses
 official: gamemanual:infrastructure:warehouses
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 500 | 每個模組可存的貨物單位，不論類型
 fact: ×2 | 專用模組的裝載速度，通用模組為 ×1
 fact: 15 萬 / 30 萬 | 通用 / 專用模組的價格
@@ -18,11 +18,11 @@ fact: 0 | 在貨物倉庫卸下的貨物帶來的收益
 
 | 模組 | 庫存 | 存放 | 係數 | 來源 |
 |---|---|---|---|---|
-| **通用** | 所有通用模組共用**一個**庫存 | 任何貨物，可混放 | ×1 | `warehouse.script.lua:272-295`，`modules.script.lua:49` |
-| **液體**、**散裝**、**平板**、**一般貨物** | **每個模組一個庫存** | 一次一種貨物，屬於該類別 | ×2 | `warehouse.script.lua:296-314`，`modules.script.lua:120`，`modules.script.lua:165`，`modules.script.lua:247`，`modules.script.lua:296` |
+| **通用** | 所有通用模組共用**一個**庫存 | 任何貨物，可混放 | ×1 | `warehouse.script.lua:274-298`，`modules.script.lua:49` |
+| **液體**、**散裝**、**平板**、**一般貨物** | **每個模組一個庫存** | 一次一種貨物，屬於該類別 | ×2 | `warehouse.script.lua:299-319`，`modules.script.lua:120`，`modules.script.lua:165`，`modules.script.lua:247`，`modules.script.lua:296` |
 
 - 每個模組增加 **500** 個單位（`modules.script.lua:49`，`modules.script.lua:120`）。五個通用模組組成一個 2,500 的庫存；五個液體模組組成五個 500 的庫存。
-- 乘客從不存放（`warehouse.script.lua:279`，`warehouse.script.lua:304`）。
+- 乘客從不存放（`warehouse.script.lua:281`，`warehouse.script.lua:307`）。
 - 專用模組一次只接收一種貨物：要存放原油和燃料，需要兩個液體模組（官方 wiki）。
 - 專用模組的 ×2 會與月台係數相乘：散裝貨物月台加散裝模組得到 ×4。詳見：[裝載與卸貨速度](loading.html)。
 
@@ -35,17 +35,17 @@ fact: 0 | 在貨物倉庫卸下的貨物帶來的收益
 
 ## 貨物倉庫會加快卸貨嗎？
 
-- **專用模組**：會，對它接收的貨物為 ×2。車輛的裝載提示框顯示「專用貨物倉庫：+100 %」（`cargo_react_util.tl:51-54`）。
-- **通用模組**：不會。它的庫存建立時為 ×1；模組要求的 ×2 會被忽略（`warehouse.script.lua:284`，`warehouse.script.lua:288-289`）。
+- **專用模組**：會，對它接收的貨物為 ×2。車輛的裝載提示框顯示「專用貨物倉庫：+100 %」（`cargo_react_util.tl:52-55`）。
+- **通用模組**：不會。它的庫存建立時為 ×1；模組要求的 ×2 會被忽略（`warehouse.script.lua:286`，`warehouse.script.lua:291-292`）。
 - 當一部分貨物進貨物倉庫、一部分進產業時，車輛會輪流服務它們，因此一次停靠中速度會改變（遊戲內實測，見 [裝載與卸貨速度](loading.html)）。
 
 ## 「庫存」區塊
 
-- 每個庫存一行：它接收的貨物、數量，以及滑鼠停在上面時顯示的**平均剩餘配送時間**（`entity_window_util.tl:408-410`）。
-- **固定貨物類型**：在專用模組上點擊一個貨物圖示。遊戲會重建貨物倉庫，把該模組保留給這種貨物（`entity_window_util.tl:339-367`，`warehouse.script.lua:308`）。移除或替換模組會清除固定（`warehouse.script.lua:403-405`）。
-- **丟棄所有貨物**：立即清空這一行（`entity_window_util.tl:423-434`）。貨物會遺失。
-- 只有屬於其他玩家的貨物倉庫沒有這兩個按鈕；你自己的貨物倉庫和沒有擁有者的貨物倉庫都有（`warehouse_eow.script.tl:127-137`，`gui/entity_window/warehouse/warehouse.tl:38`，`entity_util.tl:83-86`）。
-- **統計數據**圖表依年份顯示**進貨**（卸下的）與**出貨**（裝上的）（`warehouse_eow.script.tl:159-160`）。
+- 每個庫存一行：它接收的貨物、數量，以及滑鼠停在上面時顯示的**平均剩餘配送時間**（`entity_window_util.tl:409-411`）。
+- **固定貨物類型**：在專用模組上點擊一個貨物圖示。遊戲會重建貨物倉庫，把該模組保留給這種貨物（`entity_window_util.tl:340-368`，`warehouse.script.lua:311`）。移除或替換模組會清除固定（`warehouse.script.lua:411-413`）。
+- **丟棄所有貨物**：立即清空這一行（`entity_window_util.tl:424-435`）。貨物會遺失。
+- 只有屬於其他玩家的貨物倉庫沒有這兩個按鈕；你自己的貨物倉庫和沒有擁有者的貨物倉庫都有（`warehouse_eow.script.tl:138-148`，`gui/entity_window/warehouse/warehouse.tl:38`，`entity_util.tl:92-95`）。
+- **統計數據**圖表依年份顯示**進貨**（卸下的）與**出貨**（裝上的）（`warehouse_eow.script.tl:170-171`）。
 
 ## 成本與污染
 
@@ -56,12 +56,12 @@ fact: 0 | 在貨物倉庫卸下的貨物帶來的收益
 | 噪音 | 20 | 20 | `wh_universal.module.lua:33`，`wh_liquid.module.lua:37` |
 | 污染 | 25 | 50 | `wh_universal.module.lua:34`，`wh_liquid.module.lua:38` |
 
-- 貨物倉庫本身也會增加污染：**25**，只要蓋了一個專用模組就是 **50**（`warehouse.script.lua:327`，`warehouse.script.lua:338-345`）。
-- 建造選單中每個類別與時代（從 1900、1940 與 1980 年起）各有一項（`warehouses/warehouse.tl:3-5`）；後面的時代顯示 ×3 與 ×9（`warehouses/warehouse.tl:48`，`warehouses/warehouse.tl:75-76`），貨物倉庫維護費也會隨年份成長。詳見：[成本、維護費與貸款](costs.html)。
+- 貨物倉庫本身也會增加污染：**25**，只要蓋了一個專用模組就是 **50**（`warehouse.script.lua:331`，`warehouse.script.lua:342-349`）。
+- 建造選單中每個類別與時代（從 1900、1940 與 1980 年起）各有一項（`warehouses/warehouse.tl:3-5`）；後面的時代顯示 ×3 與 ×9（`warehouses/warehouse.tl:49`，`warehouses/warehouse.tl:76-77`），貨物倉庫維護費也會隨年份成長。詳見：[成本、維護費與貸款](costs.html)。
 - 散裝、平板與一般貨物模組的花費與液體模組相同（`wh_bulk.module.lua:22-23`，`wh_flatbed.module.lua:22-23`，`wh_goods.module.lua:18-19`）。
 
 ```engine
-腳本給出兩個排放等級，第二個是第一個的兩倍（`warehouse.script.lua:342-343`）；貨物倉庫隨著庫存填滿從第一個過渡到第二個，庫存滿時為兩倍（`emissions.script.tl:237-249`）。模組實際收取的價格由引擎計算。
+腳本給出兩個排放等級，第二個是第一個的兩倍（`warehouse.script.lua:346-347`）；貨物倉庫隨著庫存填滿從第一個過渡到第二個，庫存滿時為兩倍（`emissions.script.tl:259-271`）。模組實際收取的價格由引擎計算。
 ```
 
 ## 貨物倉庫不做的事
@@ -69,7 +69,7 @@ fact: 0 | 在貨物倉庫卸下的貨物帶來的收益
 - **它不付錢。** 在貨物倉庫卸貨沒有收益；貨物只在抵達消費者時，依離來源地的直線距離支付一次（遊戲內實測，見 [貨運收益與配送時間](income.html)）。
 - **它不供貨給附近的城鎮或產業**：它們只從車輛接收貨物（官方 wiki）。
 - **它不是路線自動配置的目的地**，自動配置只尋找生產者與消費者；但在存放某種貨物的貨物倉庫旁的站點，這種貨物不會進入裝載清單，所以列車會在那裡把它卸下（見 [裝載與卸貨速度](loading.html)）。
-- **它不需要道路。** 入口會吸附到街道上，但貨物只透過車站的服務範圍移動（`warehouse.script.lua:386-389`，官方 wiki）。貨物倉庫視窗會顯示它的服務範圍（`gui/entity_window/warehouse/warehouse.tl:88-96`）。
+- **它不需要道路。** 入口會吸附到街道上，但貨物只透過車站的服務範圍移動（`warehouse.script.lua:394-397`，官方 wiki）。貨物倉庫視窗會顯示它的服務範圍（`gui/entity_window/warehouse/warehouse.tl:88-96`）。
 
 ```engine
 卸下的貨物去哪裡，以及存放中貨物的配送計時是否停止，都由引擎決定。沒有腳本凍結計時：官方 wiki 說專用模組會凍結，通用模組不會。

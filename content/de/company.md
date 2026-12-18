@@ -4,8 +4,8 @@ summary: Was deinen Unternehmensrang erhöht, was jeder Rang freischaltet, wie G
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | Unternehmensränge, von Junior bis Tycoon
 fact: ×12,5 | Weltbevölkerung für Rang 15, verglichen mit dem Start
 fact: ×0,75 | Einnahmen auf Rang 15 mit Inflation Normal
@@ -16,7 +16,7 @@ Dein Unternehmensrang kommt nicht von Geld oder Lieferungen, sondern von der **B
 
 ## Was den Rang erhöht
 
-- Das Spiel merkt sich die **Weltbevölkerung zu Spielbeginn**: die Einwohner aller Städte (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- Das Spiel merkt sich die **Weltbevölkerung zu Spielbeginn**: die Einwohner aller Städte (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Dann vergleicht es die **höchste** je erreichte Weltbevölkerung mit diesem Startwert (`company_growth.script.tl:25-27`). Der Wert steigt nur: Schrumpfende Städte kosten dich nie einen Rang.
 - Rang 1 wird beim Startwert erreicht, Rang 15 bei etwa dem **12,5-Fachen** (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - In Kampagnenmissionen und im Karteneditor gibt es keinen Rang (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Mit **Inflation** sinken alle Fracht- und Passagiereinnahmen gleichmäßig von �
 
 | Inflation | Einnahmen auf Rang 15 | Quelle |
 |---|---|---|
-| Aus | ×1 (keine Änderung) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Aus | ×1 (keine Änderung) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Niedrig | ×0,9 | |
 | Normal | ×0,75 | |
-| Hoch | ×0,6 | |
-| Sehr hoch | ×0,5 | |
+| Hoch | ×0,675 | |
+| Sehr hoch | ×0,6 | |
 
 - Bei Normal kostet jeder Rang etwa 1,8 % der Einnahmen: ×0,96 auf Rang 3, ×0,875 auf Rang 8, ×0,75 auf Rang 15.
+- **Seit 40464** ergibt Hoch ×0,675 und Sehr hoch ×0,6. Vorher erstellte Spiele behalten die alten ×0,6 und ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - Inflation erhöht keine Kosten; die Kosten folgen dem Kalenderjahr (siehe [Kosten, Unterhalt und Kredite](costs.html)).
 - Ein höherer Rang macht auch neue Vertragsangebote seltener (siehe [Verträge](subsidies.html)).
 
@@ -77,14 +78,14 @@ Die meisten Vorteile sind durch **Genehmigungen** begrenzt. Ein Rang gibt Genehm
 
 - Genehmigungen **summieren sich** über die Ränge: Ein Vorteil, der 1 auf Rang 3 und 1 auf Rang 5 gibt, erlaubt ab Rang 5 zwei (`company_util.tl:51-56`).
 - Ein Gebäude gibt seine Genehmigung beim Abriss zurück: Das Spiel zählt, was steht (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Prospektionen, Marketingkampagnen und Begrünung verbrauchen beim Start eine Genehmigung (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). Das Baumenü zeigt dann **Bereits verwendet** oder **Abklingzeit** (`company_util.tl:207-226`).
-- Die **Marketing**-Genehmigung kommt **5 Jahre** nach jeder Kampagne zurück (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Prospektionen, Marketingkampagnen und Begrünung verbrauchen beim Start eine Genehmigung (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). Das Baumenü zeigt dann **Bereits verwendet** oder **Abklingzeit** (`company_util.tl:207-226`).
+- Die **Marketing**-Genehmigung kommt **5 Jahre** nach jeder Kampagne zurück (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Vorteil | Genehmigungen | Quelle |
 |---|---|---|
 | Hauptquartier | 1 auf Rang 1 | `hq.res.lua:6` |
 | Marketingkampagne | 1 auf Rang 4, zurück nach 5 Jahren | `marketing.res.lua:6-7` |
-| Industriebegrünung | je 1 auf Rang 3, 6, 9, 12 und 15 | `industry_greenify_tool.script.tl:101-102` |
+| Industriebegrünung | 1 auf Rang 3, 2 auf Rang 6, 3 auf Rang 9, 4 auf Rang 12, 5 auf Rang 15: insgesamt 15 | `industry_greenify_tool.script.tl:101-102` |
 | Reinigungsanlage | 15 auf Rang 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Wahrzeichen | je eines: Amphitheater 2, Grosser Leuchtturm 5, Burg des weissen Reihers 7, Schifffahrtsmuseum 9, Schloss Neuschwanstein 10, Freiheitsstatue 11, Sommerpalast 13, Opernhaus 14, Parlament 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Eine Prospektion sucht eine Ressource nahe einer Stadt und gründet dort bei Erf
 | Fisch | 2 | `exploration_fish.res.lua:9-11` |
 | Lehm | 3 | `exploration_clay.res.lua:9-11` |
 | Rohöl | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Getreide, Gemüse | 4, **eine gemeinsame Genehmigung** (Industrie) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Getreide, Gemüse | 4, **je eine** Genehmigung (vor 40464 gemeinsam) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Holz | 5 | `exploration_logs.res.lua:9-11` |
 | Kohle, Eisenerz | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Stein, Wolle | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Sand | 9 | `exploration_sand.res.lua:9-11` |
 | Gummi | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Jede Ressource hat **eine** Genehmigung, die beim Start der Prospektion verbraucht wird (`company.script.tl:451-462`).
-- Sie läuft bis zu **6 Monate**. Einmal im Monat versucht sie, die Industrie zu platzieren, mit einer Chance, die über die 6 Monate von 20 % auf 60 % steigt (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Ein Versuch scheitert auch, wenn das Spiel keinen Platz für diese Industrie nahe der Stadt findet (`company.script.tl:199-210`).
-- Scheitert der letzte Versuch, **kommt die Genehmigung zurück** und eine Benachrichtigung meldet es (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Pro Stadt und Ressource kann nur eine Prospektion gleichzeitig laufen (`company.script.tl:442-447`).
+- Jede Ressource hat **eine** Genehmigung, die beim Start der Prospektion verbraucht wird (`company.script.tl:452-463`).
+- Sie läuft bis zu **6 Monate**. Einmal im Monat versucht sie, die Industrie zu platzieren, mit einer Chance, die über die 6 Monate von 20 % auf 60 % steigt (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Ein Versuch scheitert auch, wenn das Spiel keinen Platz für diese Industrie nahe der Stadt findet (`company.script.tl:200-211`).
+- Scheitert der letzte Versuch, **kommt die Genehmigung zurück** und eine Benachrichtigung meldet es (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Pro Stadt und Ressource kann nur eine Prospektion gleichzeitig laufen (`company.script.tl:443-448`).
 
 ```engine
 Wo die neue Industrie stehen darf (makeIndustrySpawnProposal nahe der Stadt), entscheidet die Engine: Eine Fischprospektion weit weg vom Wasser oder eine Stadt ohne freies Land ringsum scheitert einfach und gibt die Genehmigung zurück.

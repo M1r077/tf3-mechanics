@@ -4,8 +4,8 @@ summary: 주민이 산업에 일자리를 얻는 방식, 부스트에 집계되�
 domain: industries
 official: gamemanual:simulation:industriescargos#booster
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 10 / 20 | 부스트에 필요한 근로자
 fact: 2년 | 한 번의 도착이 집계되는 기간
 fact: ×1.5–2.5 | 부스트 계수, 산업마다 고정

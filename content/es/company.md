@@ -4,8 +4,8 @@ summary: Qué sube el rango de tu empresa, qué desbloquea cada rango, cómo fun
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | rangos de empresa, de Júnior a Magnate
 fact: ×12,5 | de población mundial necesaria para el rango 15, respecto al inicio
 fact: ×0,75 | de ingresos en el rango 15 con Inflación Normal
@@ -16,7 +16,7 @@ El rango de tu empresa no viene del dinero ni de las entregas: viene de la **pob
 
 ## Qué sube el rango
 
-- El juego recuerda la **población mundial al inicio** de la partida: los habitantes de todas las localidades (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- El juego recuerda la **población mundial al inicio** de la partida: los habitantes de todas las localidades (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Después compara la población mundial **más alta** alcanzada con ese valor inicial (`company_growth.script.tl:25-27`). El valor solo sube: las localidades que encogen nunca te cuestan un rango.
 - El rango 1 se alcanza con el valor inicial y el rango 15 con unas **12,5 veces** ese valor (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - No hay rango en las misiones de campaña ni en el editor de mapas (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Con **Inflación**, todos los ingresos de carga y pasajeros bajan de forma regul
 
 | Inflación | Ingresos en el rango 15 | Fuente |
 |---|---|---|
-| Ninguna | ×1 (sin cambio) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Ninguna | ×1 (sin cambio) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Baja | ×0,9 | |
 | Normal | ×0,75 | |
-| Alta | ×0,6 | |
-| Muy alta | ×0,5 | |
+| Alta | ×0,675 | |
+| Muy alta | ×0,6 | |
 
 - En Normal, cada rango cuesta un 1,8 % de los ingresos: ×0,96 en el rango 3, ×0,875 en el rango 8, ×0,75 en el rango 15.
+- **Desde la 40464**, Alta da ×0,675 y Muy alta ×0,6. Las partidas creadas antes conservan los antiguos ×0,6 y ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - La Inflación no sube ningún coste; los costes siguen el año del calendario (ver [Costes, mantenimiento y préstamos](costs.html)).
 - Un rango más alto también hace más raras las nuevas ofertas de contratos (ver [Contratos](subsidies.html)).
 
@@ -77,14 +78,14 @@ La mayoría de las ventajas están limitadas por **permisos**. Un rango da permi
 
 - Los permisos **se suman** a lo largo de los rangos: una ventaja que da 1 en el rango 3 y 1 en el rango 5 permite 2 desde el rango 5 (`company_util.tl:51-56`).
 - Un edificio devuelve su permiso al ser demolido: el juego cuenta lo que está en pie (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Las prospecciones, las campañas de marketing y la ecologización gastan un permiso al empezar (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). El menú de construcción muestra entonces **Ya se ha usado** o **Tiempo de espera** (`company_util.tl:207-226`).
-- El permiso de **Marketing** vuelve **5 años** después de cada campaña (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Las prospecciones, las campañas de marketing y la ecologización gastan un permiso al empezar (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). El menú de construcción muestra entonces **Ya se ha usado** o **Tiempo de espera** (`company_util.tl:207-226`).
+- El permiso de **Marketing** vuelve **5 años** después de cada campaña (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Ventaja | Permisos | Fuente |
 |---|---|---|
 | Sede central | 1 en el rango 1 | `hq.res.lua:6` |
 | Campaña de marketing | 1 en el rango 4, vuelve tras 5 años | `marketing.res.lua:6-7` |
-| Ecologización industrial | 1 en los rangos 3, 6, 9, 12 y 15 | `industry_greenify_tool.script.tl:101-102` |
+| Ecologización industrial | 1 en el rango 3, 2 en el 6, 3 en el 9, 4 en el 12, 5 en el 15: 15 en total | `industry_greenify_tool.script.tl:101-102` |
 | Planta de limpieza | 15 en el rango 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Monumentos | uno de cada: Anfiteatro 2, Gran faro 5, Castillo de Himeji 7, Barco museo 9, Castillo de Neuschwanstein 10, Estatua de la Libertad 11, Palacio de Verano 13, Teatro de ópera 14, Palacio de Westminster 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Una prospección busca un recurso cerca de una localidad y, si tiene éxito, fun
 | Pescado | 2 | `exploration_fish.res.lua:9-11` |
 | Arcilla | 3 | `exploration_clay.res.lua:9-11` |
 | Crudo | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Grano, vegetales | 4, **un permiso compartido** (Industria) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Grano, vegetales | 4, un permiso **cada uno** (compartido antes de la 40464) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Troncos | 5 | `exploration_logs.res.lua:9-11` |
 | Carbón, mineral de hierro | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Piedra, lana | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Arena | 9 | `exploration_sand.res.lua:9-11` |
 | Caucho | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Cada recurso tiene **un** permiso, que se gasta al empezar la prospección (`company.script.tl:451-462`).
-- Dura hasta **6 meses**. Una vez al mes intenta colocar la industria, con una probabilidad que sube del 20 % al 60 % a lo largo de los 6 meses (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Un intento también falla cuando el juego no encuentra sitio para esa industria cerca de la localidad (`company.script.tl:199-210`).
-- Si el último intento falla, **el permiso vuelve** y una notificación lo indica (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Solo puede haber una prospección a la vez por localidad y recurso (`company.script.tl:442-447`).
+- Cada recurso tiene **un** permiso, que se gasta al empezar la prospección (`company.script.tl:452-463`).
+- Dura hasta **6 meses**. Una vez al mes intenta colocar la industria, con una probabilidad que sube del 20 % al 60 % a lo largo de los 6 meses (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Un intento también falla cuando el juego no encuentra sitio para esa industria cerca de la localidad (`company.script.tl:200-211`).
+- Si el último intento falla, **el permiso vuelve** y una notificación lo indica (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Solo puede haber una prospección a la vez por localidad y recurso (`company.script.tl:443-448`).
 
 ```engine
 Dónde puede situarse la nueva industria (makeIndustrySpawnProposal cerca de la localidad) lo decide el motor: una prospección de pescado lejos del agua, o una localidad sin terreno libre alrededor, simplemente falla y devuelve el permiso.

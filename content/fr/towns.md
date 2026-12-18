@@ -4,8 +4,8 @@ summary: D'où vient l'XP d'une ville, comment les six notes fixent son taux de 
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Les stocks de fret des bâtiments sont conservés quand une rue est améliorée (notes de version officielles).
 fact: 0 % | de croissance quand une note est Très insuffisant
 fact: ×1,5 | d'XP pour chaque niveau suivant (1 000 pour le niveau 2)
@@ -34,15 +34,15 @@ Chaque XP brute est multipliée par le **taux de croissance** de la ville (`town
 
 ## Le taux de croissance
 
-Le taux de croissance vient de deux notes de la fenêtre de la ville (`town_util.tl:607-633`, `town_util.tl:954-962`) :
+Le taux de croissance vient de deux notes de la fenêtre de la ville (`town_util.tl:548-574`, `town_util.tl:872-880`) :
 
-1. **Autorité municipale** : la **plus basse** de ses six notes, pas la moyenne (`town_util.tl:754-784`).
-2. **Apports** : les niveaux d'apport en passagers et en fret, en moyenne arrondie vers le haut (`town_util.tl:555-589`).
+1. **Autorité municipale** : la **plus basse** de ses six notes, pas la moyenne (`towns.script.tl:82-97`).
+2. **Apports** : les niveaux d'apport en passagers et en fret, en moyenne arrondie vers le haut (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Chaque note a six niveaux : une valeur de 0 à 1 coupée en sixièmes (`town_util.tl:983-985`). **Excellent** demande 5/6 = 83 % ou plus.
+- Chaque note a six niveaux : une valeur de 0 à 1 coupée en sixièmes (`town_util.tl:901-903`). **Excellent** demande 5/6 = 83 % ou plus.
 - Avec **une seule** note à Très insuffisant, l'autorité est Très insuffisant et le taux vaut **0 %** : la ville s'arrête, quoi que tu livres.
 - 100 % demande une autorité Excellent avec des apports Très bon ou mieux, ou une autorité Très bon avec des apports Excellent.
 - Ton **siège social** ajoute +5 % à la ville la plus proche, plusieurs extensions ajoutent +5 %, certaines moins ou rien ; la valeur est dans le fichier de chaque module (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Ce bonus multiplie le taux : il ne fait rien à 0 %.
@@ -55,20 +55,20 @@ Le taux de croissance vient de deux notes de la fenêtre de la ville (`town_util
 
 | Note | Ce qui la fait baisser | Source |
 |---|---|---|
-| **Réputation** | terrassement, démolition de bâtiments de la ville, arbres ou rochers retirés, contrats échoués ; chaque liaison principale coupée vers une autre ville −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Trafic** | rues encombrées dans la ville | `town_util.tl:445-456` |
-| **Bonheur** | part des voyageurs mécontents (au moins 15 personnes supposées) | `town_util.tl:479-503` |
-| **Livraison** | part des livraisons de fret en retard (voir [Revenus du fret](income.html)) | `town_util.tl:505-519` |
-| **Bruit** | bruit de la ville : 65 dB ou moins → note pleine, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Pollution** | pollution moyenne par case de 16 m de la zone de la ville, sur l'échelle logarithmique des scripts (« dB », pas un niveau sonore) : 60 → pleine, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Réputation** | terrassement, démolition de bâtiments de la ville, arbres ou rochers retirés, contrats échoués ; chaque liaison principale coupée vers une autre ville −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Trafic** | rues encombrées dans la ville; sans données de trafic, note pleine depuis la 40464 | `town_util.tl:384-396` |
+| **Bonheur** | part des voyageurs mécontents (au moins 15 personnes supposées) | `town_util.tl:420-444` |
+| **Livraison** | part des livraisons de fret en retard (voir [Revenus du fret](income.html)) | `town_util.tl:446-460` |
+| **Bruit** | bruit de la ville : 65 dB ou moins → note pleine, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Pollution** | pollution moyenne par case de 16 m de la zone de la ville, sur l'échelle logarithmique des scripts (« dB », pas un niveau sonore) : 60 → pleine, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 Les réglages de **sensibilité** déplacent ces limites : Réputation n'a que Désactivé / Activé, les cinq autres ont sept crans de Désactivé à Extrême, Normale valant ×1 (Bruit et Pollution montent plus haut : jusqu'à ×3,5 et ×5, contre ×3 pour les autres) ; Désactivé donne toujours la note pleine (`difficulty_util.tl:44-49`).
 
 ## Apports
 
-- **Passagers** : utilisation des lignes de la ville × 2, donc **50 % d'utilisation donnent la note pleine** (`town_util.tl:546-553`).
-- **Fret** : apport ÷ demande de chaque quartier (résidentiel, commercial, industriel), tous ses frets ensemble ; c'est le **meilleur** quartier qui compte, pas la moyenne (`town_util.tl:521-543`).
-- Une ville sans rien à approvisionner compte comme apports pleins. Une ville qui ne reçoit de toi ni passagers ni fret compte comme « aucune livraison » : taux de croissance 0 % (`town_util.tl:565-588`).
+- **Passagers** : utilisation des lignes de la ville × 2, donc **50 % d'utilisation donnent la note pleine** (`town_util.tl:487-494`).
+- **Fret** : apport ÷ demande de chaque quartier (résidentiel, commercial, industriel), tous ses frets ensemble ; c'est le **meilleur** quartier qui compte, pas la moyenne (`town_util.tl:462-470`).
+- Une ville sans rien à approvisionner compte comme apports pleins. Une ville qui ne reçoit de toi ni passagers ni fret compte comme « aucune livraison » : taux de croissance 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **Pas besoin de tous les habitants sur tes lignes : 50 % d'usage donne déjà la note passagers maximale.**
@@ -98,9 +98,9 @@ Le moteur calcule l'utilisation des lignes, la vitesse du trafic, les cartes de 
 - La fenêtre du bâtiment affiche un **Taux de consommation** : la vitesse à laquelle le bâtiment utilise son fret par rapport à son maximum (`town_building.tl:103-132`).
 - Depuis 40444, une amélioration de rue ne vide plus les stocks des bâtiments qu'elle touche (notes de version officielles : "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - L'XP et le paiement arrivent quand une unité entre dans le stock d'un bâtiment (`town_growth.script.tl:620-642`).
-- Un arrêt n'atteint que les bâtiments de sa zone de desserte. Leurs stocks peuvent être pleins alors que la ville dans son ensemble manque encore de fret : le fret qui ne rentre pas **reste alors dans le véhicule**, sauf si **Forcer le déchargement de tout le fret à l’arrivée** est coché (« Décharger le fret même si les stocks sont pleins. ») (`cargofilter_window.tl:757-763`), ce qui détruit ce qui ne rentre pas (voir [Vitesse de chargement et de déchargement](loading.html)).
-- Le fret resté à bord déclenche la notification **Problème de déchargement du fret** : « {cargoCount} unités de fret de {vehicle} n’ont pas été déchargées sur la ligne. » (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`) ; son libellé de type est **Fret non déchargé** (`cargo_rtc_warning.res.lua:6`).
-- **Demandes de fret urbain** (« Choisissez le nombre maximal de demandes de fret par ville. ») : 2, 4 ou 6, 2 par défaut (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Les scripts ajoutent les demandes selon le niveau (plus haut) et transmettent cette valeur au moteur.
+- Un arrêt n'atteint que les bâtiments de sa zone de desserte. Leurs stocks peuvent être pleins alors que la ville dans son ensemble manque encore de fret : le fret qui ne rentre pas **reste alors dans le véhicule**, sauf si **Forcer le déchargement de tout le fret à l’arrivée** est coché (« Décharger le fret même si les stocks sont pleins. ») (`cargofilter_window.tl:818-827`), ce qui détruit ce qui ne rentre pas (voir [Vitesse de chargement et de déchargement](loading.html)).
+- Le fret resté à bord déclenche la notification **Problème de déchargement du fret** : « {cargoCount} unités de fret de {vehicle} n’ont pas été déchargées sur la ligne. » (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`) ; son libellé de type est **Fret non déchargé** (`cargo_rtc_warning.res.lua:6`).
+- **Demandes de fret urbain** (« Choisissez le nombre maximal de demandes de fret par ville. ») : 2, 4 ou 6, 2 par défaut (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Les scripts ajoutent les demandes selon le niveau (plus haut) et transmettent cette valeur au moteur.
 
 ```engine
 La vitesse à laquelle un bâtiment consomme son stock (consumeFrequency), le bâtiment d'une zone de desserte qui reçoit chaque unité, ce qui arrive au fret transporté en boucle et la façon dont le moteur utilise Demandes de fret urbain sont gérés côté moteur.
@@ -109,7 +109,7 @@ La vitesse à laquelle un bâtiment consomme son stock (consumeFrequency), le b�
 ## Peut-on empêcher une ville de grandir ?
 
 - Dans une partie normale, il n'y a **aucun réglage** de taille maximale des villes (`difficulty_util.tl:90-199`).
-- En **mode bac à sable**, la fenêtre de la ville a une carte **Capacités cibles du district** avec **Activer le développement des villes** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Décochée, la ville ne reçoit pas d'XP et n'est pas redimensionnée ; la fenêtre affiche **Développement urbain inactif** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- En **mode bac à sable**, la fenêtre de la ville a une carte **Capacités cibles du district** avec **Activer le développement des villes** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Décochée, la ville ne reçoit pas d'XP et n'est pas redimensionnée ; la fenêtre affiche **Développement urbain inactif** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Sans bac à sable, les seuls moyens sont indirects : une ville ne grandit qu'avec tes passagers et ton fret, et une seule note Très insuffisant l'arrête (plus haut).
 
 ## Bon à savoir

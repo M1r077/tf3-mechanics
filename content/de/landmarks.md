@@ -4,10 +4,10 @@ summary: Was jedes Wahrzeichen an Fracht kostet, wann es freigeschaltet wird und
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | Wahrzeichen: 9 im Basisspiel (Ränge 2 bis 15), 3 weitere mit den DLC-Paketen (Rang 1)
-fact: +20 % / +25 % / -20 % / -25 % | Höchstgeschwindigkeit, Verschmutzung oder Komfort für die Fahrzeuge seiner Stadt
+fact: +20 % / +25 % / -60 % / -25 % | Höchstgeschwindigkeit, Verschmutzung oder Komfort für die Fahrzeuge seiner Stadt
 fact: ×0 bis ×4 | benötigte Fracht, mit der Einstellung Benötigte Ressourcen für Wahrzeichen
 fact: 2-4 Jahre | zwischen zwei UFOs
 ---
@@ -22,11 +22,11 @@ Fracht bei **Benötigte Ressourcen für Wahrzeichen** ×1 (Normal).
 |---|---|---|---|---|
 | **Amphitheater** | 2 | 800 Stein | Strassenfahrzeuge: Lärm **-25 %** | `arena.con.lua:10`, `arena.con.lua:20-26`, `arena.con.lua:39` |
 | **Grosser Leuchtturm** | 5 | 1.200 Stein, 200 Treibstoff | Schiffe: Höchstgeschwindigkeit **+20 %** | `lighthouse.con.lua:10`, `lighthouse.con.lua:14`, `lighthouse.con.lua:29`, `lighthouse.con.lua:48` |
-| **Burg des weissen Reihers** | 7 | 1.200 Stein, 400 Bretter | Züge: Verschmutzung **-20 %** | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
+| **Burg des weissen Reihers** | 7 | 1.200 Stein, 400 Bretter | Züge: Verschmutzung **-60 %** (-20 % wenn vor 40464 gebaut, abgeleitet) | `white_heron_castle.con.lua:10`, `white_heron_castle.con.lua:14`, `white_heron_castle.con.lua:28`, `white_heron_castle.con.lua:47` |
 | **Schifffahrtsmuseum** | 9 | 600 Holz, 600 Bretter, 200 Stoff | Schiffe: Komfort **+25 %** | `ship_museum.con.lua:10-18`, `ship_museum.con.lua:36`, `ship_museum.con.lua:55` |
 | **Schloss Neuschwanstein** | 10 | 1.000 Stein, 600 Bretter, 200 Farbstoffe | Strassenfahrzeuge: Komfort **+25 %** | `neuschwanstein.con.lua:10-18`, `neuschwanstein.con.lua:36`, `neuschwanstein.con.lua:55` |
-| **Freiheitsstatue** | 11 | 800 Stein, 400 Stahl, 400 Blech | Schiffe: Verschmutzung **-20 %** | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
-| **Sommerpalast** | 13 | 600 Stein, 300 Bretter, 300 Farbstoffe, 300 Möbel | Flugzeuge: Verschmutzung **-20 %** | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
+| **Freiheitsstatue** | 11 | 800 Stein, 400 Stahl, 400 Blech | Schiffe: Verschmutzung **-60 %** (-20 % wenn vor 40464 gebaut, abgeleitet) | `statue_of_liberty.con.lua:10-18`, `statue_of_liberty.con.lua:38`, `statue_of_liberty.con.lua:57` |
+| **Sommerpalast** | 13 | 600 Stein, 300 Bretter, 300 Farbstoffe, 300 Möbel | Flugzeuge: Verschmutzung **-60 %** (-20 % wenn vor 40464 gebaut, abgeleitet) | `summer_palace.con.lua:10-22`, `summer_palace.con.lua:44`, `summer_palace.con.lua:63` |
 | **Opernhaus** | 14 | 800 Stein, 400 Glas, 400 Blech, 400 Stoff | Züge: Komfort **+25 %** | `opera_house.con.lua:10-22`, `opera_house.con.lua:44`, `opera_house.con.lua:63` |
 | **Parlament** | 15 | 800 Stein, 400 Bretter, 400 Glas, 400 Möbel | Strassenfahrzeuge, Züge, Schiffe und Flugzeuge: Höchstgeschwindigkeit **+20 %** | `westminster.con.lua:10-22`, `westminster.con.lua:45`, `westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ Fracht bei **Benötigte Ressourcen für Wahrzeichen** ×1 (Normal).
 
 ## Ein Wahrzeichen bauen
 
-- Die Baustelle hat **4 Stufen**. Sie steigt, während Fracht ankommt: Stufe 2 bei einem Drittel der gesamten Fracht, Stufe 3 bei zwei Dritteln, fertig bei 100 %. Jede Fracht zählt nur bis zu ihrer eigenen Menge, zusätzlicher Stein ersetzt also keine fehlenden Bretter (`landmarks.script.tl:34-46`).
-- Der Bonus wirkt erst, wenn das Wahrzeichen **fertig** ist (`landmark_util_serialized.tl:393-395`). Dann erscheint die Meldung „Bau abgeschlossen“ (`landmarks.script.tl:49-61`).
-- Die Einstellung **Benötigte Ressourcen für Wahrzeichen** multipliziert die gesamte Fracht: Keine ×0, Niedrig ×0,5, Normal ×1, Hoch ×2 oder Sehr hoch ×4. Die Vorgaben sind Easy ×0,5, Normal ×1, Hard ×2, Very Hard ×4. Bei ×0 ist ein Wahrzeichen fertig, sobald es platziert ist (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:38`, `landmarks.script.tl:46`).
+- Die Baustelle hat **4 Stufen**. Sie steigt, während Fracht ankommt: Stufe 2 bei einem Drittel der gesamten Fracht, Stufe 3 bei zwei Dritteln, fertig bei 100 %. Jede Fracht zählt nur bis zu ihrer eigenen Menge, zusätzlicher Stein ersetzt also keine fehlenden Bretter (`landmarks.script.tl:65-73`).
+- Der Bonus wirkt erst, wenn das Wahrzeichen **fertig** ist (`landmark_util_serialized.tl:393-395`). Dann erscheint die Meldung „Bau abgeschlossen“ (`landmarks.script.tl:76-88`).
+- Die Einstellung **Benötigte Ressourcen für Wahrzeichen** multipliziert die gesamte Fracht: Keine ×0, Niedrig ×0,5, Normal ×1, Hoch ×2 oder Sehr hoch ×4. Die Vorgaben sind Easy ×0,5, Normal ×1, Hard ×2, Very Hard ×4. Bei ×0 ist ein Wahrzeichen fertig, sobald es platziert ist (`difficulty_util.tl:40`, `difficulty_util.tl:107`, `difficulty_util.tl:135`, `difficulty_util.tl:162`, `difficulty_util.tl:189`, `landmarks.script.tl:65`, `landmarks.script.tl:73`).
 
 ## Wer den Bonus bekommt
 
-- Der Bonus geht an die Stadt, die **dem Wahrzeichen am nächsten** liegt, und an die Fahrzeuge der genannten Verkehrsart, deren nächste Stadt diese Stadt ist (`landmark_util.tl:6-47`, `landmarks.script.tl:208-236`).
-- Fährt ein Fahrzeug in das Gebiet einer anderen Stadt, übernimmt es deren Boni und verliert die alten (`landmarks.script.tl:279-299`).
+- Der Bonus geht an die Stadt, die **dem Wahrzeichen am nächsten** liegt, und an die Fahrzeuge der genannten Verkehrsart, deren nächste Stadt diese Stadt ist (`landmark_util.tl:6-47`, `landmarks.script.tl:244-272`).
+- Fährt ein Fahrzeug in das Gebiet einer anderen Stadt, übernimmt es deren Boni und verliert die alten (`landmarks.script.tl:315-342`).
 - Boni mehrerer Wahrzeichen in derselben Stadt **addieren sich**: zweimal +20 % Höchstgeschwindigkeit ergeben +40 % (`landmark_util.tl:46`, `vehicle_modifier.script.tl:3-16`).
 
 ```engine
@@ -89,6 +89,6 @@ Eine Feier ist das kleine Fest, das über einer Stadt angezeigt wird, wenn etwas
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: Neun Basis-Wahrzeichen, eines pro Rang von 2 bis 15, plus drei DLC-Wahrzeichen auf Rang 1, jedes aus gelieferter Fracht in 4 Stufen gebaut, skaliert durch Benötigte Ressourcen für Wahrzeichen ×0 bis ×4. Fertig gibt jedes einen Bonus (+20 % oder +25 % Höchstgeschwindigkeit, -20 % Verschmutzung, -25 % Lärm oder +25 % Komfort) an die Fahrzeuge einer Verkehrsart in seiner nächsten Stadt; Boni addieren sich. Feiern geben 50 % oder 20 % Ruf; alle 2 bis 4 Jahre kommt ein UFO.
+scripts: Neun Basis-Wahrzeichen, eines pro Rang von 2 bis 15, plus drei DLC-Wahrzeichen auf Rang 1, jedes aus gelieferter Fracht in 4 Stufen gebaut, skaliert durch Benötigte Ressourcen für Wahrzeichen ×0 bis ×4. Fertig gibt jedes einen Bonus (+20 % oder +25 % Höchstgeschwindigkeit, -60 % Verschmutzung, -25 % Lärm oder +25 % Komfort) an die Fahrzeuge einer Verkehrsart in seiner nächsten Stadt; Boni addieren sich. Feiern geben 50 % oder 20 % Ruf; alle 2 bis 4 Jahre kommt ein UFO.
 result: adds
 ```

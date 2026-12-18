@@ -4,8 +4,8 @@ summary: What raises your company rank, what each rank unlocks, how permits and 
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | company ranks, from Junior to Tycoon
 fact: ×12.5 | world population needed for rank 15, compared with the start
 fact: ×0.75 | income at rank 15 with Inflation Normal
@@ -16,7 +16,7 @@ Your company rank does not come from money or deliveries: it comes from the **po
 
 ## What raises the rank
 
-- The game remembers the **world population at the start** of the game: the residents of all towns (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- The game remembers the **world population at the start** of the game: the residents of all towns (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - It then compares the **highest** world population ever reached with that start value (`company_growth.script.tl:25-27`). The value only goes up: towns that shrink never cost you a rank.
 - Rank 1 is reached at the start value, rank 15 at about **12.5 times** it (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - There is no rank in campaign missions and in the map editor (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ With **Inflation**, all cargo and passenger income falls evenly from ×1 at rank
 
 | Inflation | Income at rank 15 | Source |
 |---|---|---|
-| None | ×1 (no change) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| None | ×1 (no change) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Low | ×0.9 | |
 | Normal | ×0.75 | |
-| High | ×0.6 | |
-| Very High | ×0.5 | |
+| High | ×0.675 | |
+| Very High | ×0.6 | |
 
 - At Normal, each rank costs about 1.8 % of income: ×0.96 at rank 3, ×0.875 at rank 8, ×0.75 at rank 15.
+- **Since 40464**, High gives ×0.675 and Very High ×0.6. Games created before keep the old ×0.6 and ×0.5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - Inflation does not raise any cost; costs follow the calendar year (see [Costs, upkeep and loans](costs.html)).
 - A higher rank also makes new subsidy offers rarer (see [Subsidies](subsidies.html)).
 
@@ -77,14 +78,14 @@ Most perks are limited by **permits**. A rank gives permits for a perk; each bui
 
 - Permits **add up** over the ranks: a perk that gives 1 at rank 3 and 1 at rank 5 allows 2 from rank 5 on (`company_util.tl:51-56`).
 - A building gives its permit back when it is demolished: the game counts what is standing (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Prospections, Marketing Campaigns and Greenification use a permit up when they start (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). The build menu then shows **Already Used** or **Cooldown** (`company_util.tl:207-226`).
-- The **Marketing** permit comes back **5 years** after each campaign (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Prospections, Marketing Campaigns and Greenification use a permit up when they start (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). The build menu then shows **Already Used** or **Cooldown** (`company_util.tl:207-226`).
+- The **Marketing** permit comes back **5 years** after each campaign (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Perk | Permits | Source |
 |---|---|---|
 | Headquarters | 1 at rank 1 | `hq.res.lua:6` |
 | Marketing Campaign | 1 at rank 4, back after 5 years | `marketing.res.lua:6-7` |
-| Industry Greenification | 1 at rank 3, 6, 9, 12 and 15 | `industry_greenify_tool.script.tl:101-102` |
+| Industry Greenification | 1 at rank 3, 2 at rank 6, 3 at rank 9, 4 at rank 12, 5 at rank 15: 15 in total | `industry_greenify_tool.script.tl:101-102` |
 | Cleaning Plant | 15 at rank 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Landmarks | one each: Amphitheater 2, Great Lighthouse 5, White Heron Castle 7, Ship Museum 9, Castle Neuschwanstein 10, Statue of Liberty 11, Summer Palace 13, Opera House 14, Houses of Parliament 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ A prospection looks for a resource near a town and, when it succeeds, founds a n
 | Fish | 2 | `exploration_fish.res.lua:9-11` |
 | Clay | 3 | `exploration_clay.res.lua:9-11` |
 | Crude oil | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Grain, vegetables | 4, **one shared permit** (Industry) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Grain, vegetables | 4, one permit **each** (shared before 40464) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Logs | 5 | `exploration_logs.res.lua:9-11` |
 | Coal, iron ore | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Stone, wool | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Sand | 9 | `exploration_sand.res.lua:9-11` |
 | Rubber | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Each resource has **one** permit, used when the prospection starts (`company.script.tl:451-462`).
-- It runs for up to **6 months**. Once a month it tries to place the industry, with a chance rising from 20 % to 60 % over the 6 months (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- A try also fails when the game finds no place for that industry near the town (`company.script.tl:199-210`).
-- If the last try fails, **the permit comes back** and a notification says so (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Only one prospection per town and resource can run at a time (`company.script.tl:442-447`).
+- Each resource has **one** permit, used when the prospection starts (`company.script.tl:452-463`).
+- It runs for up to **6 months**. Once a month it tries to place the industry, with a chance rising from 20 % to 60 % over the 6 months (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- A try also fails when the game finds no place for that industry near the town (`company.script.tl:200-211`).
+- If the last try fails, **the permit comes back** and a notification says so (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Only one prospection per town and resource can run at a time (`company.script.tl:443-448`).
 
 ```engine
 Where the new industry may stand (makeIndustrySpawnProposal near the town) is decided by the engine: a fish prospection far from water, or a town with no free land around it, simply fails and gives the permit back.

@@ -4,8 +4,8 @@ summary: 小型与大型船只，哪种码头接收哪种船，码头的终点�
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | 船只尺寸：小型与大型
 fact: 1, 2, 4 | 每个码头的终点站数
 fact: 27 | 基础游戏中的船只数

@@ -4,8 +4,8 @@ summary: Cosa fa salire il grado della tua azienda, cosa sblocca ogni grado, com
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | gradi azienda, da Apprendista a Magnate
 fact: ×12,5 | di popolazione mondiale necessaria per il grado 15, rispetto all'inizio
 fact: ×0,75 | di entrate al grado 15 con Inflazione Normale
@@ -16,7 +16,7 @@ Il grado della tua azienda non viene dal denaro né dalle consegne: viene dalla 
 
 ## Cosa fa salire il grado
 
-- Il gioco ricorda la **popolazione mondiale all'inizio** della partita: gli abitanti di tutte le cittadine (`company.script.tl:392-396`, `company_util.tl:365-371`).
+- Il gioco ricorda la **popolazione mondiale all'inizio** della partita: gli abitanti di tutte le cittadine (`company.script.tl:393-397`, `company_util.tl:365-371`).
 - Poi confronta la popolazione mondiale **più alta** mai raggiunta con quel valore iniziale (`company_growth.script.tl:25-27`). Il valore sale soltanto: le cittadine che si riducono non ti costano mai un grado.
 - Il grado 1 si raggiunge al valore iniziale, il grado 15 a circa **12,5 volte** tanto (`company_progression_util.tl:6-14`, `company_progression_util.tl:95-120`, `town_growth_function.tl:13-20`).
 - Non c'è grado nelle missioni della campagna né nell'editor di mappe (`company_growth.script.tl:74-79`).
@@ -61,13 +61,14 @@ Con l'**Inflazione**, tutte le entrate da merci e passeggeri calano in modo unif
 
 | Inflazione | Entrate al grado 15 | Fonte |
 |---|---|---|
-| Nessuna | ×1 (nessun cambiamento) | `difficulty_util.tl:50`, `mod.script.tl:695-698` |
+| Nessuna | ×1 (nessun cambiamento) | `difficulty_util.tl:50`, `mod.script.tl:713-720` |
 | Ridotta | ×0,9 | |
 | Normale | ×0,75 | |
-| Elevata | ×0,6 | |
-| Molto elevata | ×0,5 | |
+| Elevata | ×0,675 | |
+| Molto elevata | ×0,6 | |
 
 - A Normale, ogni grado costa circa l'1,8 % delle entrate: ×0,96 al grado 3, ×0,875 al grado 8, ×0,75 al grado 15.
+- **Dalla 40464**, Elevata dà ×0,675 e Molto elevata ×0,6. Le partite create prima mantengono i vecchi ×0,6 e ×0,5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`).
 - L'Inflazione non aumenta alcun costo; i costi seguono l'anno del calendario (vedi [Costi, manutenzione e prestiti](costs.html)).
 - Un grado più alto rende anche più rare le nuove offerte di contratti (vedi [Contratti](subsidies.html)).
 
@@ -77,14 +78,14 @@ La maggior parte dei vantaggi è limitata da **permessi**. Un grado dà permessi
 
 - I permessi **si sommano** di grado in grado: un vantaggio che ne dà 1 al grado 3 e 1 al grado 5 ne consente 2 dal grado 5 in poi (`company_util.tl:51-56`).
 - Un edificio restituisce il suo permesso quando viene demolito: il gioco conta ciò che è in piedi (`company_util.tl:143-163`, `company_util.tl:203-206`).
-- Prospezioni, campagne marketing e inverdimento consumano un permesso all'avvio (`company.script.tl:416-423`, `company.script.tl:459-462`, `company.script.tl:496-500`). Il menu di costruzione mostra allora **Già utilizzato** o **Ricarica** (`company_util.tl:207-226`).
-- Il permesso **Marketing** torna **5 anni** dopo ogni campagna (`marketing.res.lua:6-7`, `company.script.tl:66-94`).
+- Prospezioni, campagne marketing e inverdimento consumano un permesso all'avvio (`company.script.tl:417-424`, `company.script.tl:460-463`, `company.script.tl:495-499`). Il menu di costruzione mostra allora **Già utilizzato** o **Ricarica** (`company_util.tl:207-226`).
+- Il permesso **Marketing** torna **5 anni** dopo ogni campagna (`marketing.res.lua:6-7`, `company.script.tl:67-95`).
 
 | Vantaggio | Permessi | Fonte |
 |---|---|---|
 | Sede centrale | 1 al grado 1 | `hq.res.lua:6` |
 | Campagna marketing | 1 al grado 4, torna dopo 5 anni | `marketing.res.lua:6-7` |
-| Inverdimento dell’industria | 1 ai gradi 3, 6, 9, 12 e 15 | `industry_greenify_tool.script.tl:101-102` |
+| Inverdimento dell’industria | 1 al grado 3, 2 al 6, 3 al 9, 4 al 12, 5 al 15: 15 in totale | `industry_greenify_tool.script.tl:101-102` |
 | Impianto di bonifica | 15 al grado 10 | `pollution_cleanup_facility.con.lua:106-108` |
 | Monumenti | uno ciascuno: Anfiteatro 2, Grande faro 5, Castello dell'airone bianco 7, Museo navale 9, Castello di Neuschwanstein 10, Statua della Libertà 11, Palazzo d'estate 13, Teatro dell'opera 14, Parlamento 15 | `arena.con.lua:39`, `lighthouse.con.lua:48`, `white_heron_castle.con.lua:47`, `ship_museum.con.lua:55`, `neuschwanstein.con.lua:55`, `statue_of_liberty.con.lua:57`, `summer_palace.con.lua:63`, `opera_house.con.lua:63`, `westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ Una prospezione cerca una risorsa vicino a una cittadina e, se riesce, vi fonda 
 | Pesce | 2 | `exploration_fish.res.lua:9-11` |
 | Argilla | 3 | `exploration_clay.res.lua:9-11` |
 | Petrolio grezzo | 4 | `exploration_crude_oil.res.lua:9-11` |
-| Cereali, verdure | 4, **un solo permesso condiviso** (Industria) | `exploration_grain.res.lua:9`, `exploration_vegetables.res.lua:9`, `permit_key_farm.res.lua:6` |
+| Cereali, verdure | 4, un permesso **ciascuno** (condiviso prima della 40464) | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | Tronchi | 5 | `exploration_logs.res.lua:9-11` |
 | Carbone, minerale di ferro | 6 | `exploration_coal.res.lua:9-11`, `exploration_iron_ore.res.lua:9-11` |
 | Pietra, lana | 8 | `exploration_stone.res.lua:9-11`, `exploration_wool.res.lua:9-11` |
 | Sabbia | 9 | `exploration_sand.res.lua:9-11` |
 | Gomma | 12 | `exploration_rubber.res.lua:9-11` |
 
-- Ogni risorsa ha **un** permesso, consumato all'avvio della prospezione (`company.script.tl:451-462`).
-- Dura fino a **6 mesi**. Una volta al mese prova a piazzare l'industria, con una probabilità che sale dal 20 % al 60 % nei 6 mesi (`company_util.tl:14-17`, `company.script.tl:299-307`, `company.script.tl:130-142`).
-- Un tentativo fallisce anche quando il gioco non trova posto per quell'industria vicino alla cittadina (`company.script.tl:199-210`).
-- Se l'ultimo tentativo fallisce, **il permesso torna** e una notifica lo segnala (`company.script.tl:106-126`, `company.script.tl:170-181`).
-- Può essere attiva una sola prospezione alla volta per cittadina e risorsa (`company.script.tl:442-447`).
+- Ogni risorsa ha **un** permesso, consumato all'avvio della prospezione (`company.script.tl:452-463`).
+- Dura fino a **6 mesi**. Una volta al mese prova a piazzare l'industria, con una probabilità che sale dal 20 % al 60 % nei 6 mesi (`company_util.tl:14-17`, `company.script.tl:300-308`, `company.script.tl:131-143`).
+- Un tentativo fallisce anche quando il gioco non trova posto per quell'industria vicino alla cittadina (`company.script.tl:200-211`).
+- Se l'ultimo tentativo fallisce, **il permesso torna** e una notifica lo segnala (`company.script.tl:107-127`, `company.script.tl:171-182`).
+- Può essere attiva una sola prospezione alla volta per cittadina e risorsa (`company.script.tl:443-448`).
 
 ```engine
 Dove può sorgere la nuova industria (makeIndustrySpawnProposal vicino alla cittadina) lo decide il motore: una prospezione di pesce lontana dall'acqua, o una cittadina senza terreno libero intorno, semplicemente fallisce e restituisce il permesso.

@@ -4,8 +4,8 @@ summary: Ce que signifient les caractéristiques des véhicules, comment fonctio
 domain: vehicles
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 5 | niveaux d'état, de Très mauvais à Très bon, 20 % chacun
 fact: 20 % | état qui déclenche l'avertissement État du véhicule
 fact: 6 × | le coût d'exploitation annuel de base : le prix d'un véhicule
@@ -17,7 +17,7 @@ Chaque véhicule a des caractéristiques fixes (vitesse, capacité, vitesse de c
 ## Les caractéristiques dans le magasin de véhicules
 
 - Le magasin affiche chaque caractéristique sous forme de barre. La barre utilise une échelle fixe par type de transport, qui change avec l'année (par exemple vitesse de chargement des navires : 10 à 45 à partir de 2003). Elle ne compare pas le véhicule aux autres véhicules (`vehicle_util.tl:210-245`, `vehicle_util.tl:259-268`).
-- Pour un train, le magasin affiche la vitesse de chargement **la plus élevée** de toutes ses parties (`vehicle_store_util.tl:333`).
+- Pour un train, le magasin affiche la vitesse de chargement **la plus élevée** de toutes ses parties (`vehicle_store_util.tl:348`).
 - Un véhicule dont le fichier ne fixe ni vitesse de chargement, ni bruit, ni pollution, ni confort reçoit une valeur calculée à partir de ses autres caractéristiques (année, vitesse, puissance, poids, taille) (`model_metadata_util.lua:395-417`, `vehicle_metadata_util.lua:233-256`). La vitesse de chargement calculée est arrondie à 0,5 et jamais inférieure à 1 (`vehicle_metadata_util.lua:267-269`).
 
 ## Quel véhicule charge le plus vite ?
@@ -50,14 +50,14 @@ La façon dont la vitesse de chargement du véhicule, le facteur de chargement d
 | jusqu'à 20 % | **Très mauvais** | `vehicle_util.tl:159-172` |
 
 - L'état d'un train est la **moyenne** de tous ses wagons et locomotives (`vehicle_util.tl:285-295`).
-- Un véhicule usé perd vitesse maximale, puissance et confort, et gagne bruit, pollution et coûts d'exploitation (`vehicle_store_util.tl:236-258`). L'ampleur, et l'état à partir duquel cela commence, sont des valeurs du moteur. La fenêtre du véhicule liste ces pénalités sous **État**.
-- La force de ces pénalités est réglée par **Effet de la maintenance des véhicules** (Aucun(e), Bas, Moyen, Élevée, Très élevée) ; avec Aucun(e), l'état n'a aucun effet (`difficulty_util.tl:42`, `mod.script.tl:242-246`, `vehicle_store_util.tl:166-168`, `vehicle_store_util.tl:216-228`). Détails : [Coûts, entretien et emprunts](costs.html).
-- Sur un train tiré par une locomotive, la partie rouge de la barre **Confort** n'est pas que de l'usure. Le confort du train est le plus bas des véhicules qui ont des sièges, mais le confort après usure est la moyenne de **tous** les véhicules, et la locomotive compte pour 0. Une locomotive et 2 voitures affichent donc au plus 2/3 du confort, même neuves. Cela n'apparaît que si les pénalités d'état sont actives (réglage ci-dessus) (`vehicle_store_util.tl:299-307`, `vehicle_store_util.tl:369-371`, `vehicle_eow.script.tl:459-460`).
-- À **20 %** ou moins, tu reçois l'avertissement **État du véhicule**. Il reste jusqu'à ce que le véhicule repasse au-dessus de **30 %** (`notifications.script.tl:310-318`).
-- Un véhicule cloné est un nouvel achat : état 100 %, nouvelle date d'achat (`manager_window.tl:8744-8748`).
+- Un véhicule usé perd vitesse maximale, puissance et confort, et gagne bruit, pollution et coûts d'exploitation (`vehicle_store_util.tl:248-270`). L'ampleur, et l'état à partir duquel cela commence, sont des valeurs du moteur. La fenêtre du véhicule liste ces pénalités sous **État**.
+- La force de ces pénalités est réglée par **Effet de la maintenance des véhicules** (Aucun(e), Bas, Moyen, Élevée, Très élevée) ; avec Aucun(e), l'état n'a aucun effet (`difficulty_util.tl:42`, `mod.script.tl:256-260`, `vehicle_store_util.tl:178-180`, `vehicle_store_util.tl:228-240`). Détails : [Coûts, entretien et emprunts](costs.html).
+- Sur un train, la barre **Confort** après usure prend le confort le plus bas des éléments avec des places, comme pour un train neuf ; la locomotive ne la fait pas baisser. Avant la 40464, la locomotive comptait pour 0 dans une moyenne : 1 locomotive et 2 voitures affichaient au plus 2/3 du confort (`vehicle_store_util.tl:311-322`, `vehicle_eow.script.tl:459-460`).
+- À **20 %** ou moins, tu reçois l'avertissement **État du véhicule**. Il reste jusqu'à ce que le véhicule repasse au-dessus de **30 %** (`notifications.script.tl:309-317`).
+- Un véhicule cloné est un nouvel achat : état 100 %, nouvelle date d'achat (`manager_window.tl:8776-8780`).
 
 ```engine
-La vitesse à laquelle l'état baisse, ce que rétablit un passage à une station de maintenance, et l'ampleur de chaque pénalité (getMaintenanceTopSpeedPenalty et les autres) sont des valeurs du moteur. Chaque modèle de véhicule peut aussi fixer sa propre pénalité de vitesse maximale par niveau (`vehicle_store_util.tl:250-253`).
+La vitesse à laquelle l'état baisse, ce que rétablit un passage à une station de maintenance, et l'ampleur de chaque pénalité (getMaintenanceTopSpeedPenalty et les autres) sont des valeurs du moteur. Chaque modèle de véhicule peut aussi fixer sa propre pénalité de vitesse maximale par niveau (`vehicle_store_util.tl:262-265`).
 ```
 
 ## Dépôts et stations de maintenance
@@ -66,17 +66,17 @@ Les véhicules sont entretenus par un dépôt ou une station de maintenance proc
 
 | Bâtiment | Réserve de maintenance | Rayon | Véhicules stockés | Source |
 |---|---|---|---|---|
-| Dépôt ferroviaire | 6 | 800 m | 5 | `rail_depot.script.lua:341-349` |
-| Station de maintenance ferroviaire | 12 | 800 m | – | `rail_maint_station.script.lua:151-157` |
+| Dépôt ferroviaire | 6 | 800 m | 5 | `rail_depot.script.lua:545-553` |
+| Station de maintenance ferroviaire | 12 | 800 m | – | `rail_maint_station.script.lua:221-227` |
 | Dépôt routier, dépôt de trams | 12 | 400 m | 10 / 8 | `road_depot.script.lua:189-198`, `tram_depot.script.lua:217-226` |
-| Station de maintenance routière | 16 | 600 m | – | `road_maint_station.script.lua:234-240` |
-| Dépôt naval | 8 | 1000 m | 5 | `water_depot.script.lua:370-379` |
-| Station de maintenance navale | 12 | 1400 m | – | `water_maint_station.script.lua:256-262` |
-| Hangar d'aérodrome ou d'aéroport | 16 | 550 m | 5 | `af_hangar.module.lua:272-280`, `ap_hangar.module.lua:455-463` |
+| Station de maintenance routière | 16 | 600 m | – | `road_maint_station.script.lua:362-368` |
+| Dépôt naval | 8 | 1000 m | 5 | `water_depot.script.lua:563-572` |
+| Station de maintenance navale | 12 | 1400 m | – | `water_maint_station.script.lua:431-437` |
+| Hangar d'aérodrome ou d'aéroport | 16 | 550 m | 5 | `af_hangar.module.lua:468-476`, `ap_hangar.module.lua:455-463` |
 | Héliport | 4 | 800 m | 5 | `heliport.script.lua:300-309` |
 
-- La fenêtre du bâtiment affiche « utilisé / réserve » (par exemple 14 / 12) et la liste des véhicules qu'il sert, avec leur état (`entity_window_util.tl:2010-2039`, `maintenance_station_eow.script.tl:188-215`).
-- Une réserve plus remplie rend le bâtiment plus bruyant et plus polluant : les émissions augmentent avec la part de la réserve utilisée (`emissions.script.tl:223-234`).
+- La fenêtre du bâtiment affiche « utilisé / réserve » (par exemple 14 / 12) et la liste des véhicules qu'il sert, avec leur état (`entity_window_util.tl:1985-2014`, `maintenance_station_eow.script.tl:188-215`).
+- Une réserve plus remplie rend le bâtiment plus bruyant et plus polluant : les émissions augmentent avec la part de la réserve utilisée (`emissions.script.tl:245-256`).
 - Une station de maintenance ferroviaire sert deux fois plus de trains qu'un dépôt ferroviaire : 12 contre 6.
 - Les stations de maintenance n'achètent ni ne stockent de véhicules, mais leur rayon est souvent plus grand que celui du dépôt : 600 m contre 400 m sur route, 1400 m contre 1000 m pour les navires. Les trams sont entretenus par le dépôt de trams et par la station de maintenance routière ; le dépôt routier n'entretient pas les trams (`tram_depot.script.lua:209`, `tram_depot.script.lua:226`).
 - Le wiki officiel conseille des points de passage pour faire passer les véhicules par un bâtiment de maintenance.
@@ -89,7 +89,7 @@ La station à laquelle un véhicule est affecté, ce qui se passe quand plus de 
 
 - Les véhicules du jeu de base n'ont pas de prix fixe : les coûts d'exploitation viennent de la vitesse et de la capacité, et le prix vaut **6 ×** le coût d'exploitation annuel de base, avant les réglages Coût des véhicules et Entretien des véhicules (`model_metadata_util.lua:548-549`). Cela fait exactement 6 ans de coûts d'exploitation seulement si les deux réglages sont égaux. Formule complète : [Coûts, entretien et emprunts](costs.html).
 - **Coût des véhicules** fait varier les prix de 50 % à 150 % (`post_run_util.tl:54-81`), et **Entretien des véhicules** fait varier les coûts d'exploitation de la même façon. Mesuré en jeu sur les 921 véhicules d'une sauvegarde, rechargée à 75 %, 100 % et 125 % : les coûts d'exploitation suivent le curseur (médiane ×0,75 et ×1,25 ; les véhicules dont l'état a changé entre deux chargements s'en écartent un peu).
-- Un véhicule en mauvais état paie plus de coûts d'exploitation, en plus de la valeur de base (`vehicle_store_util.tl:256-259`).
+- Un véhicule en mauvais état paie plus de coûts d'exploitation, en plus de la valeur de base (`vehicle_store_util.tl:268-271`).
 
 ## Âge et durée de vie
 
@@ -105,7 +105,7 @@ Ce que change le fait d'atteindre la durée de vie (par exemple une perte d'éta
 1. **L'état reste bas** même avec une station de maintenance proche : le véhicule perd de la vitesse et paie plus de coûts d'exploitation. Vérifie d'abord la réserve de la station : elle est peut-être pleine.
 2. **Durée de vie atteinte** dans l'info-bulle Âge : le modèle a dépassé sa durée de vie prévue.
 3. **Un meilleur modèle existe** : les véhicules plus rapides ou plus grands coûtent plus cher à exploiter, mais transportent plus (le prix suit vitesse × capacité).
-4. Utilise **Remplacer les véhicules** dans le gestionnaire de lignes. Il ouvre le magasin avec une comparaison avec le véhicule actuel (`vehicle_store_window.tl:4997-5032`, `vehicle_store_window.tl:2678`).
+4. Utilise **Remplacer les véhicules** dans le gestionnaire de lignes. Il ouvre le magasin avec une comparaison avec le véhicule actuel (`vehicle_store_window.tl:5123-5158`, `vehicle_store_window.tl:2680`).
 
 ```tip scripts
 **Des véhicules restent en mauvais état près d'un dépôt ? Ouvre sa fenêtre et regarde « utilisé / pool ».** Un dépôt ferroviaire sert 6 trains, une station de maintenance ferroviaire 12. Ce que fait le moteur des véhicules au-delà du pool n'est pas dans les scripts ; un deuxième bâtiment est la réponse sûre.

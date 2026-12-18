@@ -4,8 +4,8 @@ summary: What pays, what costs, and a six-step check to find the lines that lose
 domain: finance
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 1 | payment per item, at the consumer, for the straight line
 fact: 0 | paid at a warehouse or a transfer
 fact: 100 % | paid even when late

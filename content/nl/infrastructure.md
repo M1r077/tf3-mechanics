@@ -4,8 +4,8 @@ summary: Snelheid, prijs en onderhoud van elk spoor- en straattype, wat bruggen,
 domain: infrastructure
 official: gamemanual:infrastructure:streetstracks
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 100 / 160 / 350 km/h | eenvoudig spoor, standaardspoor en hogesnelheidslijn
 fact: ×9 | prijs en onderhoud van een hogesnelheidslijn vergeleken met eenvoudig spoor
 fact: +30 % | prijs van een bovenleiding op een spoor
@@ -22,8 +22,8 @@ Elk straat- en spoortype heeft een topsnelheid, een prijs per meter en een onder
 | Standaardspoor | 1930 | 160 km/h | 180.000 | 30.000 | `standard.street_template.lua:4`, `standard.street_template.lua:11`, `standard.street_template.lua:30`, `standard.street_template.lua:35` |
 | Hogesnelheidslijn | 1980 | 350 km/h | 540.000 | 90.000 | `high_speed.street_template.lua:4`, `high_speed.street_template.lua:11`, `high_speed.street_template.lua:30`, `high_speed.street_template.lua:35` |
 
-- Een **bovenleiding** kost **30 %** meer dan het spoor (`mod.script.tl:24-25`). Ze is beschikbaar vanaf 1921 op eenvoudig spoor en vanaf de start van elk nieuwer type (`simple_catenary.street_template.lua:4`). Volgens de bestanden kost ze per jaar niets extra: de elektrische variant heeft hetzelfde onderhoud (`simple_catenary.street_template.lua:34`).
-- Alle drie de typen staan dezelfde helling en bochten toe: **8,5 %** bij het bouwen (de schuifregelaar Hoek gaat tot daar), hooguit 13 % voor de vorm van het spoor, en een bochtstraal van 55 m bij het bouwen, minstens 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:241-242`, `construction_react_util.tl:1824`).
+- Een **bovenleiding** kost **30 %** meer dan het spoor (`mod.script.tl:36-37`). Ze is beschikbaar vanaf 1921 op eenvoudig spoor en vanaf de start van elk nieuwer type (`simple_catenary.street_template.lua:4`). Volgens de bestanden kost ze per jaar niets extra: de elektrische variant heeft hetzelfde onderhoud (`simple_catenary.street_template.lua:34`).
+- Alle drie de typen staan dezelfde helling en bochten toe: **8,5 %** bij het bouwen (de schuifregelaar Hoek gaat tot daar), hooguit 13 % voor de vorm van het spoor, en een bochtstraal van 55 m bij het bouwen, minstens 40 m (`standard.street_template.lua:36-37`, `standard.street_template.lua:48-49`, `construction_react_util.tl:240-241`, `construction_react_util.tl:1830`).
 - De vervuiling van het spoor zelf stijgt met het type: 2, 4 en 6 (`simple.street_template.lua:18`, `standard.street_template.lua:20`, `high_speed.street_template.lua:20`).
 
 ```engine
@@ -51,11 +51,11 @@ Een hogesnelheidslijn kost 9 keer zoveel als eenvoudig spoor, bij de bouw en elk
 | Tweebaans-snelweg | vanaf 1940 | 120 km/h | 360.000 | 60.000 | `highway_new_medium.street_template.lua:10`, `highway_new_medium.street_template.lua:32`, `highway_new_medium.street_template.lua:61` |
 | Driebaans-snelweg | vanaf 1940 | 120 km/h | 540.000 | 90.000 | `highway_new_large.street_template.lua:10`, `highway_new_large.street_template.lua:32`, `highway_new_large.street_template.lua:69` |
 | Tramspoor (oud) | tot 1910 | 40 km/h | 36.000 | 6.000 | `tram_old.street_template.lua:4-5`, `tram_old.street_template.lua:8`, `tram_old.street_template.lua:27`, `tram_old.street_template.lua:40` |
-| Tramspoor (nieuw) | vanaf 1925 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
+| Tramspoor (nieuw) | vanaf 1940 | 100 km/h | 120.000 | 20.000 | `tram_new.street_template.lua:4`, `tram_new.street_template.lua:9`, `tram_new.street_template.lua:29`, `tram_new.street_template.lua:42` |
 
 - De **wissel van 1940** maakt stadsstraten 10 km/h sneller maar **drie keer** zo duur, bij de bouw en elk jaar: een kleine straat gaat van 60.000 naar 180.000 per km.
 - De middelgrote en grote varianten van autowegen kosten 2 en 3 keer de kleine, bij dezelfde snelheid (`country_new_large.street_template.lua:10`, `country_new_large.street_template.lua:31`).
-- Toevoegingen aan een straat: een **busbaan** +10 %, een **tramspoor** +20 %, een **elektrisch tramspoor** +40 % van de straatprijs (`mod.script.tl:24-28`).
+- Toevoegingen aan een straat: een **busbaan** +10 %, een **tramspoor** +20 %, een **elektrisch tramspoor** +40 % van de straatprijs (`mod.script.tl:36-40`).
 - De speler bezit straten meestal niet, ook niet die hij zelf heeft gebouwd; met het straatgereedschap kun je de eigenaar van een straat wijzigen (officiële wiki). Wie het onderhoud van een straat betaalt, beslist de engine.
 
 ## Lanen en geluidsschermen
@@ -66,7 +66,7 @@ Een hogesnelheidslijn kost 9 keer zoveel als eenvoudig spoor, bij de bouw en elk
 | Geluidsschermtool | -65 % | geen verandering | geen verandering | straten en sporen, niet in tunnels | `barrier_b.edge.lua:43`, `barrier_b.edge.lua:47`, `barrier_track_b.edge.lua:43` |
 
 - Beide kosten in hun bestanden 100 en 10 per jaar, zoals een straat per meter (`alley.edge.lua:8`, `alley.edge.lua:12`, `barrier_b.edge.lua:7`, `barrier_b.edge.lua:11`).
-- De straattypen "met bomen" en "met schermen" in het bouwmenu zijn dezelfde straten met deze versieringen er al op (`town_new_medium_trees.street_template.lua:12-14`). Het bouwmenu telt hun effecten op (`construction_react_util.tl:2119-2142`).
+- De straattypen "met bomen" en "met schermen" in het bouwmenu zijn dezelfde straten met deze versieringen er al op (`town_new_medium_trees.street_template.lua:12-14`). Het bouwmenu telt hun effecten op (`construction_react_util.tl:2125-2148`).
 - Een straat met bomen is dus **een kwart trager**: een nieuwe middelgrote straat met bomen staat ongeveer 38 km/h toe in plaats van 50.
 
 ```tip scripts

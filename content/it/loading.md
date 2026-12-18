@@ -4,8 +4,8 @@ summary: Che cosa fa caricare un veicolo velocemente o lentamente a una fermata:
 domain: stations
 official: gamemanual:management:linesvehicles#loading_speed
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: ×2 | sezione di piattaforma specializzata
 fact: ×0,25 | sezione sbagliata o treno troppo lungo
 fact: ×4 | caso migliore: piattaforma e magazzino specializzati
@@ -31,12 +31,12 @@ Per il gioco una piattaforma non è una fila di moduli: è un **elenco di sezion
 |---|---|---|
 | su una sezione della loro classe (vagoni per merci sfuse, sezione per merci sfuse) | **×2** | `modular_station.script.lua:1042` |
 | su una sezione universale | ×1 | `modular_station.script.lua:1042` |
-| senza alcuna sezione della loro classe sulla piattaforma | **×0,25** (costante del tooltip di carico; il fattore in sé lo applica il motore) | `cargo_react_util.tl:60` |
-| oltre la lunghezza della piattaforma (treno troppo lungo) | **×0,25** (costante del tooltip di carico; il fattore in sé lo applica il motore) | `cargo_react_util.tl:61` |
+| senza alcuna sezione della loro classe sulla piattaforma | **×0,25** (costante del tooltip di carico; il fattore in sé lo applica il motore) | `cargo_react_util.tl:61` |
+| oltre la lunghezza della piattaforma (treno troppo lungo) | **×0,25** (costante del tooltip di carico; il fattore in sé lo applica il motore) | `cargo_react_util.tl:62` |
 
-- Il fattore è una **media pesata sulla quota del treno**: se 3/4 dei vagoni corrispondono e 1/4 no, il fattore è ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:63-70`, la stessa suddivisione che il gioco mostra come "Terminal parzialmente specializzato").
+- Il fattore è una **media pesata sulla quota del treno**: se 3/4 dei vagoni corrispondono e 1/4 no, il fattore è ¾ × 2 + ¼ × 0,25 ≈ ×1,56 (`cargo_react_util.tl:64-71`, la stessa suddivisione che il gioco mostra come "Terminal parzialmente specializzato").
 - **Dove** si fermano i vagoni sulla piattaforma non conta, contano solo le lunghezze sommate (misurato in gioco).
-- Strada: i terminal per camion specializzati danno ×2 (`modular_terminal.script.lua:2956`); le piccole fermate su strada sono sempre ×1 (`small_stops.script.lua:19`).
+- Strada: i terminal per camion specializzati danno ×2 (`modular_terminal.script.lua:2957`); le piccole fermate su strada sono sempre ×1 (`small_stops.script.lua:19`).
 - Le piattaforme per passeggeri sono ×1.
 
 ## 3. Il fattore delle scorte
@@ -45,12 +45,12 @@ Allo scarico, ogni unità va a un destinatario: un modulo di magazzino, un'indus
 
 | Destinatario | Fattore | Fonte |
 |---|---|---|
-| modulo di magazzino **specializzato** (liquidi, merci sfuse, merci ingombranti, merci generiche) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:297-314` |
-| magazzino **universale** | ×1 | `warehouse.script.lua:272-285` |
+| modulo di magazzino **specializzato** (liquidi, merci sfuse, merci ingombranti, merci generiche) | **×2** | `modules.script.lua:120`, `warehouse.script.lua:300-318` |
+| magazzino **universale** | ×1 | `warehouse.script.lua:274-288` |
 | industria | ×1 | misurato in gioco |
 
 - Ogni modulo di magazzino chiede ×2, ma i moduli universali aggiungono solo capacità a **un'unica scorta universale condivisa**, che viene creata con ×1. Solo i moduli specializzati hanno una scorta propria con ×2.
-- Il tooltip del gioco chiama questo fattore "Magazzino specializzato: +100%" (`cargo_react_util.tl:51-54`).
+- Il tooltip del gioco chiama questo fattore "Magazzino specializzato: +100%" (`cargo_react_util.tl:52-55`).
 - Durante uno stesso scarico il gioco serve i destinatari **a turno**: per questo la velocità cambia mentre il treno scarica, quando parte del carico va a un magazzino e parte a un'industria (misurato in gioco).
 
 ```engine
@@ -59,8 +59,8 @@ Quale destinatario riceve ogni unità, e la moltiplicazione finale, sono decisi 
 
 ## Che cosa mostra il gioco
 
-- L'indicatore di caricamento appare come **accelerato** sopra ×1,5 e come **rallentato** sotto ×0,75 (`cargo_react_util.tl:119-122`).
-- Passaci sopra con il mouse: il tooltip elenca "Terminal specializzato", "Specializzazioni non corrispondenti", "Terminal troppo corto" e "Magazzino specializzato", ciascuno con la sua percentuale (`cargo_react_util.tl:76-99`).
+- L'indicatore di caricamento appare come **accelerato** sopra ×1,5 e come **rallentato** sotto ×0,75 (`cargo_react_util.tl:120-123`).
+- Passaci sopra con il mouse: il tooltip elenca "Terminal specializzato", "Specializzazioni non corrispondenti", "Terminal troppo corto" e "Magazzino specializzato", ciascuno con la sua percentuale (`cargo_react_util.tl:77-100`).
 
 ## Esempio
 
@@ -88,20 +88,18 @@ Ogni fermata di una linea ha una lista **Carico**, nella finestra "Filtro carico
 
 | Opzione di "Filtro carico" | Che cosa fa | Fonte |
 |---|---|---|
-| "Forza scarico di tutte le merci all'arrivo" | tooltip: "Scarica le merci anche se le scorte sono piene"; le merci che non entrano vengono distrutte: il gioco indica la stazione come destinazione, e una stazione non consuma mai merci (misurato in gioco). Disattivata per una nuova fermata. | `cargofilter_window.tl:757`, `line_util.tl:477` |
-| "Distrugge il carico all'arrivo se la configurazione cambia" | scarica o distrugge il carico a bordo quando a questa fermata aspetta merce per un'altra configurazione di carico del veicolo; quale delle due lo decide il motore | `cargofilter_window.tl:767` |
-| "Sostituisci con nuovo carico se disponibile" | distrugge il carico tornato alla fermata dove era stato caricato, quando aspetta un carico più recente dello stesso tipo | `cargofilter_window.tl:778` |
-
-- Con la prima opzione disattivata, l'icona della merce mostra "≤" e il tooltip "Scarica solo se scorte hanno capacità" (`cargofilter_window.tl:124`, `cargofilter_window.tl:158`).
+| "Forza scarico di tutte le merci all'arrivo" | tooltip: "Scarica le merci anche se le scorte sono piene"; le merci che non entrano vengono distrutte: il gioco indica la stazione come destinazione, e una stazione non consuma mai merci (misurato in gioco). Disattivata per una nuova fermata. | `cargofilter_window.tl:820`, `line_util.tl:489` |
+| "Distrugge il carico all'arrivo se la configurazione cambia" | scarica o distrugge il carico a bordo quando a questa fermata aspetta merce per un'altra configurazione di carico del veicolo; quale delle due lo decide il motore | `cargofilter_window.tl:830` |
+| "Sostituisci con nuovo carico se disponibile" | distrugge il carico tornato alla fermata dove era stato caricato, quando aspetta un carico più recente dello stesso tipo | `cargofilter_window.tl:841` |
 
 ## Più merci su una linea
 
-- La lista **Carico** di una fermata è un sì/no per tipo di merce, **senza ordine**: il giocatore non può decidere quale merce viene caricata per prima. Le icone sono solo disegnate nell'ordine delle merci del gioco (`line_util.tl:472-476`, `line_util.tl:512`, `cargofilter_window.tl:533-535`).
+- La lista **Carico** di una fermata è un sì/no per tipo di merce, **senza ordine**: il giocatore non può decidere quale merce viene caricata per prima. Le icone sono solo disegnate nell'ordine delle merci del gioco (`line_util.tl:484-488`, `line_util.tl:519`, `cargofilter_window.tl:634-646`).
 - Un vagone o un camion che accetta più merci ha, per scomparto, più **configurazioni di carico**; la capacità dello scomparto è la più grande di esse, non la loro somma (`model_metadata_util.lua:682-733`, `vehicle_metadata_util.lua:27-37`). Quindi ne trasporta una sola alla volta.
-- I nuovi veicoli hanno la scelta automatica della configurazione attivata per ogni scomparto (`vehicle_react_util.tl:339`), e il gioco non ha alcuna finestra per scegliere a mano la merce di un veicolo.
-- Passeggeri e merci possono condividere una linea: gli script non rifiutano mai merci a una fermata perché accetta anche passeggeri (`line_util.tl:1383-1388`). Le merci vengono tolte solo da una fermata il cui terminal non può caricare né scaricare merci (`line_util.tl:556-561`).
+- I nuovi veicoli hanno la scelta automatica della configurazione attivata per ogni scomparto (`vehicle_react_util.tl:340`), e il gioco non ha alcuna finestra per scegliere a mano la merce di un veicolo.
+- Passeggeri e merci possono condividere una linea: gli script non rifiutano mai merci a una fermata perché accetta anche passeggeri (`line_util.tl:1639-1644`). Le merci vengono tolte solo da una fermata il cui terminal non può caricare né scaricare merci (`line_util.tl:633-659`).
 - Con più merci, **Carico completo (qualsiasi)** e **Carico completo (tutto)** si comportano in modo diverso: vedi [Impostazioni di partenza: carico completo, Riempi livello e tempi di sosta](departure.html).
-- Quando la configurazione non va bene, la linea mostra **Alcune configurazioni dei tipi di merce di questa linea sono in conflitto**, per esempio "Nessun veicolo sulla linea può trasportare parte delle merci configurate per il carico." (`line_warning.script.tl:10-36`).
+- Quando la configurazione non va, il gioco mostra una notifica **Line Issue**, per esempio "No Vehicle on the Line Can Transport Cargo Type "{cargoType}"" (nessun veicolo della linea può trasportare quella merce) (`line_issue.script.tl:60-69`, `line_issue.script.tl:166-172`).
 
 ```engine
 L'ordine in cui vengono caricate più merci, come una scorta condivisa viene ripartita tra i veicoli in attesa e come un veicolo sceglie la sua configurazione di carico sono decisi dal motore.
@@ -109,12 +107,12 @@ L'ordine in cui vengono caricate più merci, come una scorta condivisa viene rip
 
 ## La configurazione automatica
 
-Finché nessuno ha salvato una modifica nella finestra "Filtro carico" di una fermata, cosa che la disattiva per sempre su quella linea (`line_util.tl:497-500`, `cargofilter_window.tl:438`), il gioco riempie da solo le liste Carico ogni volta che la linea viene creata, una fermata viene aggiunta o tolta, le fermate vengono riordinate o viene aggiunto un punto di passaggio (`manager_window.tl:6938`, `:6786`, `:6845`, `:6879`, `:6963`). Spostare una fermata su un'altra stazione o piattaforma, e togliere o spostare un punto di passaggio, non la riavviano (`manager_window.tl:7077-7094`, `manager_window.tl:7194-7218`).
+Finché nessuno ha salvato una modifica nella finestra "Filtro carico" di una fermata, cosa che la disattiva per sempre su quella linea (`line_util.tl:956-959`, `cargofilter_window.tl:530`), il gioco riempie da solo le liste Carico ogni volta che la linea viene creata, una fermata viene aggiunta o tolta, le fermate vengono riordinate o viene aggiunto un punto di passaggio (`manager_window.tl:6960`, `:6786`, `:6845`, `:6879`, `:6963`). Spostare una fermata su un'altra stazione o piattaforma, e togliere o spostare un punto di passaggio, non la riavviano (`manager_window.tl:7099-7116`, `manager_window.tl:7216-7240`).
 
-- Riparte da liste vuote, con i passeggeri nelle stazioni passeggeri (`line_util.tl:544-590`).
-- Cerca produttori e consumatori solo tra industrie ed edifici della città: i magazzini non contano (`cargo_util.tl:518-526`).
-- Mette una merce nella lista Carico di una fermata quando serve più avanti e alla fermata niente la accetta. Un magazzino conta come se accettasse tutto ciò che immagazzina (`line_util.tl:678-695`): a una fermata accanto a un magazzino che conserva quella merce, la merce resta fuori dalla lista e il treno la scarica lì.
-- Non appena un filtro viene cambiato a mano, la linea è segnata come personalizzata (`cargofilter_window.tl:438`) e la configurazione automatica non la tocca più, nemmeno quando in seguito si aggiungono fermate (`line_util.tl:498`).
+- Riparte da liste vuote. I passeggeri restano solo se almeno 2 fermate accettano passeggeri e la linea collega davvero persone: una fermata con bacino d'utenza, oppure abitazioni da un lato e posti di lavoro dall'altro (`line_util.tl:700-751`, `line_util.tl:965-969`).
+- Produttori e consumatori sono le industrie e gli edifici cittadini. Un magazzino entra in gioco solo dove ne manca uno: è la **fonte** di una merce che un consumatore della linea richiede ma che nulla sulla linea produce, e la **destinazione** di una merce prodotta sulla linea che nulla sulla linea consuma (`line_util.tl:753-786`). Quando un modulo specializzato non ha abbastanza posti liberi per entrambi, esce prima la merce di potenziamento, poi la destinazione (`line_util.tl:842-865`).
+- Una fermata carica una merce quando un'altra fermata della linea la accetta, e la merce resta nella lista di carico delle fermate seguenti fino alla prima che la accetta, quindi non viene scaricata lungo il percorso (`line_util.tl:893-911`, `line_util.tl:926-954`). Un magazzino lungo il tragitto non cattura più la merce destinata a un'industria più avanti. Se non corrisponde nulla, ogni fermata carica ciò che produce (`line_util.tl:913-924`).
+- Non appena un filtro viene cambiato a mano, la linea è segnata come personalizzata (`cargofilter_window.tl:530`) e la configurazione automatica non la tocca più, nemmeno quando in seguito si aggiungono fermate (`line_util.tl:957`).
 
 ```engine
 Gli script scrivono solo le liste Carico; lo scarico vero e proprio lo fa il motore. La regola qui sopra (ciò che non è nella lista viene scaricato in qualsiasi scorta che lo accetti) è stata osservata in gioco con [Platform Details](https://mod.io/g/transportfever3/m/platform-details), novembre 2026.

@@ -4,8 +4,8 @@ summary: Skąd miasto bierze doświadczenie, jak sześć ocen ustala tempo jego 
 domain: towns
 official: gamemanual:simulation:towns
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 change: 40444 | Zapasy towarów w budynkach są zachowywane przy modernizacji ulicy (oficjalne informacje o wydaniu).
 fact: 0 % | rozwoju, gdy jedna ocena jest „Bardzo złe”
 fact: ×1,5 | doświadczenia na każdy kolejny poziom (1000 na poziom 2)
@@ -34,15 +34,15 @@ Każde bazowe XP jest mnożone przez **tempo rozwoju** miasta (`town_growth.scri
 
 ## Tempo rozwoju
 
-Tempo rozwoju zależy od dwóch ocen w oknie miasta (`town_util.tl:607-633`, `town_util.tl:954-962`):
+Tempo rozwoju zależy od dwóch ocen w oknie miasta (`town_util.tl:548-574`, `town_util.tl:872-880`):
 
-1. **Władze miejskie**: **najniższa** z sześciu ocen miasta, a nie średnia (`town_util.tl:754-784`).
-2. **Zaopatrzenie**: średnia poziomów zaopatrzenia w pasażerów i towary, zaokrąglona w górę (`town_util.tl:555-589`).
+1. **Władze miejskie**: **najniższa** z sześciu ocen miasta, a nie średnia (`towns.script.tl:82-97`).
+2. **Zaopatrzenie**: średnia poziomów zaopatrzenia w pasażerów i towary, zaokrąglona w górę (`town_util.tl:496-530`).
 
 ```diagram growth_matrix
 ```
 
-- Każda ocena ma sześć poziomów: wartość 0–1 jest dzielona na szóste części (`town_util.tl:983-985`). Poziom **„Znakomite”** wymaga 5/6 = 83 % lub więcej.
+- Każda ocena ma sześć poziomów: wartość 0–1 jest dzielona na szóste części (`town_util.tl:901-903`). Poziom **„Znakomite”** wymaga 5/6 = 83 % lub więcej.
 - Gdy **jedna** ocena jest na poziomie „Bardzo złe”, władze miejskie też są „Bardzo złe”, a tempo rozwoju wynosi **0 %**: miasto stoi w miejscu, cokolwiek dostarczasz.
 - 100 % wymaga władz „Znakomite” przy zaopatrzeniu „Bardzo dobre” lub lepszym albo władz „Bardzo dobre” przy zaopatrzeniu „Znakomite”.
 - Twoja **centrala** dodaje +5 % najbliższemu miastu, kilka rozbudów dodaje +5 %, niektóre mniej lub nic; wartość jest w pliku każdego modułu (`headquarter.script.tl:510-515`, `landmark_util.tl:51-70`). Ta premia mnoży tempo, więc przy 0 % nic nie daje.
@@ -55,20 +55,20 @@ Tempo rozwoju zależy od dwóch ocen w oknie miasta (`town_util.tl:607-633`, `to
 
 | Ocena | Co ją obniża | Źródło |
 |---|---|---|
-| **Reputacja** | kształtowanie terenu, wyburzanie budynków w mieście, usuwanie drzew lub skał, nieudane dotacje; każde przerwane główne połączenie z innym miastem −1/3 | `town_util.tl:396-404`, `town_util.tl:1608`, `town_react_util.tl:30-43` |
-| **Ruch drogowy** | zakorkowane ulice w mieście | `town_util.tl:445-456` |
-| **Zadowolenie** | udział niezadowolonych podróżnych (przyjmuje się co najmniej 15 osób) | `town_util.tl:479-503` |
-| **Dostawa** | udział spóźnionych dostaw towarów (patrz [Przychód z towarów](income.html)) | `town_util.tl:505-519` |
-| **Hałas** | hałas w mieście: 65 dB lub mniej → pełna ocena, 80 dB → 0 | `town_util.tl:433-443`, `emission_config.tl:10-11` |
-| **Zanieczyszczenie** | średnie zanieczyszczenie na komórkę 16 m obszaru miasta, w skali logarytmicznej skryptów („dB”, to nie poziom dźwięku): 60 → pełna, 74 → 0 | `town_util.tl:413-431`, `emission_config.tl:23-24` |
+| **Reputacja** | kształtowanie terenu, wyburzanie budynków w mieście, usuwanie drzew lub skał, nieudane dotacje; każde przerwane główne połączenie z innym miastem −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
+| **Ruch drogowy** | zakorkowane ulice w mieście; bez danych o ruchu od 40464 pełna ocena | `town_util.tl:384-396` |
+| **Zadowolenie** | udział niezadowolonych podróżnych (przyjmuje się co najmniej 15 osób) | `town_util.tl:420-444` |
+| **Dostawa** | udział spóźnionych dostaw towarów (patrz [Przychód z towarów](income.html)) | `town_util.tl:446-460` |
+| **Hałas** | hałas w mieście: 65 dB lub mniej → pełna ocena, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
+| **Zanieczyszczenie** | średnie zanieczyszczenie na komórkę 16 m obszaru miasta, w skali logarytmicznej skryptów („dB”, to nie poziom dźwięku): 60 → pełna, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |
 
 Ustawienia **wrażliwości** przesuwają te progi: Reputacja ma tylko „Wył.” / „Wł.”, pozostałe pięć ma siedem stopni od „Wył.” do „Skrajnie duża”, a „Normalna” to ×1 (Hałas i Zanieczyszczenie sięgają wyżej: do ×3,5 i ×5, wobec ×3 u pozostałych); „Wył.” oznacza zawsze pełną ocenę (`difficulty_util.tl:44-49`).
 
 ## Zaopatrzenie
 
-- **Pasażerowie**: obciążenie linii w mieście × 2, więc **50 % obciążenia linii daje pełną ocenę** (`town_util.tl:546-553`).
-- **Towary**: zaopatrzenie ÷ popyt każdej dzielnicy (mieszkalnej, handlowej, przemysłowej), wszystkie jej towary razem; liczy się **najlepsza** dzielnica, a nie średnia (`town_util.tl:521-543`).
-- Miasto, któremu nie ma czego dostarczać, liczy się jako w pełni zaopatrzone. Miasto, które nie dostaje od ciebie ani pasażerów, ani towarów, liczy się jako „bez dostaw”: tempo rozwoju 0 % (`town_util.tl:565-588`).
+- **Pasażerowie**: obciążenie linii w mieście × 2, więc **50 % obciążenia linii daje pełną ocenę** (`town_util.tl:487-494`).
+- **Towary**: zaopatrzenie ÷ popyt każdej dzielnicy (mieszkalnej, handlowej, przemysłowej), wszystkie jej towary razem; liczy się **najlepsza** dzielnica, a nie średnia (`town_util.tl:462-470`).
+- Miasto, któremu nie ma czego dostarczać, liczy się jako w pełni zaopatrzone. Miasto, które nie dostaje od ciebie ani pasażerów, ani towarów, liczy się jako „bez dostaw”: tempo rozwoju 0 % (`town_util.tl:506-529`).
 
 ```tip scripts
 **Nie potrzebujesz wszystkich mieszkańców na swoich liniach: 50 % wykorzystania daje już pełną ocenę pasażerów.**
@@ -98,9 +98,9 @@ Silnik oblicza obciążenie linii, prędkość ruchu, mapy hałasu i zanieczyszc
 - Okno budynku pokazuje **Współczynnik zużycia**: jak szybko budynek zużywa swój towar w porównaniu z maksimum (`town_building.tl:103-132`).
 - Od 40444 modernizacja ulicy nie opróżnia już zapasów budynków, których dotyczy (oficjalne informacje o wydaniu: "Fixed cargo needs disappearing in buildings affected by upgrading streets").
 - Doświadczenie i zapłata przychodzą, gdy jednostka trafia do zapasu budynku (`town_growth.script.tl:620-642`).
-- Przystanek obejmuje tylko budynki w swoim obszarze obsługi. Ich zapasy mogą być pełne, choć miastu jako całości wciąż brakuje towaru: wtedy towar, który się nie mieści, **zostaje w pojeździe**, chyba że zaznaczono **Wymuś rozładowanie wszystkich towarów po przybyciu** („Rozładuj, nawet jeśli zapas jest pełny.”) (`cargofilter_window.tl:757-763`), co niszczy to, co się nie mieści (patrz [Szybkość załadunku i rozładunku](loading.html)).
-- Towar pozostały na pokładzie wywołuje powiadomienie **Problem z rozładunkiem**: „Nie rozładowano {cargoCount} szt. ładunku pojazdu {vehicle}.” (`cargo_rtc_warning.script.tl:28-41`, `cargo_rtc_warning.script.tl:37`); jego etykieta typu to **Towar nie został rozładowany** (`cargo_rtc_warning.res.lua:6`).
-- **Popyt na towary w mieście** („Wybierz maksymalną liczbę towarów wymaganych przez miasto.”): 2, 4 lub 6, domyślnie 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:174`, `mod.script.tl:206`). Skrypty dodają zapotrzebowania według poziomu (patrz wyżej) i przekazują tę wartość silnikowi.
+- Przystanek obejmuje tylko budynki w swoim obszarze obsługi. Ich zapasy mogą być pełne, choć miastu jako całości wciąż brakuje towaru: wtedy towar, który się nie mieści, **zostaje w pojeździe**, chyba że zaznaczono **Wymuś rozładowanie wszystkich towarów po przybyciu** („Rozładuj, nawet jeśli zapas jest pełny.”) (`cargofilter_window.tl:818-827`), co niszczy to, co się nie mieści (patrz [Szybkość załadunku i rozładunku](loading.html)).
+- Towar pozostały na pokładzie wywołuje powiadomienie **Problem z rozładunkiem**: „Nie rozładowano {cargoCount} szt. ładunku pojazdu {vehicle}.” (`cargo_rtc_warning.script.tl:28-45`, `cargo_rtc_warning.script.tl:38`); jego etykieta typu to **Towar nie został rozładowany** (`cargo_rtc_warning.res.lua:6`).
+- **Popyt na towary w mieście** („Wybierz maksymalną liczbę towarów wymaganych przez miasto.”): 2, 4 lub 6, domyślnie 2 (`difficulty_util.tl:54`, `difficulty_util.tl:83`, `mod.script.tl:186`, `mod.script.tl:220`). Skrypty dodają zapotrzebowania według poziomu (patrz wyżej) i przekazują tę wartość silnikowi.
 
 ```engine
 To, jak szybko budynek zużywa swój zapas (consumeFrequency), który budynek w obszarze obsługi dostaje każdą jednostkę, co dzieje się z towarem wożonym w kółko i jak silnik używa ustawienia Popyt na towary w mieście, leży po stronie silnika.
@@ -109,7 +109,7 @@ To, jak szybko budynek zużywa swój zapas (consumeFrequency), który budynek w 
 ## Czy mogę powstrzymać rozwój miasta?
 
 - W normalnej grze **nie ma ustawienia** maksymalnej wielkości miasta (`difficulty_util.tl:90-199`).
-- W **trybie piaskownicy** okno miasta ma kartę **Docelowa pojemność dzielnic** z opcją **Włącz rozwój miast** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1173-1174`, `town_eow_editor_initial_capacity.res.lua:6`). Po jej odznaczeniu miasto nie dostaje doświadczenia i nie zmienia wielkości; okno pokazuje **Rozwój miasta nieaktywny** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
+- W **trybie piaskownicy** okno miasta ma kartę **Docelowa pojemność dzielnic** z opcją **Włącz rozwój miast** (`town_eow.script.tl:1044-1055`, `town_eow.script.tl:1174-1175`, `town_eow_editor_initial_capacity.res.lua:6`). Po jej odznaczeniu miasto nie dostaje doświadczenia i nie zmienia wielkości; okno pokazuje **Rozwój miasta nieaktywny** (`town_growth.script.tl:28`, `town_growth.script.tl:345`, `town_eow.script.tl:107`).
 - Bez piaskownicy pozostają tylko sposoby pośrednie: miasto rośnie wyłącznie dzięki twoim pasażerom i towarom, a jedna ocena „Bardzo złe” je zatrzymuje (patrz wyżej).
 
 ## Warto wiedzieć

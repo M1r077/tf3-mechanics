@@ -4,8 +4,8 @@ summary: 什么会提升公司等级，每个等级解锁什么，许可和勘�
 domain: company
 official: gamemanual:management:companyandfinances
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 15 | 个公司等级，从低级职员到商业大亨
 fact: ×12.5 | 达到等级 15 所需的世界人口（与开局相比）
 fact: ×0.75 | 通货膨胀为正常时等级 15 的收入
@@ -16,7 +16,7 @@ fact: 0 | 人口下降时失去的等级
 
 ## 什么会提升等级
 
-- 游戏会记住**开局时的世界人口**：所有城镇的居民数（`company.script.tl:392-396`，`company_util.tl:365-371`）。
+- 游戏会记住**开局时的世界人口**：所有城镇的居民数（`company.script.tl:393-397`，`company_util.tl:365-371`）。
 - 然后把历史上达到的**最高**世界人口与该开局值比较（`company_growth.script.tl:25-27`）。这个值只增不减：城镇缩小永远不会让你掉级。
 - 等级 1 在开局值时达到，等级 15 在约 **12.5 倍**时达到（`company_progression_util.tl:6-14`，`company_progression_util.tl:95-120`，`town_growth_function.tl:13-20`）。
 - 战役任务和地图编辑器中没有等级（`company_growth.script.tl:74-79`）。
@@ -61,13 +61,14 @@ fact: 0 | 人口下降时失去的等级
 
 | 通货膨胀 | 等级 15 的收入 | 来源 |
 |---|---|---|
-| 无 | ×1（不变） | `difficulty_util.tl:50`，`mod.script.tl:695-698` |
+| 无 | ×1（不变） | `difficulty_util.tl:50`，`mod.script.tl:713-720` |
 | 低 | ×0.9 | |
 | 正常 | ×0.75 | |
-| 高 | ×0.6 | |
-| 非常高 | ×0.5 | |
+| 高 | ×0.675 | |
+| 非常高 | ×0.6 | |
 
 - 在正常下，每升一级损失约 1.8 % 的收入：等级 3 为 ×0.96，等级 8 为 ×0.875，等级 15 为 ×0.75。
+- **自 40464 起**，高为 ×0.675，非常高为 ×0.6。之前创建的游戏保留原来的 ×0.6 和 ×0.5 (`difficulty_util.tl:50`, `mod.script.tl:14-19`, `mod.script.tl:713-720`)。
 - 通货膨胀不会提高任何成本；成本跟随日历年份（见[成本、维护费与贷款](costs.html)）。
 - 更高的等级也会让新的补贴提议更少（见[补贴](subsidies.html)）。
 
@@ -77,14 +78,14 @@ fact: 0 | 人口下降时失去的等级
 
 - 许可随等级**累加**：在等级 3 给 1 个、等级 5 再给 1 个的特权，从等级 5 起允许 2 个（`company_util.tl:51-56`）。
 - 建筑被拆除时会归还许可：游戏统计的是现存的建筑（`company_util.tl:143-163`，`company_util.tl:203-206`）。
-- 勘探、营销活动和绿化在开始时消耗许可（`company.script.tl:416-423`，`company.script.tl:459-462`，`company.script.tl:496-500`）。之后建造菜单显示**已使用**或**冷却时间**（`company_util.tl:207-226`）。
-- **营销**许可在每次活动 **5 年**后恢复（`marketing.res.lua:6-7`，`company.script.tl:66-94`）。
+- 勘探、营销活动和绿化在开始时消耗许可（`company.script.tl:417-424`，`company.script.tl:460-463`，`company.script.tl:495-499`）。之后建造菜单显示**已使用**或**冷却时间**（`company_util.tl:207-226`）。
+- **营销**许可在每次活动 **5 年**后恢复（`marketing.res.lua:6-7`，`company.script.tl:67-95`）。
 
 | 特权 | 许可 | 来源 |
 |---|---|---|
 | 总部 | 等级 1 时 1 个 | `hq.res.lua:6` |
 | 营销活动 | 等级 4 时 1 个，5 年后恢复 | `marketing.res.lua:6-7` |
-| 产业绿化 | 等级 3、6、9、12 和 15 各 1 个 | `industry_greenify_tool.script.tl:101-102` |
+| 产业绿化 | 等级 3 获得 1，6 获得 2，9 获得 3，12 获得 4，15 获得 5，共 15 | `industry_greenify_tool.script.tl:101-102` |
 | 净化厂 | 等级 10 时 15 个 | `pollution_cleanup_facility.con.lua:106-108` |
 | 地标 | 各一个：圆形剧场 2，大灯塔 5，姬路城 7，船舶博物馆 9，新天鹅堡 10，自由女神像 11，颐和园 13，歌剧院 14，议会大厦 15 | `arena.con.lua:39`，`lighthouse.con.lua:48`，`white_heron_castle.con.lua:47`，`ship_museum.con.lua:55`，`neuschwanstein.con.lua:55`，`statue_of_liberty.con.lua:57`，`summer_palace.con.lua:63`，`opera_house.con.lua:63`，`westminster.con.lua:79` |
 
@@ -99,18 +100,18 @@ fact: 0 | 人口下降时失去的等级
 | 鱼 | 2 | `exploration_fish.res.lua:9-11` |
 | 粘土 | 3 | `exploration_clay.res.lua:9-11` |
 | 原油 | 4 | `exploration_crude_oil.res.lua:9-11` |
-| 谷物，蔬菜 | 4，**共用一个许可**（产业） | `exploration_grain.res.lua:9`，`exploration_vegetables.res.lua:9`，`permit_key_farm.res.lua:6` |
+| 谷物，蔬菜 | 4，**各自**一个许可（40464 之前共用） | `exploration_grain.res.lua:9-11`, `exploration_vegetables.res.lua:9-11` |
 | 木材 | 5 | `exploration_logs.res.lua:9-11` |
 | 煤炭，铁矿石 | 6 | `exploration_coal.res.lua:9-11`，`exploration_iron_ore.res.lua:9-11` |
 | 石料，羊毛 | 8 | `exploration_stone.res.lua:9-11`，`exploration_wool.res.lua:9-11` |
 | 沙子 | 9 | `exploration_sand.res.lua:9-11` |
 | 橡胶 | 12 | `exploration_rubber.res.lua:9-11` |
 
-- 每种资源只有**一个**许可，在勘探开始时使用（`company.script.tl:451-462`）。
-- 勘探最长持续 **6 个月**。每月尝试放置一次产业，成功率在 6 个月内从 20 % 升到 60 %（`company_util.tl:14-17`，`company.script.tl:299-307`，`company.script.tl:130-142`）。
-- 当游戏在城镇附近找不到放置该产业的地方时，尝试也会失败（`company.script.tl:199-210`）。
-- 如果最后一次尝试失败，**许可会归还**，并有通知告知（`company.script.tl:106-126`，`company.script.tl:170-181`）。
-- 每个城镇和资源组合同一时间只能进行一次勘探（`company.script.tl:442-447`）。
+- 每种资源只有**一个**许可，在勘探开始时使用（`company.script.tl:452-463`）。
+- 勘探最长持续 **6 个月**。每月尝试放置一次产业，成功率在 6 个月内从 20 % 升到 60 %（`company_util.tl:14-17`，`company.script.tl:300-308`，`company.script.tl:131-143`）。
+- 当游戏在城镇附近找不到放置该产业的地方时，尝试也会失败（`company.script.tl:200-211`）。
+- 如果最后一次尝试失败，**许可会归还**，并有通知告知（`company.script.tl:107-127`，`company.script.tl:171-182`）。
+- 每个城镇和资源组合同一时间只能进行一次勘探（`company.script.tl:443-448`）。
 
 ```engine
 新产业可以建在哪里（城镇附近的 makeIndustrySpawnProposal）由引擎决定：远离水域的鱼类勘探，或周围没有空地的城镇，都会直接失败并归还许可。

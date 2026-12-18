@@ -4,10 +4,10 @@ summary: 每個地標需要多少貨物、何時解鎖、對所在城鎮車輛�
 domain: landmarks
 official: gamemanual:ui:userinterface
 status: verified
-updated: 2026-11-17
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 9 + 3 | 個地標：基礎遊戲 9 個（等級 2 到 15），DLC 包再加 3 個（等級 1）
-fact: +20 % / +25 % / -20 % / -25 % | 所在城鎮車輛的最高速度、污染或舒適度
+fact: +20 % / +25 % / -60 % / -25 % | 所在城鎮車輛的最高速度、污染或舒適度
 fact: ×0 到 ×4 | 地標所需資源 設定下所需貨物的倍率
 fact: 2–4 年 | 兩次 UFO 之間的間隔
 ---
@@ -22,11 +22,11 @@ fact: 2–4 年 | 兩次 UFO 之間的間隔
 |---|---|---|---|---|
 | **圓形劇場** | 2 | 800 石材 | 道路車輛：噪音 **-25 %** | `arena.con.lua:10`，`arena.con.lua:20-26`，`arena.con.lua:39` |
 | **大燈塔** | 5 | 1,200 石材，200 燃料 | 船舶：最高速度 **+20 %** | `lighthouse.con.lua:10`，`lighthouse.con.lua:14`，`lighthouse.con.lua:29`，`lighthouse.con.lua:48` |
-| **姬路城** | 7 | 1,200 石材，400 木板 | 列車：污染 **-20 %** | `white_heron_castle.con.lua:10`，`white_heron_castle.con.lua:14`，`white_heron_castle.con.lua:28`，`white_heron_castle.con.lua:47` |
+| **姬路城** | 7 | 1,200 石材，400 木板 | 列車：污染 **-60 %** （40464 之前建成則為 -20 %，推斷） | `white_heron_castle.con.lua:10`，`white_heron_castle.con.lua:14`，`white_heron_castle.con.lua:28`，`white_heron_castle.con.lua:47` |
 | **船舶博物館** | 9 | 600 原木，600 木板，200 布料 | 船舶：舒適度 **+25 %** | `ship_museum.con.lua:10-18`，`ship_museum.con.lua:36`，`ship_museum.con.lua:55` |
 | **新天鵝堡** | 10 | 1,000 石材，600 木板，200 染料 | 道路車輛：舒適度 **+25 %** | `neuschwanstein.con.lua:10-18`，`neuschwanstein.con.lua:36`，`neuschwanstein.con.lua:55` |
-| **自由女神像** | 11 | 800 石材，400 鋼，400 板金屬 | 船舶：污染 **-20 %** | `statue_of_liberty.con.lua:10-18`，`statue_of_liberty.con.lua:38`，`statue_of_liberty.con.lua:57` |
-| **頤和園** | 13 | 600 石材，300 木板，300 染料，300 家具 | 飛機：污染 **-20 %** | `summer_palace.con.lua:10-22`，`summer_palace.con.lua:44`，`summer_palace.con.lua:63` |
+| **自由女神像** | 11 | 800 石材，400 鋼，400 板金屬 | 船舶：污染 **-60 %** （40464 之前建成則為 -20 %，推斷） | `statue_of_liberty.con.lua:10-18`，`statue_of_liberty.con.lua:38`，`statue_of_liberty.con.lua:57` |
+| **頤和園** | 13 | 600 石材，300 木板，300 染料，300 家具 | 飛機：污染 **-60 %** （40464 之前建成則為 -20 %，推斷） | `summer_palace.con.lua:10-22`，`summer_palace.con.lua:44`，`summer_palace.con.lua:63` |
 | **歌劇院** | 14 | 800 石材，400 玻璃，400 板金屬，400 布料 | 列車：舒適度 **+25 %** | `opera_house.con.lua:10-22`，`opera_house.con.lua:44`，`opera_house.con.lua:63` |
 | **國會大廈** | 15 | 800 石材，400 木板，400 玻璃，400 家具 | 道路車輛、列車、船舶與飛機：最高速度 **+20 %** | `westminster.con.lua:10-22`，`westminster.con.lua:45`，`westminster.con.lua:79` |
 
@@ -44,14 +44,14 @@ fact: 2–4 年 | 兩次 UFO 之間的間隔
 
 ## 建造地標
 
-- 工地有 **4 個階段**。隨著貨物到達而推進：全部貨物的三分之一時進入階段 2，三分之二時進入階段 3，100 % 時完成。每種貨物只計到它自己的數量，所以多餘的石材不能彌補缺少的木板（`landmarks.script.tl:34-46`）。
-- 加成只在地標**完成**後才生效（`landmark_util_serialized.tl:393-395`）。此時會出現「建設完成」訊息（`landmarks.script.tl:49-61`）。
-- **地標所需資源** 設定會讓所有貨物乘上倍率：無 ×0、低 ×0.5、普通 ×1、高 ×2 或 極高 ×4。預設組合為簡單 ×0.5、普通 ×1、困難 ×2、極度困難 ×4。在 ×0 時，地標一放置就完成（`difficulty_util.tl:40`，`difficulty_util.tl:107`，`difficulty_util.tl:135`，`difficulty_util.tl:162`，`difficulty_util.tl:189`，`landmarks.script.tl:38`，`landmarks.script.tl:46`）。
+- 工地有 **4 個階段**。隨著貨物到達而推進：全部貨物的三分之一時進入階段 2，三分之二時進入階段 3，100 % 時完成。每種貨物只計到它自己的數量，所以多餘的石材不能彌補缺少的木板（`landmarks.script.tl:65-73`）。
+- 加成只在地標**完成**後才生效（`landmark_util_serialized.tl:393-395`）。此時會出現「建設完成」訊息（`landmarks.script.tl:76-88`）。
+- **地標所需資源** 設定會讓所有貨物乘上倍率：無 ×0、低 ×0.5、普通 ×1、高 ×2 或 極高 ×4。預設組合為簡單 ×0.5、普通 ×1、困難 ×2、極度困難 ×4。在 ×0 時，地標一放置就完成（`difficulty_util.tl:40`，`difficulty_util.tl:107`，`difficulty_util.tl:135`，`difficulty_util.tl:162`，`difficulty_util.tl:189`，`landmarks.script.tl:65`，`landmarks.script.tl:73`）。
 
 ## 誰獲得加成
 
-- 加成給予**離地標最近的城鎮**，以及最近城鎮就是該城鎮的、所列運輸方式的車輛（`landmark_util.tl:6-47`，`landmarks.script.tl:208-236`）。
-- 車輛駛入另一城鎮的區域時，會獲得那個城鎮的加成並失去原來的加成（`landmarks.script.tl:279-299`）。
+- 加成給予**離地標最近的城鎮**，以及最近城鎮就是該城鎮的、所列運輸方式的車輛（`landmark_util.tl:6-47`，`landmarks.script.tl:244-272`）。
+- 車輛駛入另一城鎮的區域時，會獲得那個城鎮的加成並失去原來的加成（`landmarks.script.tl:315-342`）。
 - 同一城鎮中多個地標的加成會**疊加**：兩個 +20 % 最高速度得到 +40 %（`landmark_util.tl:46`，`vehicle_modifier.script.tl:3-16`）。
 
 ```engine
@@ -89,6 +89,6 @@ fact: 2–4 年 | 兩次 UFO 之間的間隔
 
 ```check
 official: The official wiki's User Interface page shows the landmarks in the build menu and the town window, without their cargo or bonuses.
-scripts: 九個基礎地標，等級 2 到 15 每級最多一個，另有三個 DLC 地標位於等級 1，都用運送的貨物分 4 個階段建成，並依 地標所需資源 ×0 到 ×4 縮放。完成後，每個地標為其最近城鎮中一種運輸方式的車輛提供一項加成（+20 % 或 +25 % 最高速度、-20 % 污染、-25 % 噪音或 +25 % 舒適度）；加成可疊加。慶祝活動增加 50 % 或 20 % 聲望；UFO 每 2 到 4 年出現一次。
+scripts: 九個基礎地標，等級 2 到 15 每級最多一個，另有三個 DLC 地標位於等級 1，都用運送的貨物分 4 個階段建成，並依 地標所需資源 ×0 到 ×4 縮放。完成後，每個地標為其最近城鎮中一種運輸方式的車輛提供一項加成（+20 % 或 +25 % 最高速度、-60 % 污染、-25 % 噪音或 +25 % 舒適度）；加成可疊加。慶祝活動增加 50 % 或 20 % 聲望；UFO 每 2 到 4 年出現一次。
 result: adds
 ```

@@ -4,11 +4,11 @@ summary: Quando um veículo deixa uma parada: os três modos de partida, o Níve
 domain: stations
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 600 s | Tempo de Parada Máx. padrão de uma parada nova
 fact: 30 s / 60 s | Tempo Máximo de Espera Adicional padrão, rodovia / ferrovia
-fact: 0–100 % | Nível de Preenchimento, por carga, da capacidade do veículo
+fact: 1–100 % | Nível de Preenchimento, por carga, da capacidade do veículo
 ---
 
 Cada parada de uma linha tem as suas próprias configurações de partida, na janela "Filtro de Cargas" da parada (clique na parada na janela da linha). Elas decidem **quanto** o veículo carrega ali e **quanto tempo** ele pode esperar.
@@ -17,15 +17,15 @@ Cada parada de uma linha tem as suas próprias configurações de partida, na ja
 
 | Configuração | Valores | Parada nova | Fonte |
 |---|---|---|---|
-| "Carregar, se disponível", "Carga Completa (Qualquer)", "Carga Completa (Tudo)" | um dos três | Carregar, se disponível (medido) | `cargofilter_window.tl:798-821` |
-| "Tempo de Parada Mín." | 0–600 s, passo 10 | 0 s (medido) | `cargofilter_window.tl:841-845` |
-| "Tempo de Parada Máx." | 0–600 s, ou "---" (sem limite, controle deslizante no fim) | **600 s** (medido) | `cargofilter_window.tl:855-863` |
-| "Tempo Máximo de Espera Adicional" | 0–600 s, passo 10 | 60 s; 30 s em uma estação rodoviária ou de bonde sem ferrovia | `cargofilter_window.tl:827-831`, `line_util.tl:479-487` |
-| "Nível de Preenchimento", por carga carregada | 0–100 %, passo 1 | 100 % | `cargofilter_window.tl:698-704`, `line_util.tl:473` |
+| "Carregar, se disponível", "Carga Completa (Qualquer)", "Carga Completa (Tudo)" | um dos três | Carregar, se disponível (medido) | `cargofilter_window.tl:732-760` |
+| "Tempo de Parada Mín." | 0–600 s, passo 10 | 0 s (medido) | `cargofilter_window.tl:777-782` |
+| "Tempo de Parada Máx." | 0–600 s, ou "---" (sem limite, controle deslizante no fim) | **600 s** (medido) | `cargofilter_window.tl:791-800` |
+| "Tempo Máximo de Espera Adicional" | 0–600 s, passo 10 | 60 s; 30 s em uma estação rodoviária ou de bonde sem ferrovia | `cargofilter_window.tl:763-768`, `line_util.tl:491-499` |
+| "Nível de Preenchimento", por carga carregada | 1–100 %, passo 5 | 100 % | `cargofilter_window.tl:253-264`, `line_util.tl:485` |
 
-- Clicar em um tempo abre uma caixa numérica: valores acima de 600 s podem ser digitados ali (`cargofilter_window.tl:204-208`).
-- Os três tempos se mantêm em ordem: subir o mínimo ou a espera adicional acima do máximo também sobe o máximo (`cargofilter_window.tl:834-836`, `cargofilter_window.tl:848-850`); baixar o máximo baixa os outros dois (`cargofilter_window.tl:865-869`). Nada é ajustado enquanto o máximo está em "---".
-- Mudar qualquer um deles marca a linha como personalizada: a configuração automática não mexe mais nas suas listas Volume (`cargofilter_window.tl:438`, veja [Velocidade de carga e descarga](loading.html)). A própria configuração automática nunca muda o modo nem os tempos, mas volta cada Nível de Preenchimento para 100 % (`line_util.tl:497-721`, `line_util.tl:513`, `line_util.tl:545`).
+- Clicar em um tempo abre uma caixa numérica: valores acima de 600 s podem ser digitados ali (`cargofilter_window.tl:221-226`). A caixa vai até um ano padrão (`cargofilter_window.tl:221-224`).
+- Os três tempos se mantêm em ordem: subir o mínimo ou a espera adicional acima do máximo também sobe o máximo (`cargofilter_window.tl:771-773`, `cargofilter_window.tl:785-787`); baixar o máximo baixa os outros dois (`cargofilter_window.tl:802-807`). Nada é ajustado enquanto o máximo está em "---".
+- Mudar qualquer um deles marca a linha como personalizada: a configuração automática não mexe mais nas suas listas Volume (`cargofilter_window.tl:530`, veja [Velocidade de carga e descarga](loading.html)). A própria configuração automática nunca muda o modo nem os tempos, mas volta cada Nível de Preenchimento para 100 % (`line_util.tl:509-525`, `line_util.tl:956-976`).
 
 ## Nível de Preenchimento: um limite por carga
 
@@ -40,7 +40,7 @@ O Nível de Preenchimento é o máximo daquela carga que o veículo pega nesta p
 
 - A carga já a bordo conta: um bonde que chegou com 14 de combustível saiu com 18, não 14 + 18.
 - Acima do limite nada é carregado **e nada é descarregado** por causa dele: um caminhão que chegou com 22 de fertilizante (limite 11) saiu com 22.
-- **0 %** significa: não carregar esta carga aqui.
+- **1 %** é o Fill Level mais baixo, em passos de 5 %. Para parar de carregar uma carga aqui, tire-a da lista de carregamento; se estava em 0 %, adicioná-la de novo a põe em 100 % (`cargofilter_window.tl:17`, `cargofilter_window.tl:253-264`, `cargofilter_window.tl:607-614`).
 - Com um modo de Carga Completa, o limite conta como cheio: caminhões de troncos com Nível de Preenchimento de 50 % esperaram cerca de 270 s e saíram com 8 de 15, não 15.
 - Não existe porcentagem de descarga. A descarga é decidida pela lista Volume e por "Forçar descarregamento de todas as cargas na chegada" ([Velocidade de carga e descarga](loading.html)).
 
@@ -51,7 +51,7 @@ O Nível de Preenchimento é o máximo daquela carga que o veículo pega nesta p
 - **Carga Completa (Qualquer)**: o veículo sai quando uma carga está cheia. Um trem de troncos e tábuas saiu com 143 e 144 troncos após 369–380 s; duas outras partidas após cerca de 30 s, com 57 e 118 troncos, não têm explicação.
 - **Tempo de Parada Máx.** encerra a espera, mesmo sem nada carregado. Um trem de vegetais em Carga Completa (Tudo) com máximo de 120 s ou encheu (64 de 64) em cerca de 25 s, ou saiu após 116–120 s com 26 ou **0**. Com o padrão de 600 s ele saiu com 26 de 64 após 596–600 s.
 - **Tempo de Parada Mín.** é a parada inteira, carregamento incluído, não tempo extra depois dele: com 60 s, trens de vidro pararam 55–61 s todas as vezes, independentemente do que carregaram.
-- **Tempo Máximo de Espera Adicional**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:828`). A janela do veículo mostra "Garantindo distância segura" enquanto ele espera a partida programada (`entity_window_util.tl:2285-2286`), presumivelmente durante essa espera.
+- **Tempo Máximo de Espera Adicional**: "Maximum wait time after loading to improve vehicle distribution" (`cargofilter_window.tl:765`). A janela do veículo mostra "Garantindo distância segura" enquanto ele espera a partida programada (`entity_window_util.tl:2252-2253`), presumivelmente durante essa espera.
 - **Vários veículos em uma parada carregam ao mesmo tempo**, não importa quando cada um chegou (visto no jogo). Dois caminhões de troncos que chegaram com cerca de 90 s de diferença saíram no mesmo segundo, cada um com 8. Como a carga é dividida entre eles não foi medido.
 
 ```engine

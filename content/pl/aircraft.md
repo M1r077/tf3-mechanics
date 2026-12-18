@@ -4,8 +4,8 @@ summary: Lotnisko polowe czy lotnisko, który samolot gdzie ląduje, terminale, 
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | rozmiary samolotów: małe i duże
 fact: 1950 | pierwsze lotnisko i pierwsze helikoptery
 fact: 1980 | drugi pas

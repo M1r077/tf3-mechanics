@@ -4,8 +4,8 @@ summary: Vliegveld of luchthaven, welk vliegtuig waar landt, terminals, de tweed
 domain: stations
 official: gamemanual:infrastructure:stationsdepots
 status: verified
-updated: 2026-11-15
-game: 40444
+updated: 2026-12-18
+game: 40464
 fact: 2 | vliegtuiggroottes: klein en groot
 fact: 1950 | eerste luchthaven en eerste helikopters
 fact: 1980 | tweede landingsbaan

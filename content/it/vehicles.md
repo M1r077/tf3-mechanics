@@ -4,8 +4,8 @@ summary: Cosa significano le statistiche dei veicoli, come funzionano condizione
 domain: vehicles
 official: gamemanual:management:linesvehicles
 status: verified
-updated: 2026-11-16
-game: 40444
+updated: 2026-12-17
+game: 40464
 fact: 5 | livelli di condizione, da Pessima a Ottima, 20 % ciascuno
 fact: 20 % | condizione che attiva l'avviso Condizione veicolo
 fact: 6 × | il costo di esercizio annuo di base: il prezzo di un veicolo
@@ -17,7 +17,7 @@ Ogni veicolo ha statistiche fisse (velocità, capacità, velocità di carico, pr
 ## Le statistiche nel negozio dei veicoli
 
 - Il negozio mostra ogni statistica come una barra. La barra usa una scala fissa per mezzo di trasporto, che cambia con l'anno (per esempio velocità di carico delle navi: da 10 a 45 dal 2003). Non confronta il veicolo con altri veicoli (`vehicle_util.tl:210-245`, `vehicle_util.tl:259-268`).
-- Per un treno, il negozio mostra la velocità di carico **più alta** fra tutte le sue parti (`vehicle_store_util.tl:333`).
+- Per un treno, il negozio mostra la velocità di carico **più alta** fra tutte le sue parti (`vehicle_store_util.tl:348`).
 - Un veicolo il cui file non imposta velocità di carico, rumore, inquinamento o comfort riceve un valore calcolato dalle sue altre statistiche (anno, velocità, potenza, peso, dimensioni) (`model_metadata_util.lua:395-417`, `vehicle_metadata_util.lua:233-256`). La velocità di carico calcolata è arrotondata a 0,5 e mai inferiore a 1 (`vehicle_metadata_util.lua:267-269`).
 
 ## Quale veicolo carica più in fretta?
@@ -50,14 +50,14 @@ Come la velocità di carico del veicolo, il fattore di carico del carico e i fat
 | fino al 20 % | **Pessima** | `vehicle_util.tl:159-172` |
 
 - La condizione di un treno è la **media** di tutti i suoi vagoni e locomotive (`vehicle_util.tl:285-295`).
-- Un veicolo usurato perde velocità massima, potenza e comfort, e aumenta rumore, inquinamento e costi di esercizio (`vehicle_store_util.tl:236-258`). Di quanto, e da quale condizione, sono valori del motore di gioco. La finestra del veicolo elenca queste penalità sotto **Condizione**.
-- L'intensità di queste penalità è impostata da **Effetto manutenzione veicoli** (Nessuno, Ridotto, Medio, Elevato, Molto elevato); con Nessuno la condizione non ha effetto (`difficulty_util.tl:42`, `mod.script.tl:242-246`, `vehicle_store_util.tl:166-168`, `vehicle_store_util.tl:216-228`). Dettagli: [Costi, manutenzione e prestiti](costs.html).
-- In un treno trainato da una locomotiva, la parte rossa della barra del **Comfort** non è solo usura. Il comfort del treno è il più basso tra le parti con posti a sedere, ma il comfort dopo l'usura è la media di **tutte** le parti, e la locomotiva conta 0. Quindi 1 locomotiva e 2 carrozze mostrano al massimo 2/3 del comfort, anche se nuove. Compare solo se le penalità di condizione sono attive (impostazione sopra) (`vehicle_store_util.tl:299-307`, `vehicle_store_util.tl:369-371`, `vehicle_eow.script.tl:459-460`).
-- Al **20 %** o meno ricevi l'avviso **Condizione veicolo**. Resta finché il veicolo non torna sopra il **30 %** (`notifications.script.tl:310-318`).
-- Un veicolo clonato è un nuovo acquisto: condizione 100 %, nuova data di acquisto (`manager_window.tl:8744-8748`).
+- Un veicolo usurato perde velocità massima, potenza e comfort, e aumenta rumore, inquinamento e costi di esercizio (`vehicle_store_util.tl:248-270`). Di quanto, e da quale condizione, sono valori del motore di gioco. La finestra del veicolo elenca queste penalità sotto **Condizione**.
+- L'intensità di queste penalità è impostata da **Effetto manutenzione veicoli** (Nessuno, Ridotto, Medio, Elevato, Molto elevato); con Nessuno la condizione non ha effetto (`difficulty_util.tl:42`, `mod.script.tl:256-260`, `vehicle_store_util.tl:178-180`, `vehicle_store_util.tl:228-240`). Dettagli: [Costi, manutenzione e prestiti](costs.html).
+- Su un treno, la barra **Comfort** dopo l'usura usa il comfort più basso delle parti con posti, come per un treno nuovo; la locomotiva non lo abbassa. Prima della 40464 la locomotiva contava come 0 in una media, quindi 1 locomotiva e 2 carrozze mostravano al massimo 2/3 del comfort (`vehicle_store_util.tl:311-322`, `vehicle_eow.script.tl:459-460`).
+- Al **20 %** o meno ricevi l'avviso **Condizione veicolo**. Resta finché il veicolo non torna sopra il **30 %** (`notifications.script.tl:309-317`).
+- Un veicolo clonato è un nuovo acquisto: condizione 100 %, nuova data di acquisto (`manager_window.tl:8776-8780`).
 
 ```engine
-Quanto velocemente cala la condizione, quanto ripristina una visita a una stazione di manutenzione e l'entità di ogni penalità (getMaintenanceTopSpeedPenalty e le altre) sono valori del motore. Ogni modello di veicolo può anche impostare una propria penalità di velocità massima per livello (`vehicle_store_util.tl:250-253`).
+Quanto velocemente cala la condizione, quanto ripristina una visita a una stazione di manutenzione e l'entità di ogni penalità (getMaintenanceTopSpeedPenalty e le altre) sono valori del motore. Ogni modello di veicolo può anche impostare una propria penalità di velocità massima per livello (`vehicle_store_util.tl:262-265`).
 ```
 
 ## Depositi e stazioni di manutenzione
@@ -66,17 +66,17 @@ I veicoli ricevono manutenzione da un deposito o da una stazione di manutenzione
 
 | Edificio | Fondo manutenzione | Raggio | Veicoli ospitati | Source |
 |---|---|---|---|---|
-| Deposito treni | 6 | 800 m | 5 | `rail_depot.script.lua:341-349` |
-| Stazione di manutenzione treni | 12 | 800 m | – | `rail_maint_station.script.lua:151-157` |
+| Deposito treni | 6 | 800 m | 5 | `rail_depot.script.lua:545-553` |
+| Stazione di manutenzione treni | 12 | 800 m | – | `rail_maint_station.script.lua:221-227` |
 | Deposito stradale, deposito tram | 12 | 400 m | 10 / 8 | `road_depot.script.lua:189-198`, `tram_depot.script.lua:217-226` |
-| Stazione di manutenzione stradale | 16 | 600 m | – | `road_maint_station.script.lua:234-240` |
-| Deposito navale | 8 | 1000 m | 5 | `water_depot.script.lua:370-379` |
-| Stazione di manutenzione navale | 12 | 1400 m | – | `water_maint_station.script.lua:256-262` |
-| Hangar di aerodromo o aeroporto | 16 | 550 m | 5 | `af_hangar.module.lua:272-280`, `ap_hangar.module.lua:455-463` |
+| Stazione di manutenzione stradale | 16 | 600 m | – | `road_maint_station.script.lua:362-368` |
+| Deposito navale | 8 | 1000 m | 5 | `water_depot.script.lua:563-572` |
+| Stazione di manutenzione navale | 12 | 1400 m | – | `water_maint_station.script.lua:431-437` |
+| Hangar di aerodromo o aeroporto | 16 | 550 m | 5 | `af_hangar.module.lua:468-476`, `ap_hangar.module.lua:455-463` |
 | Eliporto | 4 | 800 m | 5 | `heliport.script.lua:300-309` |
 
-- La finestra dell'edificio mostra "usati / fondo" (per esempio 14 / 12) e l'elenco dei veicoli che serve, con la loro condizione (`entity_window_util.tl:2010-2039`, `maintenance_station_eow.script.tl:188-215`).
-- Un fondo più pieno rende l'edificio più rumoroso e più inquinante: le emissioni salgono con la quota del fondo in uso (`emissions.script.tl:223-234`).
+- La finestra dell'edificio mostra "usati / fondo" (per esempio 14 / 12) e l'elenco dei veicoli che serve, con la loro condizione (`entity_window_util.tl:1985-2014`, `maintenance_station_eow.script.tl:188-215`).
+- Un fondo più pieno rende l'edificio più rumoroso e più inquinante: le emissioni salgono con la quota del fondo in uso (`emissions.script.tl:245-256`).
 - Una stazione di manutenzione treni serve il doppio dei treni di un deposito treni: 12 contro 6.
 - Le stazioni di manutenzione non comprano né ospitano veicoli, ma il loro raggio è spesso più grande di quello del deposito: 600 m contro 400 m su strada, 1400 m contro 1000 m per le navi. I tram sono mantenuti dal deposito tram e dalla stazione di manutenzione stradale; il deposito stradale non fa manutenzione ai tram (`tram_depot.script.lua:209`, `tram_depot.script.lua:226`).
 - Il wiki ufficiale suggerisce dei waypoint per far passare i veicoli da un edificio di manutenzione.
@@ -89,7 +89,7 @@ A quale stazione viene assegnato un veicolo, cosa succede quando una stazione è
 
 - I veicoli del gioco base non hanno un prezzo fisso: i costi di esercizio derivano da velocità e capacità, e il prezzo è **6 ×** il costo di esercizio annuo di base, prima delle impostazioni Costo veicoli e Manutenzione veicolo (`model_metadata_util.lua:548-549`). Corrisponde esattamente a 6 anni di costi di esercizio solo se le due impostazioni sono uguali. Formula completa: [Costi, manutenzione e prestiti](costs.html).
 - **Costo veicoli** scala i prezzi dal 50 % al 150 % (`post_run_util.tl:54-81`), e **Manutenzione veicolo** scala i costi di esercizio allo stesso modo. Misurato in gioco sui 921 veicoli di un salvataggio, caricato al 75 %, 100 % e 125 %: i costi di esercizio seguono il cursore (mediana ×0,75 e ×1,25; i veicoli il cui stato è cambiato tra un caricamento e l'altro si discostano un po').
-- Un veicolo in cattive condizioni paga costi di esercizio maggiori, oltre al valore base (`vehicle_store_util.tl:256-259`).
+- Un veicolo in cattive condizioni paga costi di esercizio maggiori, oltre al valore base (`vehicle_store_util.tl:268-271`).
 
 ## Età e durata
 
@@ -105,7 +105,7 @@ Cosa cambia al raggiungimento della durata (per esempio una perdita di condizion
 1. **La condizione resta bassa** anche con una stazione di manutenzione vicina: il veicolo perde velocità e paga costi di esercizio maggiori. Controlla prima il fondo della stazione: potrebbe essere pieno.
 2. **Durata massima raggiunta** nel tooltip di Età: il modello ha superato la durata prevista.
 3. **Esiste un modello migliore**: i veicoli più veloci o più grandi costano di più in esercizio, ma trasportano di più (il prezzo segue velocità × capacità).
-4. Usa **Sostituisci veicoli** nel gestore delle linee. Apre il negozio con un confronto con il veicolo attuale (`vehicle_store_window.tl:4997-5032`, `vehicle_store_window.tl:2678`).
+4. Usa **Sostituisci veicoli** nel gestore delle linee. Apre il negozio con un confronto con il veicolo attuale (`vehicle_store_window.tl:5123-5158`, `vehicle_store_window.tl:2680`).
 
 ```tip scripts
 **I veicoli restano in cattive condizioni vicino a un deposito? Apri la sua finestra e guarda «usati / capacità».** Un deposito treni serve 6 treni, una stazione di manutenzione treni 12. Cosa fa il motore con i veicoli oltre la capacità non è negli script; un secondo edificio è la risposta sicura.
