@@ -868,11 +868,11 @@ def build():
         body = (f'<section class="hero"><div class="wrap"><div class="kicker rise">{icon("bolt", 15)}{ui["hero_kicker"]}</div>'
                 f'<h1 class="rise d1">{title_html}</h1><p class="lead rise d2">{ui["tagline"]}</p>'
                 f'<div class="stats">{stats}</div></div></section>'
-                f'<section class="wrap section"><div class="section-h"><div><h2>{ui["pages"]}</h2><p>{ui["pages_sub"]}</p></div></div>'
-                f'<div class="feat">{"".join(feat)}</div></section>'
                 f'<section class="wrap section"><div class="section-h"><div><h2>{ui["domains"]}</h2><p>{ui["domains_sub"]}</p></div>'
                 f'<label class="search">{icon("search", 18)}<input id="q" type="search" placeholder="{ui["filter"]}"></label></div>'
-                f'<div class="dgrid">{"".join(dom_cards)}</div><p class="empty">–</p></section>')
+                f'<div class="dgrid">{"".join(dom_cards)}</div><p class="empty">–</p></section>'
+                f'<section class="wrap section"><div class="section-h"><div><h2>{ui["pages"]}</h2><p>{ui["pages_sub"]}</p></div></div>'
+                f'<div class="feat">{"".join(feat)}</div></section>')
         alt = {l: f"../{l}/index.html" for l in LANGS}
         with open(os.path.join(OUT, lang, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page_shell(lang, site, body, alt, nav_on="home"))
