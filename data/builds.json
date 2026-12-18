@@ -1480,8 +1480,8 @@
     40454
    ],
    "triage": {
-    "status": "watch",
-    "why": "departure.md/loading.md updated for 40464; dashboard line commands: compare the game line manager code with the mod",
+    "status": "done",
+    "why": "code compared 40444/40464: cargofilter_window.tl save path (load, maxLoad, forceUnload, destroy flags, customFilters) and manager_window.tl terminal functions unchanged; the mod copies the Line component, so line_set_stop / line_set_terminals still match",
     "pages": [
      "loading",
      "departure"
