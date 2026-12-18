@@ -563,6 +563,26 @@
      "1950 →"
     ]
    ]
+  },
+  "T_COMF": {
+   "cap": "Conforto acrescentado por cada edifício de estação no jogo base, o mesmo nas três eras. Conforto da estação = 1 + a soma dos seus edifícios.",
+   "rail": "Estação de trem",
+   "road": "Estação de ônibus e bonde",
+   "water": "Porto",
+   "note": "Aeroporto, aeródromo: nenhum edifício com bônus de conforto no jogo base",
+   "b": [
+    "Edifício Principal Grande",
+    "Edifício Principal Médio",
+    "Edifício Principal Pequeno",
+    "Edifício Anexo Grande",
+    "Edifício Anexo Médio",
+    "Edifício Anexo Pequeno",
+    "Edifício de Passageiros Grande",
+    "Edifício de Passageiros Pequeno",
+    "Edifício Principal Grande",
+    "Edifício Grande",
+    "Edifício Pequeno"
+   ]
   }
  },
  "cargo": {

@@ -57,7 +57,7 @@ The growth rate comes from two ratings of the town window (`town_util.tl:548-574
 |---|---|---|
 | **Reputation** | landscaping, demolishing town buildings, removing trees or rocks, failed subsidies; each cut main connection to another town −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Traffic** | congested streets in the town; no traffic data counts as full since 40464 | `town_util.tl:384-396` |
-| **Happiness** | share of unhappy travellers (at least 15 people assumed) | `town_util.tl:420-444` |
+| **Happiness** | share of unhappy travellers (at least 15 people assumed) (see [Passenger happiness and comfort](happiness.html)) | `town_util.tl:420-444` |
 | **Delivery** | share of late cargo deliveries (see [Cargo income](income.html)) | `town_util.tl:446-460` |
 | **Noise** | town noise: 65 dB or less → full rating, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Pollution** | average pollution per 16 m cell of the town area, on the scripts' log scale ("dB", not a sound level): 60 → full, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

@@ -57,7 +57,7 @@ A taxa de crescimento vem de duas classificações da janela do município (`tow
 |---|---|---|
 | **Reputação** | terraplenagem, demolição de prédios do município, remoção de árvores ou rochas, subsídios fracassados; cada ligação principal cortada com outro município −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Tráfego** | ruas congestionadas no município; sem dados de trânsito, nota cheia desde a 40464 | `town_util.tl:384-396` |
-| **Felicidade** | fração de viajantes insatisfeitos (no mínimo 15 pessoas consideradas) | `town_util.tl:420-444` |
+| **Felicidade** | fração de viajantes insatisfeitos (no mínimo 15 pessoas consideradas) (veja [Felicidade e conforto dos passageiros](happiness.html)) | `town_util.tl:420-444` |
 | **Entrega** | fração de entregas de carga atrasadas (veja [Renda por carga](income.html)) | `town_util.tl:446-460` |
 | **Barulho** | barulho do município: 65 dB ou menos → classificação cheia, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Poluição** | poluição média por célula de 16 m da área do município, na escala logarítmica dos scripts ("dB", não é um nível sonoro): 60 → cheia, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

@@ -563,6 +563,26 @@
      "1950 →"
     ]
    ]
+  },
+  "T_COMF": {
+   "cap": "Wygoda dodawana przez każdy budynek stacji w grze podstawowej, taka sama w trzech epokach. Wygoda stacji = 1 + suma jej budynków.",
+   "rail": "Dworzec kolejowy",
+   "road": "Przystanek autobusowy i tramwajowy",
+   "water": "Port",
+   "note": "Lotnisko, lądowisko: w grze podstawowej brak budynku z premią do wygody",
+   "b": [
+    "Duży budynek główny",
+    "Średni budynek główny",
+    "Mały budynek główny",
+    "Duży budynek boczny",
+    "Średni budynek boczny",
+    "Mały budynek boczny",
+    "Duża poczekalnia",
+    "Mała poczekalnia",
+    "Duży budynek główny",
+    "Duży budynek",
+    "Mały budynek"
+   ]
   }
  },
  "cargo": {

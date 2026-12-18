@@ -563,6 +563,26 @@
      "1950 →"
     ]
    ]
+  },
+  "T_COMF": {
+   "cap": "Comfort dat elk stationsgebouw toevoegt in het basisspel, gelijk in de drie tijdperken. Stationscomfort = 1 + de som van zijn gebouwen.",
+   "rail": "Treinstation",
+   "road": "Bus- en tramstation",
+   "water": "Haven",
+   "note": "Luchthaven, vliegveld: geen gebouw met comfortbonus in het basisspel",
+   "b": [
+    "Groot hoofdgebouw",
+    "Middelgroot hoofdgebouw",
+    "Klein hoofdgebouw",
+    "Groot bijgebouw",
+    "Middelgroot bijgebouw",
+    "Klein bijgebouw",
+    "Groot reizigersgebouw",
+    "Klein reizigersgebouw",
+    "Groot hoofdgebouw",
+    "Groot gebouw",
+    "Klein gebouw"
+   ]
   }
  },
  "cargo": {

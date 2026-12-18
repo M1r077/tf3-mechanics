@@ -57,7 +57,7 @@ Het groeitempo komt uit twee beoordelingen in het stadsvenster (`town_util.tl:54
 |---|---|---|
 | **Reputatie** | terrein bewerken, stadsgebouwen slopen, bomen of rotsen weghalen, mislukte subsidies; elke verbroken hoofdverbinding met een andere stad −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Verkeer** | verstopte straten in de stad; zonder verkeersgegevens sinds 40464 volle score | `town_util.tl:384-396` |
-| **Blijdschap** | aandeel ontevreden reizigers (minstens 15 personen aangenomen) | `town_util.tl:420-444` |
+| **Blijdschap** | aandeel ontevreden reizigers (minstens 15 personen aangenomen) (zie [Blijdschap en comfort van reizigers](happiness.html)) | `town_util.tl:420-444` |
 | **Bezorging** | aandeel te late vrachtbezorgingen (zie [Vrachtinkomsten](income.html)) | `town_util.tl:446-460` |
 | **Geluidsoverlast** | geluid in de stad: 65 dB of minder → volle beoordeling, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Vervuiling** | gemiddelde vervuiling per cel van 16 m van het stadsgebied, op de logaritmische schaal van de scripts ("dB", geen geluidsniveau): 60 → vol, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

@@ -57,7 +57,7 @@ Le taux de croissance vient de deux notes de la fenêtre de la ville (`town_util
 |---|---|---|
 | **Réputation** | terrassement, démolition de bâtiments de la ville, arbres ou rochers retirés, contrats échoués ; chaque liaison principale coupée vers une autre ville −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Trafic** | rues encombrées dans la ville; sans données de trafic, note pleine depuis la 40464 | `town_util.tl:384-396` |
-| **Bonheur** | part des voyageurs mécontents (au moins 15 personnes supposées) | `town_util.tl:420-444` |
+| **Bonheur** | part des voyageurs mécontents (au moins 15 personnes supposées) (voir [Bonheur et confort des passagers](happiness.html)) | `town_util.tl:420-444` |
 | **Livraison** | part des livraisons de fret en retard (voir [Revenus du fret](income.html)) | `town_util.tl:446-460` |
 | **Bruit** | bruit de la ville : 65 dB ou moins → note pleine, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Pollution** | pollution moyenne par case de 16 m de la zone de la ville, sur l'échelle logarithmique des scripts (« dB », pas un niveau sonore) : 60 → pleine, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

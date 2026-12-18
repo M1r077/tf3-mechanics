@@ -1496,6 +1496,50 @@ def air_access(lang):
     return _access(T_AIRACC[lang], "aa", [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2)], "vehicles", "stations")
 
 
+# ---------------------------------------------------------------- happiness: comfort of the station buildings
+T_COMF = {
+    "en": {"cap": "Comfort added by each station building in the base game, the same in the three eras. Station comfort = 1 + the sum of its buildings.",
+           "rail": "Train station", "road": "Bus and tram station", "water": "Harbour",
+           "note": "Airport, airfield: no building with a comfort bonus in the base game",
+           "b": ["Large Passenger Main Building", "Medium Passenger Main Building", "Small Passenger Main Building",
+                 "Large Passenger Side Building", "Medium Passenger Side Building", "Small Passenger Side Building",
+                 "Large Passenger Building", "Small Passenger Building", "Large Main Building", "Large Building", "Small Building"]},
+    "fr": {"cap": "Confort ajouté par chaque bâtiment de gare dans le jeu de base, le même aux trois époques. Confort de la gare = 1 + la somme de ses bâtiments.",
+           "rail": "Gare ferroviaire", "road": "Gare de bus et de tram", "water": "Port",
+           "note": "Aéroport, aérodrome : aucun bâtiment avec bonus de confort dans le jeu de base",
+           "b": ["Grand bâtiment principal", "Bâtiment principal moyen", "Petit bâtiment principal", "Grand bâtiment annexe",
+                 "Bâtiment annexe de taille moyenne", "Petit bâtiment annexe", "Grand bâtiment pour passagers",
+                 "Petit bâtiment pour passagers", "Grand bâtiment principal", "Grand bâtiment", "Petit bâtiment"]},
+    "de": {"cap": "Komfort, den jedes Bahnhofsgebäude im Grundspiel hinzufügt, in allen drei Epochen gleich. Bahnhofskomfort = 1 + Summe seiner Gebäude.",
+           "rail": "Bahnhof", "road": "Bus- und Straßenbahnstation", "water": "Hafen",
+           "note": "Flughafen, Flugplatz: im Grundspiel kein Gebäude mit Komfortbonus",
+           "b": ["Grosses Passagierhauptgebäude", "Mittleres Passagierhauptgebäude", "Kleines Passagierhauptgebäude",
+                 "Grosses Passagiernebengebäude", "Mittleres Passagiernebengebäude", "Kleines Passagiernebengebäude",
+                 "Grosses Passagiergebäude", "Kleines Passagiergebäude", "Hauptgebäude", "Grosses Gebäude", "Kleines Gebäude"]},
+}
+
+
+def station_comfort(lang):
+    t = T_COMF[lang]
+    s = Svg("sc", 900, 440)
+    X0, PER = 380, 15  # px per comfort point
+    groups = (("rail", GOLD, ((0, 30), (1, 20), (2, 10), (3, 15), (4, 10), (5, 5))),
+              ("road", TEAL, ((6, 10), (7, 5))),
+              ("water", BLUE, ((8, 25), (9, 25), (10, 10))))
+    y = 30
+    for key, col, rows in groups:
+        s.text(20, y, t[key], 15, col, "start", 800)
+        y += 12
+        for idx, v in rows:
+            s.text(X0 - 14, y + 15, t["b"][idx], 13, TEXT, "end", 500)
+            s.rect(X0, y + 2, v * PER, 18, col, r=5)
+            s.text(X0 + v * PER + 8, y + 16, f"+{v} %", 13, col, "start", 700)
+            y += 26
+        y += 20
+    s.text(20, y + 4, t["note"], 13, DIM, "start", 600)
+    return s.svg(), t["cap"]
+
+
 def _load_translations():
     """Diagram texts and cargo names of the languages kept in i18n/<code>.json."""
     for code in langs.translated():
@@ -1533,6 +1577,7 @@ REGISTRY = {
     "money_check": money_check,
     "ship_access": ship_access,
     "air_access": air_access,
+    "station_comfort": station_comfort,
 }
 
 

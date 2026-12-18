@@ -57,7 +57,7 @@ L'indice di crescita deriva da due valutazioni della finestra della cittadina (`
 |---|---|---|
 | **Reputazione** | modifiche del terreno, demolizione di edifici della cittadina, rimozione di alberi o rocce, sussidi falliti; ogni collegamento principale interrotto con un'altra cittadina −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Traffico** | strade congestionate nella cittadina; senza dati sul traffico, valutazione piena dalla 40464 | `town_util.tl:384-396` |
-| **Felicità** | quota di viaggiatori insoddisfatti (si presumono almeno 15 persone) | `town_util.tl:420-444` |
+| **Felicità** | quota di viaggiatori insoddisfatti (si presumono almeno 15 persone) (vedi [Felicità e comfort dei passeggeri](happiness.html)) | `town_util.tl:420-444` |
 | **Consegna** | quota di consegne di merci in ritardo (vedi [Entrate dalle merci](income.html)) | `town_util.tl:446-460` |
 | **Rumore** | rumore della cittadina: 65 dB o meno → valutazione piena, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Inquinamento** | inquinamento medio per cella di 16 m dell'area della cittadina, sulla scala logaritmica degli script («dB», non un livello sonoro): 60 → piena, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

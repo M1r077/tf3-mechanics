@@ -57,7 +57,7 @@ Tempo rozwoju zależy od dwóch ocen w oknie miasta (`town_util.tl:548-574`, `to
 |---|---|---|
 | **Reputacja** | kształtowanie terenu, wyburzanie budynków w mieście, usuwanie drzew lub skał, nieudane dotacje; każde przerwane główne połączenie z innym miastem −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Ruch drogowy** | zakorkowane ulice w mieście; bez danych o ruchu od 40464 pełna ocena | `town_util.tl:384-396` |
-| **Zadowolenie** | udział niezadowolonych podróżnych (przyjmuje się co najmniej 15 osób) | `town_util.tl:420-444` |
+| **Zadowolenie** | udział niezadowolonych podróżnych (przyjmuje się co najmniej 15 osób) (patrz [Zadowolenie i wygoda pasażerów](happiness.html)) | `town_util.tl:420-444` |
 | **Dostawa** | udział spóźnionych dostaw towarów (patrz [Przychód z towarów](income.html)) | `town_util.tl:446-460` |
 | **Hałas** | hałas w mieście: 65 dB lub mniej → pełna ocena, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Zanieczyszczenie** | średnie zanieczyszczenie na komórkę 16 m obszaru miasta, w skali logarytmicznej skryptów („dB”, to nie poziom dźwięku): 60 → pełna, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

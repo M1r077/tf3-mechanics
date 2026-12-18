@@ -563,6 +563,26 @@
      "1950 →"
     ]
    ]
+  },
+  "T_COMF": {
+   "cap": "Comfort aggiunto da ogni edificio di stazione nel gioco base, uguale nelle tre epoche. Comfort della stazione = 1 + la somma dei suoi edifici.",
+   "rail": "Stazione ferroviaria",
+   "road": "Stazione di autobus e tram",
+   "water": "Porto",
+   "note": "Aeroporto, aerodromo: nessun edificio con bonus di comfort nel gioco base",
+   "b": [
+    "Edificio principale grande",
+    "Edificio principale medio",
+    "Edificio principale piccolo",
+    "Edificio ausiliario grande",
+    "Edificio ausiliario medio",
+    "Edificio ausiliario piccolo",
+    "Edificio passeggeri grande",
+    "Edificio passeggeri piccolo",
+    "Edificio principale grande",
+    "Edificio grande",
+    "Edificio piccolo"
+   ]
   }
  },
  "cargo": {

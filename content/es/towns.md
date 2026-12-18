@@ -57,7 +57,7 @@ La tasa de crecimiento sale de dos calificaciones de la ventana de la localidad 
 |---|---|---|
 | **Reputación** | modificar el terreno, demoler edificios de la localidad, quitar árboles o rocas, subsidios fallidos; cada conexión principal cortada con otra localidad −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Tráfico** | calles congestionadas en la localidad; sin datos de tráfico, valoración completa desde la 40464 | `town_util.tl:384-396` |
-| **Felicidad** | proporción de viajeros descontentos (se suponen al menos 15 personas) | `town_util.tl:420-444` |
+| **Felicidad** | proporción de viajeros descontentos (se suponen al menos 15 personas) (ver [Felicidad y comodidad de los pasajeros](happiness.html)) | `town_util.tl:420-444` |
 | **Entrega** | proporción de entregas de cargamento con retraso (ver [Ingresos por cargamento](income.html)) | `town_util.tl:446-460` |
 | **Ruido** | ruido de la localidad: 65 dB o menos → calificación máxima, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Polución** | polución media por celda de 16 m del área de la localidad, en la escala logarítmica de los scripts («dB», no es un nivel sonoro): 60 → máxima, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

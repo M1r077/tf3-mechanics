@@ -57,7 +57,7 @@ Die Wachstumsrate kommt aus zwei Wertungen des Stadtfensters (`town_util.tl:548-
 |---|---|---|
 | **Ruf** | Terraforming, Abriss von Stadtgebäuden, entfernte Bäume oder Felsen, gescheiterte Subventionen; jede getrennte Hauptverbindung zu einer anderen Stadt −1/3 | `town_util.tl:330-338`, `town_util.tl:1526`, `town_react_util.tl:30-43` |
 | **Verkehr** | verstopfte Straßen in der Stadt; ohne Verkehrsdaten seit 40464 volle Bewertung | `town_util.tl:384-396` |
-| **Zufriedenheit** | Anteil unzufriedener Reisender (mindestens 15 Personen angenommen) | `town_util.tl:420-444` |
+| **Zufriedenheit** | Anteil unzufriedener Reisender (mindestens 15 Personen angenommen) (siehe [Zufriedenheit und Komfort der Passagiere](happiness.html)) | `town_util.tl:420-444` |
 | **Lieferung** | Anteil verspäteter Frachtlieferungen (siehe [Frachteinnahmen](income.html)) | `town_util.tl:446-460` |
 | **Lärm** | Lärm der Stadt: 65 dB oder weniger → volle Wertung, 80 dB → 0 | `town_util.tl:372-382`, `emission_config.tl:10-11` |
 | **Verschmutzung** | mittlere Verschmutzung pro 16-m-Zelle des Stadtgebiets, auf der logarithmischen Skala der Skripte („dB“, kein Schallpegel): 60 → voll, 74 → 0 | `town_util.tl:347-370`, `emission_config.tl:23-24` |

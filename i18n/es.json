@@ -563,6 +563,26 @@
      "1950 →"
     ]
    ]
+  },
+  "T_COMF": {
+   "cap": "Comodidad que añade cada edificio de estación en el juego base, la misma en las tres épocas. Comodidad de la estación = 1 + la suma de sus edificios.",
+   "rail": "Estación de tren",
+   "road": "Estación de autobús y tranvía",
+   "water": "Puerto",
+   "note": "Aeropuerto, aeródromo: ningún edificio con bonus de comodidad en el juego base",
+   "b": [
+    "Edificio principal de pasajeros grande",
+    "Edificio principal de pasajeros mediano",
+    "Edificio principal de pasajeros pequeño",
+    "Edificio secundario de pasajeros grande",
+    "Edificio secundario de pasajeros mediano",
+    "Edificio secundario de pasajeros pequeño",
+    "Edificio de pasajeros grande",
+    "Edificio de pasajeros pequeño",
+    "Edificio principal grande",
+    "Edificio grande",
+    "Edificio pequeño"
+   ]
   }
  },
  "cargo": {
