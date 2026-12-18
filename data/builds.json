@@ -3032,9 +3032,8 @@
     40461
    ],
    "triage": {
-    "status": "watch",
-    "why": "Layer Control: compare layer_terrain.tl / layer_colors.gres 40444 vs 40464 with addRelief/addContours",
-    "dashboard": true
+    "status": "none",
+    "why": "Layer Control: not checked (dropped by the author)"
    }
   },
   {
@@ -3493,9 +3492,8 @@
     40464
    ],
    "triage": {
-    "status": "watch",
-    "why": "Layer Control: compare layer_terrain.tl / layer_colors.gres 40444 vs 40464 with addRelief/addContours",
-    "dashboard": true
+    "status": "none",
+    "why": "Layer Control: not checked (dropped by the author)"
    }
   },
   {
